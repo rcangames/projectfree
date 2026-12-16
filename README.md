@@ -1,21 +1,22 @@
 # Project Free
 
 Project Free, Steam istemcisiyle çalışan bağımsız bir Windows masaüstü oyun yönetimi uygulamasıdır.
-Bu depo, ürünün aşamalı geliştirmesinin **ilk teslimini** içerir: çözüm mimarisi, temel altyapı, ilk modern arayüz, Steam kurulumu ve kütüphane algılama ile otomatik testler.
+Bu depo, ürünün aşamalı geliştirmesinin ilk teslimlerini içerir: çözüm mimarisi, temel altyapı, modern arayüz, Steam kurulumu ve kütüphane algılama, yerel oyun kütüphanesi ve otomatik testler.
 
 > Project Free, Valve Corporation ile bağlantılı değildir ve Steam'in resmî bir ürünü değildir.
 > Steam, Valve Corporation'ın ticari markasıdır.
 
 ## Bu sürümde gerçekten çalışanlar
 
-- **Çözüm ve katmanlar:** Domain, Core, Infrastructure, Steam, Presentation, UI ve App projeleri; MVVM, dependency injection, async/await. View model'ler WPF'ten bağımsız `Presentation` projesindedir.
+- **Çözüm ve katmanlar:** Domain, Core, Infrastructure, Steam, Library, Presentation, UI ve App projeleri; MVVM, dependency injection, async/await. View model'ler WPF'ten bağımsız `Presentation` projesindedir.
 - **Yerel veri:** SQLite veritabanı, sıralı ve işlemsel şema geçişleri (`PRAGMA user_version`), bozuk veritabanını silmeden kenara alma ve yeniden oluşturma.
 - **Ayarlar:** Tema (koyu/açık), vurgu rengi (6 hazır renk + özel HEX), dil (Türkçe/İngilizce) ve son Steam yolu SQLite'ta saklanır.
 - **Tema sistemi:** Tüm renkler `DynamicResource` ile bağlıdır. Tema veya vurgu rengi değişince uygulamanın tamamı anında güncellenir.
-- **Yerelleştirme:** 219 anahtarlık gömülü `.resx` kaynakları; dil uygulama yeniden başlatılmadan değişir. XAML'deki sabit metinler `{loc:Loc Anahtar}` ile bağlanır.
+- **Yerelleştirme:** 263 anahtarlık gömülü `.resx` kaynakları; dil uygulama yeniden başlatılmadan değişir. XAML'deki sabit metinler `{loc:Loc Anahtar}` ile bağlanır.
 - **Steam algılama:** Kayıt defteri (HKCU `SteamPath`, HKLM `InstallPath`), standart klasörler ve `PROJECTFREE_STEAM_PATH` ortam değişkeni; kayıtlı son yolun öncelikli denenmesi.
 - **Kütüphane algılama:** `steamapps\libraryfolders.vdf` dosyasını güvenli bir KeyValues ayrıştırıcıyla okur; hem güncel hem eski biçimi destekler. Kurulum klasörü her zaman listeye eklenir; her klasörün erişilebilirliği ve listelenen uygulama sayısı raporlanır.
 - **İstemci durumu:** `steam` işlemi üzerinden çalışıyor/çalışmıyor bilgisi.
+- **Yerel oyun kütüphanesi:** Erişilebilir Steam kütüphanelerindeki `appmanifest_*.acf` dosyalarından yüklü oyunlar (AppID, ad, klasör, disk boyutu, `StateFlags` durumu) okunur. Arama, kurulum durumuna göre filtreleme, isme/boyuta göre sıralama, kullanıcı onayıyla Steam üzerinden başlatma (`steam://rungameid/<appid>`) ve doğrulanmış kurulum klasörünü açma vardır. Bozuk, geçersiz veya geçiş yolu içeren manifestler atlanır; oyun dosyalarına ve sahiplik kayıtlarına yazılmaz.
 - **Hata durumları:** Bulunamadı, erişim reddedildi, geçersiz kurulum ve beklenmeyen hata ayrı mesajlarla gösterilir.
 - **Kayıtlar:** Günlük JSON-lines dosyaları; gizli bilgi, e-posta, Steam kimliği ve kullanıcı klasörü adlarını maskeleyen filtre. Yazma işlemi arka plan kanalında yapılır.
 - **İşlem geçmişi:** Uygulama başlangıcı, Steam algılama sonuçları ve ayar değişiklikleri SQLite'ta tutulur; kontrol panelinde son 8 işlem görünür.
@@ -26,7 +27,6 @@ Bu depo, ürünün aşamalı geliştirmesinin **ilk teslimini** içerir: çözü
 Aşağıdaki özellikler için **çalışan düğme veya sahte ilerleme çubuğu yoktur**. Kenar çubuğunda "Planlandı" rozetiyle görünürler ve yalnızca bilgilendirme sayfası açar:
 
 - AppID ile oyun arama ve oyun detayları (Aşama 3'ün kalanı)
-- Yerel oyun kütüphanesi yönetimi (Aşama 4)
 - İndirme kuyruğu, duraklatma/devam ettirme, hız sınırı, indirme geçmişi (Aşama 5)
 - Steam doğrulama, yedekleme ve geri yükleme (Aşama 6)
 - Depot ve manifest bilgi ekranları (Aşama 7)
@@ -92,17 +92,17 @@ dotnet test ProjectFree.sln -c Release --no-build
 | Kontrol | Sonuç |
 | --- | --- |
 | `ProjectFree.sln` Release derlemesi | Başarılı, 0 uyarı, 0 hata |
-| Birim testleri | 68 / 68 geçti (Steam durum ve ayarlar view model testleri dahil) |
-| Entegrasyon testleri | 12 / 12 geçti |
-| Güvenlik testleri | 36 / 36 geçti |
-| Toplam çözüm testi | **116 / 116 geçti** |
+| Birim testleri | 101 / 101 geçti (Steam durum, ayarlar ve oyun kütüphanesi view model testleri dahil) |
+| Entegrasyon testleri | 13 / 13 geçti |
+| Güvenlik testleri | 44 / 44 geçti |
+| Toplam çözüm testi | **158 / 158 geçti** |
 | UI duman testi projesinin derlemesi | Başarılı, 0 uyarı, 0 hata |
-| UI duman testinin çalıştırılması | **Bu ortamda yapılamadı**: Linux'ta WPF çalışma zamanı ve Windows masaüstü oturumu yok |
-| WPF arayüzünün çalıştırılması | **Yapılamadı**: ortamda Windows masaüstü çalışma zamanı yok |
+| UI duman testinin çalıştırılması | **Windows CI'da geçti** (GitHub Actions run #2, 16 Aralık 2026); bu Linux ortamında yalnızca derlendi |
+| WPF arayüzünün çalıştırılması | **Windows CI'da geçti** (gerçek EXE başlatıldı, dokuz ana sayfa gezildi); bu ortamda çalıştırılamadı |
 | Gerçek Steam istemcisiyle test | **Yapılamadı**: ortamda Steam yok; algılama mantığı geçici klasörlerle simüle edildi |
 | Gerçek ekran görüntüsü | **Üretilemedi**: uygulama bu ortamda başlatılamıyor |
 
-Windows'ta gerçek EXE'yi başlatan duman testi ve diğer tüm testler `.github/workflows/windows-ci.yml` iş akışıyla `windows-latest` üzerinde çalışacak şekilde tanımlandı: Release derlemesi, çözüm testleri, duman testi ve sonuç artefaktı. Bu iş akışının ilk çalıştırması GitHub Actions'ta yapılacaktır; sonucu bu ortamda gözlenmedi.
+Windows'ta gerçek EXE'yi başlatan duman testi ve diğer tüm testler `.github/workflows/windows-ci.yml` iş akışıyla `windows-latest` üzerinde çalışır: Release derlemesi, çözüm testleri, duman testi ve sonuç artefaktı. 16 Aralık 2026'da yapılan çalıştırmada ([Windows CI #2](https://github.com/rcangames/projectfree/actions/runs/49717798062)) tüm adımlar başarılı oldu. İş akışındaki "Verify test results" adımı, duman testi TRX sonucunda en az bir test bulunmasını ve tüm testlerin geçmesini şart koşar; bu adım da geçti. Bir sonraki çalıştırmada duman testi kütüphane sayfasında yer tutucu yerine boş kütüphane başlığını doğrular.
 
 Kod, XAML derlemesi ve testler doğrulanmıştır. Arayüzün gerçek Windows'ta ilk açılışı, yerleşimi, yazı tipleri ve fare/klavye davranışı henüz bir insan tarafından görülmemiştir. Windows'ta ilk çalıştırmada kontrol edilmesi gerekenler için [docs/ROADMAP.md](docs/ROADMAP.md) dosyasına bakın.
 
@@ -125,18 +125,19 @@ ProjectFree/
 │   ├── ProjectFree.Core/            # Soyutlamalar, tercih ve yerelleştirme servisleri, .resx
 │   ├── ProjectFree.Infrastructure/  # SQLite, geçişler, dosya günlükçüsü, maskeler, AppPaths
 │   ├── ProjectFree.Steam/           # VDF ayrıştırıcı, yol doğrulama, algılama servisi
+│   ├── ProjectFree.Library/         # appmanifest ayrıştırıcı, oyun tarama, Steam ile başlatma
 │   ├── ProjectFree.Presentation/    # WPF'siz view model'ler, komutlar, IThemeService (net10.0)
 │   ├── ProjectFree.UI/              # WPF görünümleri, tema, dönüştürücüler ve tasarım sistemi
 │   └── ProjectFree.App/             # Giriş noktası, DI kompozisyonu, manifest, uygulama simgesi
 ├── tests/
-│   ├── ProjectFree.UnitTests/       # 68 test (view model testleri dahil)
-│   ├── ProjectFree.IntegrationTests/# 12 test (SQLite ve simüle Steam algılama)
-│   ├── ProjectFree.SecurityTests/   # 36 test (maskeleme, yol güvenliği, SQL enjeksiyonu)
+│   ├── ProjectFree.UnitTests/       # 101 test (view model ve kütüphane testleri dahil)
+│   ├── ProjectFree.IntegrationTests/# 13 test (SQLite, simüle Steam algılama ve kütüphane tarama)
+│   ├── ProjectFree.SecurityTests/   # 44 test (maskeleme, yol güvenliği, SQL enjeksiyonu, manifest geçişi)
 │   └── ProjectFree.UiSmokeTests/    # Windows'ta gerçek EXE'yi UI Automation ile gezer (çözüm dışı)
 └── installer/README.md              # Paketleme aşamasının planı (henüz yükleyici yok)
 ```
 
-İstenen `ProjectFree.Downloads`, `ProjectFree.Library`, `ProjectFree.Backups` ve `ProjectFree.Security` projeleri, ilgili aşamalar başlayınca gerçek kodla oluşturulacaktır. Bu sürümde boş proje açılmamıştır. Güvenlik testleri ve günlük maskeleme gibi bu aşamada gerekli parçalar Core/Infrastructure içinde gerçek kod olarak bulunur.
+İstenen `ProjectFree.Downloads`, `ProjectFree.Backups` ve `ProjectFree.Security` projeleri, ilgili aşamalar başlayınca gerçek kodla oluşturulacaktır. Bu sürümde boş proje açılmamıştır. Güvenlik testleri ve günlük maskeleme gibi bu aşamada gerekli parçalar Core/Infrastructure içinde gerçek kod olarak bulunur.
 
 ## Çalışma zamanı verileri
 

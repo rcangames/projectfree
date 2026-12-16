@@ -28,6 +28,16 @@ Kullanıldığı yerler:
 
 `UserPreferencesService`, son Steam yolu kaydedilirken/okunurken yalnızca tam nitelikli ve `..` içermeyen yolları kabul eder. `AppPaths.Create` göreli veri klasörü isteklerini reddeder.
 
+### 2.2a Güvenilmeyen appmanifest verisi
+
+`AppManifestParser` (`ProjectFree.Library`):
+
+- Dosya adı yalnızca `appmanifest_<rakamlar>.acf` biçimindeyse kabul edilir; AppID içerikte varsa dosya adıyla eşleşmelidir.
+- En fazla 1 MiB dosya okunur; içerik `VdfParser` ile veri olarak ayrıştırılır.
+- `installdir` tek bir klasör adı olmalıdır: `/`, `\\`, `:`, `..`, `.`, `< > " | ? *`, NUL ve kontrol karakterleri reddedilir. Kurulum yolu bu adla `steamapps/common` altında oluşturulur; geçiş yolu mümkün değildir.
+- Ad ve alanlar kısaltılır/doğrulanır; bozuk, geçersiz veya yinelenen manifestler atlanır ve diğerleri taranmaya devam eder.
+- Manifeste veya oyun dosyalarına yazılmaz.
+
 ### 2.2 Güvenilmeyen VDF verisi
 
 `VdfParser` bir betik yorumlayıcısı değildir; yalnızca sınırlı bir KeyValues dilini ayrıştırır:
@@ -58,7 +68,8 @@ Kullanıldığı yerler:
 
 ### 2.5 Süreç ve dosya çalıştırma
 
-- Uygulama kendi başına hiçbir EXE, DLL, BAT, PowerShell veya Lua dosyasını çalıştırmaz. Steam istemcisini başlatma özelliği bu sürümde yoktur.
+- Uygulama kendi başına hiçbir EXE, DLL, BAT, PowerShell veya Lua dosyasını çalıştırmaz. Oyun başlatma yalnızca `steam://rungameid/<appid>` URI'si ile Steam'e devredilir; AppID sıfır olamaz.
+- Kurulum klasörü açılmadan önce yolun kütüphanenin `steamapps/common` klasörü içinde olduğu ve klasörün var olduğu kontrol edilir. Her iki işlem öncesi kullanıcıdan onay istenir.
 - `SystemSteamProcessProbe` yalnızca `steam` adlı işlemlerin varlığını sorgular ve döndürdüğü `Process` nesnelerini bellekten temizler.
 - Kayıt defteri yalnızca okunur (`OpenSubKey(..., writable: false)`); yazma yapılmaz.
 - Steam kitaplıklarına, oyun dosyalarına veya Steam yapılandırmasına yazma yoktur.
@@ -75,7 +86,7 @@ Bu sürümde kullanıcı verisini silen veya değiştiren bir işlem yoktur. Gel
 
 ## 3. Testlerle doğrulananlar
 
-- `ProjectFree.SecurityTests` (36 test): günlük maskeleri, dosya günlükçüsünün filtrelenmesi, kullanıcı adı/e-posta/Steam kimliği temizliği, yol doğrulama, VDF içindeki geçiş yollarının reddi, betik metninin çalıştırılmaması, `AppPaths` doğrulaması, SQL enjeksiyonu denemeleri.
+- `ProjectFree.SecurityTests` (44 test): günlük maskeleri, dosya günlükçüsünün filtrelenmesi, kullanıcı adı/e-posta/Steam kimliği temizliği, yol doğrulama, VDF içindeki geçiş yollarının reddi, appmanifest `installdir` geçiş yollarının ve kontrol karakterlerinin reddi, betik metninin çalıştırılmaması, `AppPaths` doğrulaması, SQL enjeksiyonu denemeleri.
 - `ProjectFree.UnitTests`: VDF boyut/derinlik/belirteç sınırları, bozuk VDF davranışı, tercih doğrulaması ve hatalı ayarların güvenli varsayılana dönmesi.
 
 ## 4. Henüz uygulanmayanlar
@@ -97,3 +108,4 @@ Bu sürümde kullanıcı verisini silen veya değiştiren bir işlem yoktur. Gel
 - Yerel kullanıcının yazma izni olan klasörlerdeki veritabanı ve günlük dosyaları, aynı kullanıcı hesabıyla çalışan başka bir kötü amaçlı yazılım tarafından değiştirilebilir. Bu sürüm dosya şifreleme veya kurcalama tespiti uygulamaz.
 - Günlük maskesi kalıp tabanlıdır. Bilinmeyen biçimdeki gizli bilgileri kaçırabilir; bu nedenle gizli bilgi hiç toplanmamalıdır.
 - Simülasyon testleri gerçek bir Steam istemcisinin güvenlik davranışını doğrulamaz.
+- `StateFlags` tabanlı kurulum durumu yalnızca manifestteki bayrağa dayanır; oyun dosyalarının bütünlüğünü doğrulamaz. Steam dışından değiştirilmiş oyun klasörleri tespit edilmez.

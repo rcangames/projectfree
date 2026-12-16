@@ -31,7 +31,7 @@ public sealed class DashboardViewModel : ObservableObject
             new RoadmapModuleViewModel("Module_SteamDetection_Title", "Module_SteamDetection_Desc", "Module_SteamDetection_Status", true, localization),
             new RoadmapModuleViewModel("Module_Core_Title", "Module_Core_Desc", "Module_Core_Status", true, localization),
             new RoadmapModuleViewModel("Module_Search_Title", "Module_Search_Desc", "Module_Search_Status", false, localization),
-            new RoadmapModuleViewModel("Module_Library_Title", "Module_Library_Desc", "Module_Library_Status", false, localization),
+            new RoadmapModuleViewModel("Module_Library_Title", "Module_Library_Desc", "Module_Library_Status", true, localization),
             new RoadmapModuleViewModel("Module_Downloads_Title", "Module_Downloads_Desc", "Module_Downloads_Status", false, localization),
             new RoadmapModuleViewModel("Module_Backups_Title", "Module_Backups_Desc", "Module_Backups_Status", false, localization)
         ];

@@ -15,6 +15,7 @@
     <ProjectReference Include="..\ProjectFree.Core\ProjectFree.Core.csproj" />
     <ProjectReference Include="..\ProjectFree.Domain\ProjectFree.Domain.csproj" />
     <ProjectReference Include="..\ProjectFree.Infrastructure\ProjectFree.Infrastructure.csproj" />
+    <ProjectReference Include="..\ProjectFree.Library\ProjectFree.Library.csproj" />
     <ProjectReference Include="..\ProjectFree.Presentation\ProjectFree.Presentation.csproj" />
     <ProjectReference Include="..\ProjectFree.Steam\ProjectFree.Steam.csproj" />
     <ProjectReference Include="..\ProjectFree.UI\ProjectFree.UI.csproj" />

@@ -88,8 +88,8 @@
   <data name="Module_Search_Status" xml:space="preserve"><value>Aşama 3'te planlandı</value></data>
   <data name="Module_Search_Desc" xml:space="preserve"><value>Herkese açık Steam verileriyle oyun bilgisi.</value></data>
   <data name="Module_Library_Title" xml:space="preserve"><value>Oyun Kütüphanesi</value></data>
-  <data name="Module_Library_Status" xml:space="preserve"><value>Aşama 4'te planlandı</value></data>
-  <data name="Module_Library_Desc" xml:space="preserve"><value>Yüklü oyunların listesi ve kurulum bilgileri.</value></data>
+  <data name="Module_Library_Status" xml:space="preserve"><value>Bu sürümde etkin</value></data>
+  <data name="Module_Library_Desc" xml:space="preserve"><value>Yüklü oyunları appmanifest dosyalarından listeleme, arama, sıralama, başlatma ve klasör açma.</value></data>
   <data name="Module_Downloads_Title" xml:space="preserve"><value>İndirme Yönetimi</value></data>
   <data name="Module_Downloads_Status" xml:space="preserve"><value>Aşama 5'te planlandı</value></data>
   <data name="Module_Downloads_Desc" xml:space="preserve"><value>Steam destekli kuyruk ve ilerleme takibi.</value></data>
@@ -231,4 +231,48 @@
   <data name="About_Legal_Body" xml:space="preserve"><value>Project Free, Valve Corporation ile bağlantılı değildir ve Steam'in resmî bir ürünü değildir. Steam, Valve Corporation'ın ticari markasıdır. Project Free; Steam şifrelerini istemez, saklamaz ve lisans, DRM veya içerik dağıtım kontrollerini atlatmaz. Steam üzerinden yapılan indirmelerin kötü amaçlı yazılım içermeyeceği garanti edilmez.</value></data>
   <data name="About_OpenSource_Title" xml:space="preserve"><value>Açık kaynak bileşenler</value></data>
   <data name="About_OpenSource_Body" xml:space="preserve"><value>.NET 10, WPF, Microsoft.Data.Sqlite, Microsoft.Extensions.DependencyInjection ve Microsoft.Extensions.Logging. Diğer bağımlılıkların lisansları için depodaki lisans dosyalarına bakın.</value></data>
+  <data name="Library_Summary_Title" xml:space="preserve"><value>Yüklü oyunlar</value></data>
+  <data name="Library_Summary_Desc" xml:space="preserve"><value>Oyunlar Steam appmanifest dosyalarından okunur. Hiçbir dosya değiştirilmez veya indirilmez.</value></data>
+  <data name="Library_Action_Refresh" xml:space="preserve"><value>Yeniden Tara</value></data>
+  <data name="Library_Scanning" xml:space="preserve"><value>Taranıyor…</value></data>
+  <data name="Library_Summary_Games" xml:space="preserve"><value>{0} oyun</value></data>
+  <data name="Library_Summary_Size" xml:space="preserve"><value>Diskte {0}</value></data>
+  <data name="Library_Scan_Summary" xml:space="preserve"><value>{0} kütüphane tarandı, {1} manifest atlandı</value></data>
+  <data name="Library_SteamMissing_Title" xml:space="preserve"><value>Steam kurulumu bulunamadı</value></data>
+  <data name="Library_SteamMissing_Desc" xml:space="preserve"><value>Oyun kütüphanesi için algılanmış bir Steam kurulumu gerekir. Steam Algılama sayfasına gidip algılamayı yeniden çalıştırın.</value></data>
+  <data name="Library_SteamError_Title" xml:space="preserve"><value>Steam algılanamadı</value></data>
+  <data name="Library_SteamError_Desc" xml:space="preserve"><value>Steam kurulumu okunamadı. Ayrıntılar için Steam Algılama sayfasına gidin.</value></data>
+  <data name="Library_Search_Label" xml:space="preserve"><value>Oyun ara</value></data>
+  <data name="Library_Search_Hint" xml:space="preserve"><value>Oyun adı veya AppID</value></data>
+  <data name="Library_Filter_Label" xml:space="preserve"><value>Kurulum durumu</value></data>
+  <data name="Library_Filter_All" xml:space="preserve"><value>Tümü</value></data>
+  <data name="Library_Filter_Installed" xml:space="preserve"><value>Kurulu</value></data>
+  <data name="Library_Filter_Attention" xml:space="preserve"><value>İlgi gerektiriyor</value></data>
+  <data name="Library_Sort_Label" xml:space="preserve"><value>Sırala</value></data>
+  <data name="Library_Sort_NameAsc" xml:space="preserve"><value>Ad A–Z</value></data>
+  <data name="Library_Sort_NameDesc" xml:space="preserve"><value>Ad Z–A</value></data>
+  <data name="Library_Sort_SizeDesc" xml:space="preserve"><value>En büyük önce</value></data>
+  <data name="Library_Games_Title" xml:space="preserve"><value>Kütüphanelerinizdeki oyunlar</value></data>
+  <data name="Library_Empty_Title" xml:space="preserve"><value>Yüklü oyun bulunamadı</value></data>
+  <data name="Library_Empty_Desc" xml:space="preserve"><value>Erişilebilir Steam kütüphanelerinde appmanifest dosyası bulunamadı.</value></data>
+  <data name="Library_NoMatches_Title" xml:space="preserve"><value>Filtrelere uyan oyun yok</value></data>
+  <data name="Library_NoMatches_Desc" xml:space="preserve"><value>Aramayı temizleyin veya başka bir filtre seçin.</value></data>
+  <data name="Library_State_Installed" xml:space="preserve"><value>Kurulu</value></data>
+  <data name="Library_State_NeedsUpdate" xml:space="preserve"><value>Güncelleme gerekli</value></data>
+  <data name="Library_State_Incomplete" xml:space="preserve"><value>Eksik veya hasarlı</value></data>
+  <data name="Library_AppId" xml:space="preserve"><value>AppID {0}</value></data>
+  <data name="Library_Label_Updated" xml:space="preserve"><value>Son güncelleme</value></data>
+  <data name="Library_LastUpdated_Never" xml:space="preserve"><value>Bildirilmedi</value></data>
+  <data name="Library_Action_Launch" xml:space="preserve"><value>Oyunu Başlat</value></data>
+  <data name="Library_Action_OpenFolder" xml:space="preserve"><value>Klasörü Aç</value></data>
+  <data name="Library_Confirm_Launch_Title" xml:space="preserve"><value>Oyun başlatılsın mı?</value></data>
+  <data name="Library_Confirm_Launch_Message" xml:space="preserve"><value>Steam'den "{0}" oyununu başlatması istenecek.</value></data>
+  <data name="Library_Confirm_Folder_Title" xml:space="preserve"><value>Kurulum klasörü açılsın mı?</value></data>
+  <data name="Library_Confirm_Folder_Message" xml:space="preserve"><value>"{0}" oyununun klasörü Dosya Gezgininde açılacak.</value></data>
+  <data name="Library_Status_Launching" xml:space="preserve"><value>Steam'den oyunu başlatması istendi.</value></data>
+  <data name="Library_Status_FolderOpened" xml:space="preserve"><value>Kurulum klasörü açıldı.</value></data>
+  <data name="Library_Action_Failed" xml:space="preserve"><value>İşlem tamamlanamadı. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
+  <data name="Library_Scan_Failed" xml:space="preserve"><value>Oyun kütüphanesi taranamadı. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
+  <data name="Library_ReadOnly_Note" xml:space="preserve"><value>Project Free yalnızca Steam dosyalarını okur. Oyun dosyalarını veya sahiplik kayıtlarını değiştirmez.</value></data>
+  <data name="About_Stage_4" xml:space="preserve"><value>Yüklü oyun kütüphanesi: arama, sıralama, oyun başlatma ve klasör açma</value></data>
 </root>

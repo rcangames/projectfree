@@ -12,6 +12,7 @@
     <ProjectReference Include="..\..\src\ProjectFree.Core\ProjectFree.Core.csproj" />
     <ProjectReference Include="..\..\src\ProjectFree.Domain\ProjectFree.Domain.csproj" />
     <ProjectReference Include="..\..\src\ProjectFree.Infrastructure\ProjectFree.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\ProjectFree.Library\ProjectFree.Library.csproj" />
     <ProjectReference Include="..\..\src\ProjectFree.Steam\ProjectFree.Steam.csproj" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit" />

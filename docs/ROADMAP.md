@@ -9,7 +9,7 @@ Bu belge, geliştirme aşamalarının hangi bölümünün tamamlandığını, ha
 | 1 | Proje temeli ve mimari | **Tamamlandı** |
 | 2 | Ana arayüz ve tasarım sistemi | **İlk sürüm tamamlandı**; planlanan sayfalar henüz yer tutucu |
 | 3 | Steam algılama ve AppID arama | **Kısmi**: Steam algılama tamamlandı; AppID arama yapılmadı |
-| 4 | Yerel oyun kütüphanesi | Başlanmadı |
+| 4 | Yerel oyun kütüphanesi | **Kısmi**: manifest okuma, listeleme, arama, filtre, sıralama, onaylı başlatma ve klasör açma var; dosya listesiyle tam doğrulama yok |
 | 5 | İndirme yönetimi | Başlanmadı |
 | 6 | Doğrulama, onarma ve yedekleme | Başlanmadı |
 | 7 | Depot ve manifest bilgi ekranları | Başlanmadı |
@@ -32,18 +32,17 @@ Yapılanlar:
 - Özel başlık çubuğu ve `WindowChrome`; simge durumuna küçültme, büyütme/geri alma, kapatma; monitör çalışma alanına sınırlı büyütme.
 - Kenar çubuğu ve grup başlıkları; planlanan sayfalarda "Planlandı" rozeti.
 - Koyu ve açık paletler; 6 hazır vurgu rengi + özel HEX girişi; anında tema değişimi; SQLite'ta kalıcılık.
-- Türkçe ve İngilizce; çalışma zamanında dil değiştirme; 219 kaynak anahtarı.
+- Türkçe ve İngilizce; çalışma zamanında dil değiştirme; 263 kaynak anahtarı.
 - Kontrol Paneli: gerçek Steam özeti, işlem geçmişi, yol haritası, güvenlik notu.
 - Steam Algılama sayfası: durum, ayrıntılar, kütüphaneler, yardım.
 - Ayarlar, Hakkında ve planlanan modüller için dürüst bilgilendirme sayfaları.
 - Tasarım sistemi: düğmeler, kartlar, girdiler, gezinme, rozetler, tipografi, odak stilleri, simgeler.
 - View model'ler WPF'ten bağımsız `ProjectFree.Presentation` projesine ayrıldı; Steam durum ve ayarlar view model'leri için 21 birim testi eklendi (birim testleri toplamı 68).
-- Gerçek `ProjectFree.exe` dosyasını UI Automation ile başlatıp dokuz ana sayfayı gezen duman testi (`tests/ProjectFree.UiSmokeTests`) ve Windows CI iş akışı (`.github/workflows/windows-ci.yml`) eklendi. Duman testi bu geliştirme ortamında (Linux) yalnızca derlendi; Windows'ta ilk çalıştırması henüz yapılmadı.
+- Gerçek `ProjectFree.exe` dosyasını UI Automation ile başlatıp dokuz ana sayfayı gezen duman testi (`tests/ProjectFree.UiSmokeTests`) ve Windows CI iş akışı (`.github/workflows/windows-ci.yml`) eklendi. Duman testi Windows CI'da ilk kez 16 Aralık 2026'da çalıştı ve geçti (run #2). CI'daki "Verify test results" adımı ana testlerin hatasız olmasını ve duman testi TRX sonucunun en az bir geçen test içermesini zorunlu kılar. Bu Linux ortamında duman testi yalnızca derlenir.
 
 Sonraki işler (Arayüz):
 
-- Windows CI'da eklenen duman testinin ilk çalıştırmasını gözlemlemek ve Windows'a özgü sorun çıkarsa düzeltmek.
-- Windows'ta gerçek açılış, yerleşim, yazı tipi, yüksek DPI ve klavye gezinmesi kontrolü.
+- Windows'ta gerçek açılış, yerleşim, yazı tipi, yüksek DPI ve klavye gezinmesi kontrolü (duman testi geçti; görsel kontrol henüz yapılmadı).
 - Küçük pencere genişliklerinde taşma/kesilme düzeltmeleri.
 - Koyu kaydırma çubuğu ve ince geçiş animasyonları (isteğe bağlı).
 - Ekran okuyucu etiketlerinin kapsamlı gözden geçirilmesi.
@@ -67,14 +66,25 @@ Kalanlar:
 - Oyun detayları sayfası ve arama sayfası.
 - Ağ hataları için birim testleri; gerçek Steam API'sine karşı isteğe bağlı entegrasyon testi (ortam değişkeniyle açılır).
 
-## Aşama 4 – Yerel oyun kütüphanesi (planlandı)
+## Aşama 4 – Yerel oyun kütüphanesi (kısmi)
 
-- `appmanifest_*.acf` dosyalarından yüklü oyunları okuma (AppID, ad, kurulum klasörü, boyut, durum).
-- Proje `ProjectFree.Library` olarak eklenecek.
-- Arama, filtreleme, isme/kurulum durumuna göre sıralama.
-- Oyunu Steam üzerinden başlatma (`steam://rungameid/<appid>`) ve klasörü açma; kullanıcı onayı ve yol doğrulamasıyla.
-- Eksik/hasarlı kurulum tespiti (dosya listesiyle karşılaştırma yalnızca güvenilir yerel manifestler üzerinden).
-- Sahiplik kayıtlarını değiştirmeme, sahte lisans üretmeme.
+Tamamlananlar:
+
+- `ProjectFree.Library` projesi eklendi.
+- `AppManifestParser`: `appmanifest_<AppID>.acf` dosyalarından AppID, ad, kurulum klasörü, disk boyutu, `StateFlags` ve son güncelleme zamanı okunur. AppID dosya adıyla eşleşmelidir; `installdir` tek güvenli klasör adı olmalıdır, geçiş yolları ve ayraçlar reddedilir.
+- `GameLibraryService`: erişilebilir kütüphanelerin `steamapps` klasörlerini tarar; bozuk, büyük, geçersiz veya yinelenen manifestleri atlar; kütüphane başına en fazla 5000 manifest ve 1 MiB dosya sınırı uygular.
+- Oyun Kütüphanesi sayfası: oyun listesi, ad/AppID arama, Tümü/Kurulu/İlgi gerektiriyor filtresi, Ad A–Z/Ad Z–A/En büyük önce sıralaması, boş ve hata durumları.
+- `SteamGameLauncher`: oyunu `steam://rungameid/<appid>` ile başlatır; kurulum klasörünü yalnızca kütüphanenin `steamapps/common` klasörü içindeyse ve klasör varsa açar.
+- Her iki işlem öncesi kullanıcı onayı istenir (`IConfirmationService`, WPF'te `DialogConfirmationService`).
+- `StateFlags` bayraklarına göre Kurulu / Güncelleme gerekli / Eksik veya hasarlı durumu gösterilir.
+- Birim, entegrasyon ve güvenlik testleri eklendi (manifest ayrıştırma, tarama, view model, geçiş yolu reddi).
+- Duman testi kütüphane sayfasında boş kütüphane başlığını doğrular; Windows CI'da güncellenmiş haliyle geçmesi beklenir.
+
+Kalanlar:
+
+- Eksik/hasarlı kurulum tespiti için dosya listesiyle karşılaştırma (şu an yalnızca manifest bayrakları kullanılır).
+- Gerçek Steam kurulumunda ve gerçek oyunlarla manuel doğrulama.
+- Sahiplik kayıtlarını değiştirmeme, sahte lisans üretmeme kuralı korunur.
 
 ## Aşama 5 – İndirme yönetimi (planlandı)
 
@@ -105,7 +115,7 @@ Tamamlananlar:
 
 - Günlük maskeleme, parametreli SQL, yol doğrulama, VDF sınırları, bozuk veritabanı koruması.
 - TR/EN yerelleştirme ve tema sistemi.
-- Güvenlik testleri (36).
+- Güvenlik testleri (44).
 
 Kalanlar:
 
@@ -124,12 +134,12 @@ Kalanlar:
 
 ## Bu teslimde bilinen sınırlamalar
 
-1. WPF arayüzü Linux'ta çalıştırılamadı; gerçek ekran görüntüsü yoktur. XAML derlendi ve kaynak anahtarları denetlendi, ancak görsel doğrulama Windows'ta yapılmalıdır.
-2. Gerçek Steam istemcisiyle algılama denenmedi; kayıt defteri ve süreç yoklayıcı kodu Windows'ta ilk kez çalışacaktır.
+1. WPF arayüzü Linux'ta çalıştırılamadı; gerçek ekran görüntüsü yoktur. Windows CI'daki duman testi gerçek EXE'yi başlatıp dokuz sayfayı gezdi ve geçti; ancak görsel yerleşim, yazı tipleri ve yüksek DPI hâlâ Windows'ta bir insan tarafından kontrol edilmelidir.
+2. Gerçek Steam istemcisiyle algılama ve gerçek oyun manifestleriyle kütüphane taraması denenmedi; kütüphane testleri geçici sahte klasörlerle, Windows CI'daki duman testi ise boş sahte bir Steam klasörüyle çalışır.
 3. Steam hesap entegrasyonu, AppID arama ve diğer planlanan modüller yoktur.
 4. Güncelleme imzalama, yükleyici ve tanılama dışa aktarma yoktur.
 5. Kullanıcı verilerini silen/değiştiren işlemler bu sürümde yoktur; bu nedenle onay akışı gerektiren bir işlem de yoktur.
 
 ## Sonraki adım için öneri
 
-Windows üzerinde `dotnet run --project src/ProjectFree.App -c Release` ile uygulamayı açın; kontrol paneli, Steam sayfası, ayarlar (tema/vurgu/dil) ve Steam'in kurulu olduğu makinede "Tekrar Algıla" akışını kontrol edin. Bulunan görsel veya davranış sorunları Aşama 2 kapanışında düzeltilmeli; ardından Aşama 3'ün AppID arama kısmına geçilmelidir.
+Windows üzerinde `dotnet run --project src/ProjectFree.App -c Release` ile uygulamayı açın; kütüphane sayfasında gerçek Steam oyunlarının listelendiğini, arama/filtre/sıralamayı, onaylı başlatma ve klasör açmayı, Steam kapalıyken davranışı ve görsel yerleşimi kontrol edin. Ardından Aşama 2'nin görsel kapanışı ve Aşama 3'ün AppID arama kısmı ele alınmalıdır.

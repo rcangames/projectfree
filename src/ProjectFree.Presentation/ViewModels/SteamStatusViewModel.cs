@@ -35,6 +35,7 @@ public sealed class SteamStatusViewModel : ObservableObject
     private string _source = string.Empty;
     private bool _isSteamRunning;
     private DateTimeOffset? _lastCheckedUtc;
+    private SteamInstallation? _currentInstallation;
 
     public SteamStatusViewModel(
         ISteamDetectionService detection,
@@ -105,6 +106,8 @@ public sealed class SteamStatusViewModel : ObservableObject
         SteamUiState.Error => "\uE7BA",
         _ => "\uE946"
     };
+
+    public SteamInstallation? CurrentInstallation => _currentInstallation;
 
     public string InstallationPath => _installationPath;
 
@@ -199,11 +202,13 @@ public sealed class SteamStatusViewModel : ObservableObject
                     Libraries.Add(new SteamLibraryItemViewModel(library, _localization));
                 }
 
+                _currentInstallation = installation;
                 _installationPath = installation.InstallPath;
                 _executablePath = installation.ExecutablePath;
                 _source = installation.Source;
                 _isSteamRunning = installation.IsRunning;
                 _errorCode = SteamDetectionError.None;
+                OnPropertyChanged(nameof(CurrentInstallation));
                 OnPropertyChanged(nameof(InstallationPath));
                 OnPropertyChanged(nameof(ExecutablePath));
                 OnPropertyChanged(nameof(SourceText));
@@ -232,10 +237,12 @@ public sealed class SteamStatusViewModel : ObservableObject
     private void ClearInstallation()
     {
         Libraries.Clear();
+        _currentInstallation = null;
         _installationPath = string.Empty;
         _executablePath = string.Empty;
         _source = string.Empty;
         _isSteamRunning = false;
+        OnPropertyChanged(nameof(CurrentInstallation));
         OnPropertyChanged(nameof(InstallationPath));
         OnPropertyChanged(nameof(ExecutablePath));
         OnPropertyChanged(nameof(SourceText));

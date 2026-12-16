@@ -76,15 +76,15 @@ public sealed class AppLaunchSmokeTests
 
                 if (page.NavigationId == "library")
                 {
-                    var placeholderTitle = await WaitForElementAsync(window, "PlaceholderTitleText", TimeSpan.FromSeconds(10));
-                    var expectedPlaceholder = useTurkish
-                        ? "Bu ekran henüz işlevsel değil"
-                        : "This screen is not functional yet";
+                    var emptyTitle = await WaitForElementAsync(window, "LibraryEmptyTitleText", TimeSpan.FromSeconds(10));
+                    var expectedEmptyTitle = useTurkish
+                        ? "Yüklü oyun bulunamadı"
+                        : "No installed games found";
                     await WaitForNameAsync(
-                        placeholderTitle,
-                        name => name == expectedPlaceholder,
+                        emptyTitle,
+                        name => name == expectedEmptyTitle,
                         TimeSpan.FromSeconds(10),
-                        "placeholder content title");
+                        "library empty-state title for the simulated Steam folder");
                 }
             }
 

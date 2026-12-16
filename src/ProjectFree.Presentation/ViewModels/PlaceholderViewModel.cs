@@ -43,11 +43,6 @@ public sealed class PlaceholderViewModel : ObservableObject
     {
         return navigationKey switch
         {
-            "library" => new PlaceholderViewModel(
-                "Placeholder_Status_Phase4",
-                "Placeholder_Library_Desc",
-                ["Placeholder_Library_F1", "Placeholder_Library_F2", "Placeholder_Library_F3", "Placeholder_Library_F4"],
-                localization),
             "search" => new PlaceholderViewModel(
                 "Placeholder_Status_Phase3",
                 "Placeholder_Search_Desc",

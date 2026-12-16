@@ -88,8 +88,8 @@
   <data name="Module_Search_Status" xml:space="preserve"><value>Planned for Stage 3</value></data>
   <data name="Module_Search_Desc" xml:space="preserve"><value>Game information from public Steam data.</value></data>
   <data name="Module_Library_Title" xml:space="preserve"><value>Game Library</value></data>
-  <data name="Module_Library_Status" xml:space="preserve"><value>Planned for Stage 4</value></data>
-  <data name="Module_Library_Desc" xml:space="preserve"><value>Installed games and their installation details.</value></data>
+  <data name="Module_Library_Status" xml:space="preserve"><value>Active in this release</value></data>
+  <data name="Module_Library_Desc" xml:space="preserve"><value>Installed games from appmanifest files, with search, sorting, launch and folder access.</value></data>
   <data name="Module_Downloads_Title" xml:space="preserve"><value>Download Management</value></data>
   <data name="Module_Downloads_Status" xml:space="preserve"><value>Planned for Stage 5</value></data>
   <data name="Module_Downloads_Desc" xml:space="preserve"><value>Steam-assisted queue and progress tracking.</value></data>
@@ -231,4 +231,48 @@
   <data name="About_Legal_Body" xml:space="preserve"><value>Project Free is not affiliated with Valve Corporation and is not an official Steam product. Steam is a trademark of Valve Corporation. Project Free does not ask for or store Steam passwords and does not bypass licensing, DRM or content distribution controls. Downloads made through Steam are not guaranteed to be free of malware.</value></data>
   <data name="About_OpenSource_Title" xml:space="preserve"><value>Open-source components</value></data>
   <data name="About_OpenSource_Body" xml:space="preserve"><value>.NET 10, WPF, Microsoft.Data.Sqlite, Microsoft.Extensions.DependencyInjection and Microsoft.Extensions.Logging. See the repository license files for the other dependencies.</value></data>
+  <data name="Library_Summary_Title" xml:space="preserve"><value>Installed games</value></data>
+  <data name="Library_Summary_Desc" xml:space="preserve"><value>Games are read from Steam appmanifest files. Nothing is changed or downloaded.</value></data>
+  <data name="Library_Action_Refresh" xml:space="preserve"><value>Rescan</value></data>
+  <data name="Library_Scanning" xml:space="preserve"><value>Scanning…</value></data>
+  <data name="Library_Summary_Games" xml:space="preserve"><value>{0} games</value></data>
+  <data name="Library_Summary_Size" xml:space="preserve"><value>{0} on disk</value></data>
+  <data name="Library_Scan_Summary" xml:space="preserve"><value>{0} libraries scanned, {1} manifests skipped</value></data>
+  <data name="Library_SteamMissing_Title" xml:space="preserve"><value>Steam installation not found</value></data>
+  <data name="Library_SteamMissing_Desc" xml:space="preserve"><value>The game library needs a detected Steam installation. Go to Steam Detection and run detection again.</value></data>
+  <data name="Library_SteamError_Title" xml:space="preserve"><value>Steam could not be detected</value></data>
+  <data name="Library_SteamError_Desc" xml:space="preserve"><value>The Steam installation could not be read. Go to Steam Detection to see the details.</value></data>
+  <data name="Library_Search_Label" xml:space="preserve"><value>Search games</value></data>
+  <data name="Library_Search_Hint" xml:space="preserve"><value>Game name or AppID</value></data>
+  <data name="Library_Filter_Label" xml:space="preserve"><value>Installation state</value></data>
+  <data name="Library_Filter_All" xml:space="preserve"><value>All</value></data>
+  <data name="Library_Filter_Installed" xml:space="preserve"><value>Installed</value></data>
+  <data name="Library_Filter_Attention" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="Library_Sort_Label" xml:space="preserve"><value>Sort</value></data>
+  <data name="Library_Sort_NameAsc" xml:space="preserve"><value>Name A–Z</value></data>
+  <data name="Library_Sort_NameDesc" xml:space="preserve"><value>Name Z–A</value></data>
+  <data name="Library_Sort_SizeDesc" xml:space="preserve"><value>Largest first</value></data>
+  <data name="Library_Games_Title" xml:space="preserve"><value>Games in your libraries</value></data>
+  <data name="Library_Empty_Title" xml:space="preserve"><value>No installed games found</value></data>
+  <data name="Library_Empty_Desc" xml:space="preserve"><value>No appmanifest files were found in the accessible Steam libraries.</value></data>
+  <data name="Library_NoMatches_Title" xml:space="preserve"><value>No games match your filters</value></data>
+  <data name="Library_NoMatches_Desc" xml:space="preserve"><value>Clear the search or choose another filter.</value></data>
+  <data name="Library_State_Installed" xml:space="preserve"><value>Installed</value></data>
+  <data name="Library_State_NeedsUpdate" xml:space="preserve"><value>Update required</value></data>
+  <data name="Library_State_Incomplete" xml:space="preserve"><value>Incomplete or damaged</value></data>
+  <data name="Library_AppId" xml:space="preserve"><value>AppID {0}</value></data>
+  <data name="Library_Label_Updated" xml:space="preserve"><value>Last updated</value></data>
+  <data name="Library_LastUpdated_Never" xml:space="preserve"><value>Not reported</value></data>
+  <data name="Library_Action_Launch" xml:space="preserve"><value>Start game</value></data>
+  <data name="Library_Action_OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Library_Confirm_Launch_Title" xml:space="preserve"><value>Start game?</value></data>
+  <data name="Library_Confirm_Launch_Message" xml:space="preserve"><value>Steam will be asked to start "{0}".</value></data>
+  <data name="Library_Confirm_Folder_Title" xml:space="preserve"><value>Open install folder?</value></data>
+  <data name="Library_Confirm_Folder_Message" xml:space="preserve"><value>The folder for "{0}" will be opened in File Explorer.</value></data>
+  <data name="Library_Status_Launching" xml:space="preserve"><value>Steam was asked to start the game.</value></data>
+  <data name="Library_Status_FolderOpened" xml:space="preserve"><value>The install folder was opened.</value></data>
+  <data name="Library_Action_Failed" xml:space="preserve"><value>The action could not be completed. Details were written to the log file.</value></data>
+  <data name="Library_Scan_Failed" xml:space="preserve"><value>The game library could not be scanned. Details were written to the log file.</value></data>
+  <data name="Library_ReadOnly_Note" xml:space="preserve"><value>Project Free only reads Steam files. It does not change game files or ownership records.</value></data>
+  <data name="About_Stage_4" xml:space="preserve"><value>Installed game library: search, sorting, game launch and folder access</value></data>
 </root>

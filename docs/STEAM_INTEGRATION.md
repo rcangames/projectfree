@@ -17,7 +17,7 @@ Bu belge, ilk teslimdeki Steam algılama modülünü anlatır. Modül `src/Proje
 
 - Steam hesabı, oturum açma, Steam Guard, çerez veya belirteç çıkarma.
 - AppID ile oyun arama (Steam mağaza API'si) – Aşama 3'ün kalanı.
-- Yüklü oyun listesi (`appmanifest_*.acf`) – Aşama 4.
+- Yüklü oyun listesi (`appmanifest_*.acf`) – bu sürümde `ProjectFree.Library` modülünde kısmen vardır (bkz. bölüm 8).
 - İndirme başlatma, duraklatma, hız sınırı – Aşama 5.
 - Doğrulama, onarma, yedekleme – Aşama 6.
 - Depot/manifest indirme veya oluşturma – yasak kapsamdadır, hiçbir aşamada yapılmayacaktır.
@@ -139,3 +139,8 @@ Windows'ta ilk manuel doğrulama adımları:
 3. İkinci bir kütüphane klasörü ekleyip listede "Erişilebilir" olarak göründüğünü kontrol edin.
 4. `PROJECTFREE_STEAM_PATH` değişkenini yanlış bir klasöre ayarlayıp hata/geri dönüş davranışını gözlemleyin.
 5. Kayıt defterinde Steam anahtarı olmayan bir kullanıcıyla "bulunamadı" mesajını doğrulayın.
+6. Oyun Kütüphanesi sayfasında gerçek oyunların listelendiğini, arama/filtre/sıralamayı ve onaylı başlatma/klasör açmayı kontrol edin.
+
+## 8. Yerel oyun kütüphanesi bağlantısı (Aşama 4)
+
+`ProjectFree.Library`, `SteamLibraryReader` tarafından bulunan erişilebilir kütüphanelerin `steamapps` klasörlerini tarar. `appmanifest_*.acf` dosyaları `VdfParser` ile ayrıştırılır; AppID dosya adıyla eşleşmeli, `installdir` güvenli tek bir klasör adı olmalıdır. Oyun durumu manifestin `StateFlags` bayrağından türetilir; dosya listesiyle doğrulama henüz yoktur. Oyun başlatma `steam://rungameid/<appid>` URI'si ile Steam'e devredilir, kurulum klasörü yalnızca doğrulama ve kullanıcı onayıyla açılır. Ayrıntı ve testler için [README](../README.md) ve [ARCHITECTURE](ARCHITECTURE.md) belgelerine bakın.

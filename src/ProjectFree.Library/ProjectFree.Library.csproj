@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ProjectFree.Library</RootNamespace>
+    <AssemblyName>ProjectFree.Library</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ProjectFree.Core\ProjectFree.Core.csproj" />
+    <ProjectReference Include="..\ProjectFree.Domain\ProjectFree.Domain.csproj" />
+    <ProjectReference Include="..\ProjectFree.Steam\ProjectFree.Steam.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+</Project>

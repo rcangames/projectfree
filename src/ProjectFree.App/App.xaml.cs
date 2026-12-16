@@ -10,6 +10,7 @@ using ProjectFree.Infrastructure.DependencyInjection;
 using ProjectFree.Infrastructure.Logging;
 using ProjectFree.Infrastructure.Paths;
 using ProjectFree.Infrastructure.Persistence;
+using ProjectFree.Library.DependencyInjection;
 using ProjectFree.Presentation.Services;
 using ProjectFree.Presentation.ViewModels;
 using ProjectFree.Steam.DependencyInjection;
@@ -45,10 +46,13 @@ public partial class App : Application
             services
                 .AddProjectFreeInfrastructure(paths)
                 .AddProjectFreeSteam()
+                .AddProjectFreeLibrary()
                 .AddProjectFreeCore();
             services.AddSingleton<IThemeService, ThemeService>();
+            services.AddSingleton<IConfirmationService, DialogConfirmationService>();
             services.AddSingleton<SteamStatusViewModel>();
             services.AddSingleton<DashboardViewModel>();
+            services.AddSingleton<LibraryViewModel>();
             services.AddSingleton<SettingsViewModel>();
             services.AddSingleton<MainViewModel>();
             services.AddSingleton<MainWindow>();

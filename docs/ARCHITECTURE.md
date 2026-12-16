@@ -12,6 +12,7 @@ ProjectFree.App (WinExe, net10.0-windows)
    │        ▼
    │   ProjectFree.Presentation (view model'ler, WPF'siz, net10.0)
    ├── ProjectFree.Steam ──────┐
+   ├── ProjectFree.Library ────┤
    ├── ProjectFree.Infrastructure ─┤
    │                               ▼
    └──────────────► ProjectFree.Core (soyutlamalar + tercih/yerelleştirme)
@@ -26,7 +27,8 @@ Bağımlılık yönü her zaman içeri doğrudur:
 - **Core:** Domain'e bağımlıdır. Arayüzler (`ISteamDetectionService`, `ISteamLibraryReader`, `ISettingsStore`, `IOperationLogStore`, `ILocalizationService`), `UserPreferencesService` ve `LocalizationService` buradadır. Yerelleştirme kaynakları (`Resources/Strings.resx`, `Strings.tr.resx`) Core derlemesine gömülüdür.
 - **Infrastructure:** Core ve Domain'e bağımlıdır. `AppPaths`, SQLite bağlantı fabrikası, şema geçişleri, ayar ve işlem depoları, dosya günlükçüsü ve `LogSanitizer` buradadır.
 - **Steam:** Core ve Domain'e bağımlıdır. Kayıt defteri/klasör sağlayıcıları, VDF ayrıştırıcı, kütüphane okuyucu, süreç yoklayıcı ve `SteamDetectionService` buradadır. Infrastructure'a bağımlı değildir.
-- **Presentation:** Core ve Domain'e bağımlıdır; WPF'e bağımlı değildir. `MainViewModel`, `DashboardViewModel`, `SteamStatusViewModel`, `SettingsViewModel` dahil tüm view model'ler, `RelayCommand`/`AsyncRelayCommand` ve `IThemeService` soyutlaması buradadır. Linux'ta birim testleri çalıştırılabilir.
+- **Library:** Core, Domain ve Steam'e (VDF ayrıştırıcı ve yol doğrulayıcı için) bağımlıdır. `AppManifestParser`, `GameLibraryService` ve `SteamGameLauncher` buradadır. Yalnızca yerel dosyaları okur; oyunları `steam://rungameid/<appid>` ile başlatır ve yalnızca kütüphane sınırı içindeki kurulum klasörünü açar.
+- **Presentation:** Core ve Domain'e bağımlıdır; WPF'e bağımlı değildir.     `MainViewModel`, `DashboardViewModel`, `SteamStatusViewModel`, `LibraryViewModel`, `SettingsViewModel` dahil tüm view model'ler, `RelayCommand`/`AsyncRelayCommand` ve `IThemeService` soyutlaması buradadır. Linux'ta birim testleri çalıştırılabilir.
 - **UI:** Core, Domain ve Presentation'a bağımlıdır. WPF görünümleri, `ThemeService` (tema uygulama), `Loc` işaretleme uzantısı, `HexToBrushConverter` ve tasarım sistemi buradadır. Infrastructure'ı tanımaz; veri klasörünü `IAppDataLocation` soyutlamasıyla alır.
 - **App:** Tümünü birleştiren tek giriş noktasıdır. Başka hiçbir proje App'e bağımlı değildir.
 
@@ -61,9 +63,18 @@ Başlangıçta kritik bir hata olursa `ILogger.LogCritical` çağrılır, kullan
 | --- | --- |
 | Kontrol Paneli | Çalışır: canlı Steam özeti, işlem geçmişi, yol haritası |
 | Steam Algılama | Çalışır: durum, ayrıntılar, kütüphaneler, yeniden algılama |
+| Oyun Kütüphanesi | Çalışır: `appmanifest_*.acf` tarama, arama, filtre, sıralama, onaylı oyun başlatma ve klasör açma |
 | Ayarlar | Çalışır: tema, vurgu rengi, dil, veri klasörü |
 | Hakkında | Çalışır: sürüm ve kapsam bilgisi |
-| Oyun Arama, Kütüphane, İndirmeler, Yedekleme, Kayıtlar | Bilgilendirme sayfası; işlevsel değil |
+| Oyun Arama, İndirmeler, Yedekleme, Kayıtlar | Bilgilendirme sayfası; işlevsel değil |
+
+### Yerel oyun kütüphanesi (Aşama 4)
+
+- `AppManifestParser`, `AppManifestParser.TryGetAppIdFromFileName` ile `appmanifest_<AppID>.acf` adını doğrular; içerik `VdfParser` ile veri olarak ayrıştırılır. Manifest içindeki AppID dosya adıyla eşleşmelidir. `installdir` tek bir güvenli klasör adı olmalıdır; ayraç, `..`, sürücü harfi, NUL ve kontrol karakterleri reddedilir. Böylece kurulum yolu kütüphanenin `steamapps/common` klasöründen dışarı çıkamaz.
+- `GameLibraryService`, yalnızca erişilebilir kütüphanelerin `steamapps` klasörlerini tarar. 1 MiB'tan büyük, bozuk, geçersiz veya yinelenen manifestler atlanır ve günlüğe yazılır; bir kütüphane okunamazsa diğerleri taranmaya devam eder. `StateFlags` bitlerine göre durum: `4` (FullyInstalled) Kurulu, `2` (UpdateRequired) Güncelleme gerekli, diğerleri (ör. `32` FilesMissing) Eksik veya hasarlı. Bu yalnızca manifestteki bayraklara dayanır; dosya listesiyle tam doğrulama yapılmaz.
+- `LibraryViewModel`, `SteamStatusViewModel.CurrentInstallation` üzerinden algılanan kütüphaneleri kullanır. Uygulama açılışında bir kez taranır; "Yeniden Tara" önce Steam algılamayı yeniler, sonra tarar. Arama oyun adında ve AppID'de çalışır; filtre Tümü/Kurulu/İlgi gerektiriyor; sıralama Ad A–Z, Ad Z–A ve En büyük önce seçenekleridir.
+- `SteamGameLauncher.LaunchGame` Steam URI'sini başlatır. `OpenFolder` hedef yolun `steamapps/common` altında olduğunu ve var olduğunu kontrol eder. Her iki işlem öncesi `IConfirmationService` ile kullanıcı onayı istenir; WPF uygulaması `DialogConfirmationService` ile yerel Evet/Hayır ileti kutusu gösterir. Hatalar kullanıcıya durum mesajı ve günlüğe yazılır.
+- Oyun dosyalarına, `appmanifest_*.acf` dosyalarına veya sahiplik kayıtlarına yazılmaz.
 
 ## 4. Veritabanı
 
@@ -109,7 +120,7 @@ CREATE TABLE operations (
 
 ## 6. Yerelleştirme
 
-- Kaynaklar: `src/ProjectFree.Core/Resources/Strings.resx` (nötr/İngilizce) ve `Strings.tr.resx` (Türkçe). Toplam 219 anahtar; iki dosyada aynı anahtar kümesi bir testle doğrulanır.
+- Kaynaklar: `src/ProjectFree.Core/Resources/Strings.resx` (nötr/İngilizce) ve `Strings.tr.resx` (Türkçe). Toplam 263 anahtar; iki dosyada aynı anahtar kümesi bir testle doğrulanır.
 - `LocalizationService` `ResourceManager` kullanır, seçili kültürü tutar ve dizinleyici (`this[string key]`) sunar.
 - Dil değişince `PropertyChanged("Item[]")` ve `PropertyChanged("Item")` yayılır; `LanguageChanged` olayı tetiklenir. `SetLanguage` global `CultureInfo.CurrentUICulture` değerini değiştirmez; böylece testler ve diğer bileşenler etkilenmez.
 - XAML'de sabit anahtarlar `{loc:Loc Anahtar}` biçimindedir. `LocExtension` dizinleyiciye `OneWay` bağlama döndürür; dil değişince metin anında yenilenir.
@@ -135,7 +146,7 @@ CREATE TABLE operations (
 
 ## 9. Hata yönetimi ve performans
 
-- Ağ çağrısı bu sürümde yoktur. Tüm dosya okumaları ve SQLite çağrıları asenkron API'lerle yapılır (`ReadAllTextAsync`, `OpenAsync`, `ExecuteReaderAsync`, vb.).
+- Ağ çağrısı bu sürümde yoktur. Tüm dosya okumaları ve SQLite çağrıları asenkron API'lerle yapılır (`ReadAllTextAsync`, `OpenAsync`, `ExecuteReaderAsync`, vb.). Manifest dosyaları en fazla 1 MiB okunur; kütüphane başına en fazla 5000 manifest taranır.
 - Steam algılama sırasında `libraryfolders.vdf` en fazla 1 MiB okunur; ayrıştırıcı 4 MiB girdi, 32 iç içe blok ve 500.000 belirteç sınırı uygular. Bozuk VDF tüm algılamayı düşürmez; yalnızca kurulum klasörüyle devam edilir.
 - `operations` tablosu yalnızca son 8 kaydı okuyacak şekilde sınırlandırılmıştır.
 - `SteamStatusViewModel` aynı anda yalnızca bir algılama çalıştırır.
@@ -155,7 +166,7 @@ Yeni modüller eklendiğinde izlenecek desen:
 
 ## 11. Bilinen sınırlamalar
 
-- Arayüz bu Linux ortamında çalıştırılamadı; görsel yerleşim gerçek Windows'ta doğrulanmadı. Duman testi Linux'ta yalnızca derlendi; ilk çalıştırması Windows CI'da yapılacak.
+- Arayüz bu Linux ortamında çalıştırılamadı; görsel yerleşim, yazı tipleri ve DPI davranışı gerçek Windows'ta bir insan tarafından hâlâ doğrulanmadı. Duman testi Windows CI'da geçti; test sayfa geçişlerini ve birkaç metni doğrular, görsel yerleşimi doğrulamaz.
 - Kayıt defteri okuma yalnızca Windows'ta çalışır; Windows dışı testler diğer sağlayıcıları ve geçici klasörleri kullanır.
 - Yükseltilmiş (yönetici) olarak başlatılan Steam kurulumları için kayıt defteri görünümü kapsamı Windows'ta ayrıca doğrulanmalıdır.
 - Özel başlık çubuğu ve `WM_GETMINMAXINFO` kancası farklı DPI ve çoklu monitör düzenlerinde Windows'ta elle test edilmelidir.
@@ -163,8 +174,8 @@ Yeni modüller eklendiğinde izlenecek desen:
 
 ## 12. Test stratejisi ve Windows CI
 
-- **Birim testleri (`ProjectFree.UnitTests`, 68 test):** Domain/Core/Steam/Presentation kodunu WPF olmadan test eder. `ViewModelTests.cs` içinde `SteamStatusViewModel` (bulundu/bulunamadı/hata durumları, algılama istisnası, son yolun kaydı, dil değişimi, eşzamanlı yeniden giriş, boş kütüphane listesi) ve `SettingsViewModel` (tema, hazır/özel vurgu rengi, dil değişimi, doğrulama, kayıt hatasında geri alma, işlem geçmişi) senaryoları vardır.
-- **Entegrasyon ve güvenlik testleri (12 + 36):** SQLite, geçişler, bozuk veritabanı kurtarma, simüle Steam algılama, günlük maskeleme, yol doğrulama ve SQL enjeksiyonu.
-- **UI duman testi (`tests/ProjectFree.UiSmokeTests`):** Çözüme dahil değildir; `net10.0-windows` ve `UseWPF` gerektirir. Test, `ProjectFree.exe` dosyasını geçici bir `PROJECTFREE_DATA_DIR` ve sahte bir `PROJECTFREE_STEAM_PATH` ile başlatır; `System.Windows.Automation` ile ana pencereyi bulur, `PageTitleText` başlığını okur ve kenar çubuğundaki `dashboard`, `steam`, `search`, `library`, `downloads`, `backups`, `settings`, `logs`, `about` AutomationId'li düğmelere tıklayarak dokuz sayfayı gezer. Steam sayfasında sahte kurulumun "bulundu" durumunu, kütüphane sayfasında yer tutucu başlığını doğrular. Başlıklar ilk sayfa başlığına göre Türkçe veya İngilizce beklenir. Başarısızlıkta geçici veri klasöründeki uygulama günlüğü hata iletisine eklenir.
-- Duman testinin dayandığı AutomationId'ler: kenar çubuğu düğmeleri `NavigationItem.Key`, sayfa başlığı `PageTitleText`, Steam durum başlığı `SteamStatusTitleText`, yer tutucu başlığı `PlaceholderTitleText`. Yeni etkileşimli denetimler eklenirken kararlı AutomationId verilmelidir.
-- **Windows CI (`.github/workflows/windows-ci.yml`):** `windows-latest` üzerinde .NET 10 kurar, çözümü Release derler, tüm çözüm testlerini çalıştırır, duman testi projesini derler ve gerçek EXE'ye karşı çalıştırır; TRX sonuçlarını artefakt olarak yükler. Windows dışı ortamlarda duman testi yalnızca derlenir.
+- **Birim testleri (`ProjectFree.UnitTests`, 101 test):** Domain/Core/Steam/Library/Presentation kodunu WPF olmadan test eder. `ViewModelTests.cs` içinde `SteamStatusViewModel` ve `SettingsViewModel`; `LibraryTests.cs` içinde `AppManifestParser` (AppID eşleşmesi, güvenli `installdir`, durum bayrakları, büyük/geçersiz alanlar), `GameLibraryService` (gerçek geçici klasörler, bozuk/geçersiz/yinelenen manifestler) ve `LibraryViewModel` (listeleme, arama, filtre, sıralama, onaylı başlatma/klasör açma, Steam yok/boş kütüphane/hata/dil değişimi) senaryoları vardır.
+- **Entegrasyon ve güvenlik testleri (13 + 44):** SQLite, geçişler, bozuk veritabanı kurtarma, simüle Steam algılama, simüle oyun kütüphanesi tarama, günlük maskeleme, yol doğrulama, manifest `installdir` geçiş yollarının reddi ve SQL enjeksiyonu.
+- **UI duman testi (`tests/ProjectFree.UiSmokeTests`):** Çözüme dahil değildir; `net10.0-windows` ve `UseWPF` gerektirir. Test, `ProjectFree.exe` dosyasını geçici bir `PROJECTFREE_DATA_DIR` ve sahte bir `PROJECTFREE_STEAM_PATH` ile başlatır; `System.Windows.Automation` ile ana pencereyi bulur, `PageTitleText` başlığını okur ve kenar çubuğundaki `dashboard`, `steam`, `search`, `library`, `downloads`, `backups`, `settings`, `logs`, `about` AutomationId'li düğmelere tıklayarak dokuz sayfayı gezer. Steam sayfasında sahte kurulumun "bulundu" durumunu, kütüphane sayfasında boş kütüphane başlığını (`LibraryEmptyTitleText`) doğrular. Başlıklar ilk sayfa başlığına göre Türkçe veya İngilizce beklenir. Başarısızlıkta geçici veri klasöründeki uygulama günlüğü hata iletisine eklenir.
+- Duman testinin dayandığı AutomationId'ler: kenar çubuğu düğmeleri `NavigationItem.Key`, sayfa başlığı `PageTitleText`, Steam durum başlığı `SteamStatusTitleText`, yer tutucu başlığı `PlaceholderTitleText`, kütüphane boş durum başlığı `LibraryEmptyTitleText`. Yeni etkileşimli denetimler eklenirken kararlı AutomationId verilmelidir.
+- **Windows CI (`.github/workflows/windows-ci.yml`):** `windows-latest` üzerinde .NET 10 kurar, çözümü Release derler, tüm çözüm testlerini çalıştırır, duman testi projesini derler ve gerçek EXE'ye karşı çalıştırır; TRX sonuçlarını artefakt olarak yükler ve "Verify test results" adımıyla ana testlerde hata olmadığını, duman testinin TRX dosyasında bulunduğunu ve geçtiğini doğrular. Windows dışı ortamlarda duman testi yalnızca derlenir. İlk başarılı çalıştırma 16 Aralık 2026'da yapıldı (run #2).
