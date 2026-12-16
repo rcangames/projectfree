@@ -260,6 +260,7 @@
   <data name="Library_State_Installed" xml:space="preserve"><value>Kurulu</value></data>
   <data name="Library_State_NeedsUpdate" xml:space="preserve"><value>Güncelleme gerekli</value></data>
   <data name="Library_State_Incomplete" xml:space="preserve"><value>Eksik veya hasarlı</value></data>
+  <data name="Library_State_FolderMissing" xml:space="preserve"><value>Kurulum klasörü eksik</value></data>
   <data name="Library_AppId" xml:space="preserve"><value>AppID {0}</value></data>
   <data name="Library_Label_Updated" xml:space="preserve"><value>Son güncelleme</value></data>
   <data name="Library_LastUpdated_Never" xml:space="preserve"><value>Bildirilmedi</value></data>

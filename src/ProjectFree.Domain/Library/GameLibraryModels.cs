@@ -30,6 +30,9 @@ public sealed record InstalledGame(
     uint StateFlags,
     DateTimeOffset? LastUpdatedUtc)
 {
+    /// <summary>True when the install folder is missing on disk or contains no files or folders.</summary>
+    public bool IsFolderMissing { get; init; }
+
     public bool IsFullyInstalled =>
         (StateFlags & GameStateFlags.FullyInstalled) != 0
         && (StateFlags & (GameStateFlags.UpdateRequired | GameStateFlags.FilesMissing | GameStateFlags.Uninstalled)) == 0;
@@ -37,11 +40,13 @@ public sealed record InstalledGame(
     public bool NeedsUpdate =>
         !IsFullyInstalled && (StateFlags & GameStateFlags.UpdateRequired) != 0;
 
-    public GameInstallState InstallState => IsFullyInstalled
-        ? GameInstallState.Installed
-        : NeedsUpdate
-            ? GameInstallState.NeedsUpdate
-            : GameInstallState.Incomplete;
+    public GameInstallState InstallState => IsFolderMissing
+        ? GameInstallState.Incomplete
+        : IsFullyInstalled
+            ? GameInstallState.Installed
+            : NeedsUpdate
+                ? GameInstallState.NeedsUpdate
+                : GameInstallState.Incomplete;
 }
 
 /// <summary>Outcome of one library scan. Skipped manifests are unreadable, invalid or duplicate files.</summary>

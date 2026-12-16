@@ -92,6 +92,14 @@ public sealed class GameLibraryService(ILogger<GameLibraryService> logger) : IGa
                             continue;
                         }
 
+                        if (IsInstallFolderMissing(game!))
+                        {
+                            game = game! with { IsFolderMissing = true };
+                            _logger.LogWarning(
+                                "The install folder for AppID {AppId} is missing or empty.",
+                                appId);
+                        }
+
                         if (!games.TryAdd(appId, game!))
                         {
                             skippedManifests++;
@@ -134,5 +142,27 @@ public sealed class GameLibraryService(ILogger<GameLibraryService> logger) : IGa
             scannedLibraries,
             unreadableLibraries,
             skippedManifests);
+    }
+
+    private bool IsInstallFolderMissing(InstalledGame game)
+    {
+        try
+        {
+            if (!Directory.Exists(game.InstallDirectory))
+            {
+                return true;
+            }
+
+            using var entries = Directory.EnumerateFileSystemEntries(game.InstallDirectory).GetEnumerator();
+            return !entries.MoveNext();
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            _logger.LogWarning(
+                exception,
+                "The install folder for AppID {AppId} could not be checked.",
+                game.AppId);
+            return false;
+        }
     }
 }

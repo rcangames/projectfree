@@ -20,6 +20,10 @@ public sealed class SimulatedGameLibraryTests
         var secondSteamApps = Path.Combine(secondLibrary, "steamapps");
         Directory.CreateDirectory(installSteamApps);
         Directory.CreateDirectory(secondSteamApps);
+        Directory.CreateDirectory(Path.Combine(installSteamApps, "common", "Team Fortress 2"));
+        await File.WriteAllTextAsync(
+            Path.Combine(installSteamApps, "common", "Team Fortress 2", "readme.txt"),
+            "game files");
 
         var vdf = $$"""
             "libraryfolders"
@@ -57,6 +61,10 @@ public sealed class SimulatedGameLibraryTests
         Assert.Equal([440u, 620u], games.Select(game => game.AppId));
         Assert.Equal(Path.Combine(Path.GetFullPath(install), "steamapps", "common", "Team Fortress 2"), games[0].InstallDirectory);
         Assert.Equal(Path.Combine(Path.GetFullPath(secondLibrary), "steamapps", "common", "Portal 2"), games[1].InstallDirectory);
+        Assert.False(games[0].IsFolderMissing);
+        Assert.Equal(ProjectFree.Domain.Library.GameInstallState.Installed, games[0].InstallState);
+        Assert.True(games[1].IsFolderMissing);
+        Assert.Equal(ProjectFree.Domain.Library.GameInstallState.Incomplete, games[1].InstallState);
     }
 
     private static string Escape(string path)

@@ -166,6 +166,18 @@ public sealed class GameLibraryServiceTests
         var secondSteamApps = Path.Combine(secondLibrary, "steamapps");
         Directory.CreateDirectory(firstSteamApps);
         Directory.CreateDirectory(secondSteamApps);
+        Directory.CreateDirectory(Path.Combine(firstLibrary, "steamapps", "common", "Team Fortress 2"));
+        Directory.CreateDirectory(Path.Combine(secondLibrary, "steamapps", "common", "Half-Life 2"));
+        Directory.CreateDirectory(Path.Combine(firstLibrary, "steamapps", "common", "Portal 2"));
+        await File.WriteAllTextAsync(
+            Path.Combine(firstLibrary, "steamapps", "common", "Team Fortress 2", "readme.txt"),
+            "game files");
+        await File.WriteAllTextAsync(
+            Path.Combine(secondLibrary, "steamapps", "common", "Half-Life 2", "readme.txt"),
+            "game files");
+        await File.WriteAllTextAsync(
+            Path.Combine(firstLibrary, "steamapps", "common", "Portal 2", "readme.txt"),
+            "game files");
 
         await File.WriteAllTextAsync(
             Path.Combine(firstSteamApps, "appmanifest_440.acf"),
@@ -215,6 +227,41 @@ public sealed class GameLibraryServiceTests
         Assert.Equal(GameInstallState.NeedsUpdate, games[2].InstallState);
         Assert.Equal(GameInstallState.Incomplete, games[3].InstallState);
         Assert.Equal(Path.Combine(Path.GetFullPath(firstLibrary), "steamapps", "common", "Team Fortress 2"), games[1].InstallDirectory);
+    }
+
+    [Fact]
+    public async Task ScanAsync_MissingOrEmptyInstallFolders_MarkGamesAsIncomplete()
+    {
+        using var temp = new TestDirectory();
+        var library = temp.CreateDirectory("Steam");
+        var steamApps = Path.Combine(library, "steamapps");
+        Directory.CreateDirectory(steamApps);
+        Directory.CreateDirectory(Path.Combine(steamApps, "common", "Empty Game"));
+        Directory.CreateDirectory(Path.Combine(steamApps, "common", "Present Game"));
+        await File.WriteAllTextAsync(Path.Combine(steamApps, "common", "Present Game", "data.bin"), "data");
+
+        await File.WriteAllTextAsync(
+            Path.Combine(steamApps, "appmanifest_10.acf"),
+            Manifest("10", "Missing Game", "Missing Game", "1024", "4"));
+        await File.WriteAllTextAsync(
+            Path.Combine(steamApps, "appmanifest_20.acf"),
+            Manifest("20", "Empty Game", "Empty Game", "1024", "4"));
+        await File.WriteAllTextAsync(
+            Path.Combine(steamApps, "appmanifest_30.acf"),
+            Manifest("30", "Present Game", "Present Game", "1024", "4"));
+
+        var service = new GameLibraryService(NullLogger<GameLibraryService>.Instance);
+
+        var result = await service.ScanAsync([new SteamLibrary(Path.GetFullPath(library), true, 3)]);
+
+        var games = result.Games.OrderBy(game => game.AppId).ToArray();
+        Assert.Equal(3, games.Length);
+        Assert.True(games[0].IsFolderMissing);
+        Assert.Equal(GameInstallState.Incomplete, games[0].InstallState);
+        Assert.True(games[1].IsFolderMissing);
+        Assert.Equal(GameInstallState.Incomplete, games[1].InstallState);
+        Assert.False(games[2].IsFolderMissing);
+        Assert.Equal(GameInstallState.Installed, games[2].InstallState);
     }
 
     [Fact]
@@ -333,6 +380,29 @@ public sealed class LibraryViewModelTests
         context.ViewModel.SetFilterCommand.Execute("unknown");
         context.ViewModel.SetSortCommand.Execute("unknown");
         Assert.Equal(GameLibrarySort.SizeDescending, context.ViewModel.Sort);
+    }
+
+    [Fact]
+    public async Task MissingInstallFolder_ShowsFolderMissingStateAndAttentionFilter()
+    {
+        var context = await CreateFoundContextAsync(
+            CreateGame(440, "Team Fortress 2"),
+            CreateGame(999, "Gone Game", folderMissing: true));
+        context.LibraryService.Result = new GameLibraryScanResult(context.Games, 1, 0, 0);
+        await context.ViewModel.InitializeAsync();
+
+        var gone = context.ViewModel.VisibleGames.Single(game => game.AppId == 999);
+        Assert.True(gone.IsFolderMissing);
+        Assert.False(gone.IsInstalled);
+        Assert.True(gone.NeedsAttention);
+        Assert.Equal("Install folder missing", gone.InstallStateText);
+
+        context.ViewModel.SetFilterCommand.Execute("attention");
+        Assert.Single(context.ViewModel.VisibleGames);
+        Assert.Equal(999u, context.ViewModel.VisibleGames[0].AppId);
+
+        context.Localization.SetLanguage("tr");
+        Assert.Equal("Kurulum klasörü eksik", context.ViewModel.VisibleGames[0].InstallStateText);
     }
 
     [Fact]
@@ -472,7 +542,8 @@ public sealed class LibraryViewModelTests
         uint appId,
         string name,
         long size = 1024,
-        uint flags = GameStateFlags.FullyInstalled)
+        uint flags = GameStateFlags.FullyInstalled,
+        bool folderMissing = false)
     {
         return new InstalledGame(
             appId,
@@ -481,7 +552,10 @@ public sealed class LibraryViewModelTests
             $"/opt/steam/steamapps/common/{name}",
             size,
             flags,
-            DateTimeOffset.FromUnixTimeSeconds(1_700_000_000));
+            DateTimeOffset.FromUnixTimeSeconds(1_700_000_000))
+        {
+            IsFolderMissing = folderMissing
+        };
     }
 
     private static LocalizationService CreateLocalization(string languageCode)

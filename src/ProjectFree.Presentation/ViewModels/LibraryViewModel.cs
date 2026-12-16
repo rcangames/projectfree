@@ -496,12 +496,16 @@ public sealed class InstalledGameItemViewModel : ObservableObject
 
     public bool NeedsAttention => !IsInstalled;
 
-    public string InstallStateText => _localization[Game.InstallState switch
-    {
-        GameInstallState.Installed => "Library_State_Installed",
-        GameInstallState.NeedsUpdate => "Library_State_NeedsUpdate",
-        _ => "Library_State_Incomplete"
-    }];
+    public bool IsFolderMissing => Game.IsFolderMissing;
+
+    public string InstallStateText => _localization[Game.IsFolderMissing
+        ? "Library_State_FolderMissing"
+        : Game.InstallState switch
+        {
+            GameInstallState.Installed => "Library_State_Installed",
+            GameInstallState.NeedsUpdate => "Library_State_NeedsUpdate",
+            _ => "Library_State_Incomplete"
+        }];
 
     public string StateGlyph => Game.InstallState switch
     {

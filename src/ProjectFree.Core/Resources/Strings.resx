@@ -260,6 +260,7 @@
   <data name="Library_State_Installed" xml:space="preserve"><value>Installed</value></data>
   <data name="Library_State_NeedsUpdate" xml:space="preserve"><value>Update required</value></data>
   <data name="Library_State_Incomplete" xml:space="preserve"><value>Incomplete or damaged</value></data>
+  <data name="Library_State_FolderMissing" xml:space="preserve"><value>Install folder missing</value></data>
   <data name="Library_AppId" xml:space="preserve"><value>AppID {0}</value></data>
   <data name="Library_Label_Updated" xml:space="preserve"><value>Last updated</value></data>
   <data name="Library_LastUpdated_Never" xml:space="preserve"><value>Not reported</value></data>

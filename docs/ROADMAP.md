@@ -9,7 +9,7 @@ Bu belge, geliştirme aşamalarının hangi bölümünün tamamlandığını, ha
 | 1 | Proje temeli ve mimari | **Tamamlandı** |
 | 2 | Ana arayüz ve tasarım sistemi | **İlk sürüm tamamlandı**; planlanan sayfalar henüz yer tutucu |
 | 3 | Steam algılama ve AppID arama | **Kısmi**: Steam algılama tamamlandı; AppID arama yapılmadı |
-| 4 | Yerel oyun kütüphanesi | **Kısmi**: manifest okuma, listeleme, arama, filtre, sıralama, onaylı başlatma ve klasör açma var; dosya listesiyle tam doğrulama yok |
+| 4 | Yerel oyun kütüphanesi | **Kısmi**: manifest okuma, klasör varlık kontrolü, listeleme, arama, filtre, sıralama, onaylı başlatma ve klasör açma var; depot manifest dosya listesiyle tam doğrulama yok |
 | 5 | İndirme yönetimi | Başlanmadı |
 | 6 | Doğrulama, onarma ve yedekleme | Başlanmadı |
 | 7 | Depot ve manifest bilgi ekranları | Başlanmadı |
@@ -32,13 +32,13 @@ Yapılanlar:
 - Özel başlık çubuğu ve `WindowChrome`; simge durumuna küçültme, büyütme/geri alma, kapatma; monitör çalışma alanına sınırlı büyütme.
 - Kenar çubuğu ve grup başlıkları; planlanan sayfalarda "Planlandı" rozeti.
 - Koyu ve açık paletler; 6 hazır vurgu rengi + özel HEX girişi; anında tema değişimi; SQLite'ta kalıcılık.
-- Türkçe ve İngilizce; çalışma zamanında dil değiştirme; 263 kaynak anahtarı.
+- Türkçe ve İngilizce; çalışma zamanında dil değiştirme; 264 kaynak anahtarı.
 - Kontrol Paneli: gerçek Steam özeti, işlem geçmişi, yol haritası, güvenlik notu.
 - Steam Algılama sayfası: durum, ayrıntılar, kütüphaneler, yardım.
 - Ayarlar, Hakkında ve planlanan modüller için dürüst bilgilendirme sayfaları.
 - Tasarım sistemi: düğmeler, kartlar, girdiler, gezinme, rozetler, tipografi, odak stilleri, simgeler.
 - View model'ler WPF'ten bağımsız `ProjectFree.Presentation` projesine ayrıldı; Steam durum ve ayarlar view model'leri için 21 birim testi eklendi (birim testleri toplamı 68).
-- Gerçek `ProjectFree.exe` dosyasını UI Automation ile başlatıp dokuz ana sayfayı gezen duman testi (`tests/ProjectFree.UiSmokeTests`) ve Windows CI iş akışı (`.github/workflows/windows-ci.yml`) eklendi. Duman testi Windows CI'da ilk kez 16 Aralık 2026'da çalıştı ve geçti (run #2). CI'daki "Verify test results" adımı ana testlerin hatasız olmasını ve duman testi TRX sonucunun en az bir geçen test içermesini zorunlu kılar. Bu Linux ortamında duman testi yalnızca derlenir.
+- Gerçek `ProjectFree.exe` dosyasını UI Automation ile başlatıp dokuz ana sayfayı gezen duman testi (`tests/ProjectFree.UiSmokeTests`) ve Windows CI iş akışı (`.github/workflows/windows-ci.yml`) eklendi. Duman testi Windows CI'da ilk kez 16 Aralık 2026'da çalıştı ve geçti (run #2). Kütüphane boş başlığını doğrulayan güncellenmiş duman testi 16 Aralık 2026'da run #3'te geçti. CI'daki "Verify test results" adımı ana testlerin hatasız olmasını ve duman testi TRX sonucunun en az bir geçen test içermesini zorunlu kılar. Bu Linux ortamında duman testi yalnızca derlenir.
 
 Sonraki işler (Arayüz):
 
@@ -77,12 +77,13 @@ Tamamlananlar:
 - `SteamGameLauncher`: oyunu `steam://rungameid/<appid>` ile başlatır; kurulum klasörünü yalnızca kütüphanenin `steamapps/common` klasörü içindeyse ve klasör varsa açar.
 - Her iki işlem öncesi kullanıcı onayı istenir (`IConfirmationService`, WPF'te `DialogConfirmationService`).
 - `StateFlags` bayraklarına göre Kurulu / Güncelleme gerekli / Eksik veya hasarlı durumu gösterilir.
-- Birim, entegrasyon ve güvenlik testleri eklendi (manifest ayrıştırma, tarama, view model, geçiş yolu reddi).
-- Duman testi kütüphane sayfasında boş kütüphane başlığını doğrular; Windows CI'da güncellenmiş haliyle geçmesi beklenir.
+- Kurulum klasörü denetimi: her oyunun `steamapps/common/<installdir>` klasörünün diskte var ve boş olmaması kontrol edilir. Klasör yoksa veya boşsa oyun "Kurulum klasörü eksik" olarak işaretlenir ve eksik/hasarlı sayılır. Klasör okunamazsa yanlış sonuç vermemek için kontrol atlanır.
+- Birim, entegrasyon ve güvenlik testleri eklendi (manifest ayrıştırma, tarama, eksik/boş klasör, view model, geçiş yolu reddi); toplam 160 test.
+- Duman testi kütüphane sayfasında boş kütüphane başlığını doğrular; 16 Aralık 2026'da Windows CI run #3'te geçti.
 
 Kalanlar:
 
-- Eksik/hasarlı kurulum tespiti için dosya listesiyle karşılaştırma (şu an yalnızca manifest bayrakları kullanılır).
+- Eksik/hasarlı dosya tespiti için Steam'in yerel depot manifest dosyalarındaki (`depotcache` veya kütüphane altındaki `depotcache`) dosya listesiyle karşılaştırma (şu an yalnızca manifest bayrakları ve klasör varlığı/boş olmama kontrolü kullanılır; şifreli dosya adları ve eksik depot manifestleri ayrıca ele alınmalıdır).
 - Gerçek Steam kurulumunda ve gerçek oyunlarla manuel doğrulama.
 - Sahiplik kayıtlarını değiştirmeme, sahte lisans üretmeme kuralı korunur.
 
@@ -135,7 +136,7 @@ Kalanlar:
 ## Bu teslimde bilinen sınırlamalar
 
 1. WPF arayüzü Linux'ta çalıştırılamadı; gerçek ekran görüntüsü yoktur. Windows CI'daki duman testi gerçek EXE'yi başlatıp dokuz sayfayı gezdi ve geçti; ancak görsel yerleşim, yazı tipleri ve yüksek DPI hâlâ Windows'ta bir insan tarafından kontrol edilmelidir.
-2. Gerçek Steam istemcisiyle algılama ve gerçek oyun manifestleriyle kütüphane taraması denenmedi; kütüphane testleri geçici sahte klasörlerle, Windows CI'daki duman testi ise boş sahte bir Steam klasörüyle çalışır.
+2. Gerçek Steam istemcisiyle algılama ve gerçek oyun manifestleriyle kütüphane taraması denenmedi; kütüphane testleri geçici sahte klasörlerle, Windows CI'daki duman testi ise boş sahte bir Steam klasörüyle çalışır. Klasör denetimi yalnızca varlık ve boş olmama durumuna bakar; dosya bazında doğrulama yoktur.
 3. Steam hesap entegrasyonu, AppID arama ve diğer planlanan modüller yoktur.
 4. Güncelleme imzalama, yükleyici ve tanılama dışa aktarma yoktur.
 5. Kullanıcı verilerini silen/değiştiren işlemler bu sürümde yoktur; bu nedenle onay akışı gerektiren bir işlem de yoktur.
