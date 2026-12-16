@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve"><value>Project Free</value></data>
+  <data name="App_Tagline" xml:space="preserve"><value>Steam için modern oyun yönetimi</value></data>
+  <data name="App_Fatal_Title" xml:space="preserve"><value>Project Free başlatılamadı</value></data>
+  <data name="App_Fatal_Message" xml:space="preserve"><value>Project Free başlatılırken kritik bir hata oluştu. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
+  <data name="App_Unhandled_Message" xml:space="preserve"><value>Beklenmeyen bir hata oluştu. İşlem tamamlanamadı; ayrıntılar kayıt dosyasına yazıldı.</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>Yeniden dene</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Yenile</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Bilinmiyor</value></data>
+  <data name="Shell_Titlebar_Hint" xml:space="preserve"><value>Project Free — Steam oyun yönetimi</value></data>
+  <data name="Shell_Badge_Planned" xml:space="preserve"><value>Planlandı</value></data>
+  <data name="Shell_Sidebar_Footer" xml:space="preserve"><value>Yerel öncelikli · Güvenli tasarım</value></data>
+  <data name="Shell_Nav_Section_Overview" xml:space="preserve"><value>GENEL BAKIŞ</value></data>
+  <data name="Shell_Nav_Section_Steam" xml:space="preserve"><value>STEAM</value></data>
+  <data name="Shell_Nav_Section_Tools" xml:space="preserve"><value>ARAÇLAR</value></data>
+  <data name="Shell_Nav_Section_System" xml:space="preserve"><value>SİSTEM</value></data>
+  <data name="Shell_Nav_Dashboard" xml:space="preserve"><value>Kontrol Paneli</value></data>
+  <data name="Shell_Nav_Steam" xml:space="preserve"><value>Steam Algılama</value></data>
+  <data name="Shell_Nav_Library" xml:space="preserve"><value>Oyun Kütüphanesi</value></data>
+  <data name="Shell_Nav_Search" xml:space="preserve"><value>Oyun Arama</value></data>
+  <data name="Shell_Nav_Downloads" xml:space="preserve"><value>İndirme Yöneticisi</value></data>
+  <data name="Shell_Nav_Backups" xml:space="preserve"><value>Yedekleme</value></data>
+  <data name="Shell_Nav_Settings" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Shell_Nav_Logs" xml:space="preserve"><value>Kayıtlar</value></data>
+  <data name="Shell_Nav_About" xml:space="preserve"><value>Project Free Hakkında</value></data>
+  <data name="Shell_Window_Minimize" xml:space="preserve"><value>Simge durumuna küçült</value></data>
+  <data name="Shell_Window_Maximize" xml:space="preserve"><value>Ekranı kapla</value></data>
+  <data name="Shell_Window_Restore" xml:space="preserve"><value>Önceki boyuta getir</value></data>
+  <data name="Shell_Window_Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Page_Dashboard_Title" xml:space="preserve"><value>Kontrol Paneli</value></data>
+  <data name="Page_Dashboard_Subtitle" xml:space="preserve"><value>Steam kurulumunuzun ve Project Free'nin genel durumu.</value></data>
+  <data name="Page_Steam_Title" xml:space="preserve"><value>Steam Algılama</value></data>
+  <data name="Page_Steam_Subtitle" xml:space="preserve"><value>Kurulu Steam istemcisini, kütüphane klasörlerini ve çalışma durumunu inceleyin.</value></data>
+  <data name="Page_Library_Title" xml:space="preserve"><value>Oyun Kütüphanesi</value></data>
+  <data name="Page_Library_Subtitle" xml:space="preserve"><value>Yüklü Steam oyunlarını tek yerden yönetin.</value></data>
+  <data name="Page_Search_Title" xml:space="preserve"><value>Oyun Arama</value></data>
+  <data name="Page_Search_Subtitle" xml:space="preserve"><value>Steam AppID ile oyun bilgilerini görüntüleyin.</value></data>
+  <data name="Page_Downloads_Title" xml:space="preserve"><value>İndirme Yöneticisi</value></data>
+  <data name="Page_Downloads_Subtitle" xml:space="preserve"><value>İndirme kuyruğunu ve Steam indirmelerini izleyin.</value></data>
+  <data name="Page_Backups_Title" xml:space="preserve"><value>Yedekleme Yöneticisi</value></data>
+  <data name="Page_Backups_Subtitle" xml:space="preserve"><value>Oyun dosyalarınızı yedekleyin ve geri yükleyin.</value></data>
+  <data name="Page_Settings_Title" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Page_Settings_Subtitle" xml:space="preserve"><value>Görünüm, dil ve uygulama tercihlerinizi yönetin.</value></data>
+  <data name="Page_Logs_Title" xml:space="preserve"><value>Kayıtlar ve Hata Raporları</value></data>
+  <data name="Page_Logs_Subtitle" xml:space="preserve"><value>İşlem kayıtlarını inceleyin ve tanılama raporu oluşturun.</value></data>
+  <data name="Page_About_Title" xml:space="preserve"><value>Project Free Hakkında</value></data>
+  <data name="Page_About_Subtitle" xml:space="preserve"><value>Sürüm bilgileri, mimari ve yasal notlar.</value></data>
+  <data name="Dashboard_Hero_Eyebrow" xml:space="preserve"><value>STEAM YARDIMCISI</value></data>
+  <data name="Dashboard_Hero_Title" xml:space="preserve"><value>Oyunlarınız. Tek kontrol merkezi.</value></data>
+  <data name="Dashboard_Hero_Description" xml:space="preserve"><value>Project Free, Steam istemcinizi algılar; kütüphanenizi ve indirmelerinizi güvenli, resmî Steam işlevleri üzerinden yönetmeyi amaçlar.</value></data>
+  <data name="Dashboard_Hero_Phase_Caption" xml:space="preserve"><value>GEÇERLİ AŞAMA</value></data>
+  <data name="Dashboard_Hero_Phase_Value" xml:space="preserve"><value>Aşama 1–3 · Temel, arayüz ve Steam algılama</value></data>
+  <data name="Dashboard_Hero_Refresh" xml:space="preserve"><value>Steam'i Yeniden Algıla</value></data>
+  <data name="Dashboard_Stat_Installation" xml:space="preserve"><value>KURULUM KONUMU</value></data>
+  <data name="Dashboard_Stat_Libraries" xml:space="preserve"><value>KÜTÜPHANE KLASÖRÜ</value></data>
+  <data name="Dashboard_Stat_Client" xml:space="preserve"><value>STEAM İSTEMCİSİ</value></data>
+  <data name="Dashboard_Stat_LastCheck" xml:space="preserve"><value>SON KONTROL</value></data>
+  <data name="Dashboard_Stat_None" xml:space="preserve"><value>Henüz algılanmadı</value></data>
+  <data name="Dashboard_Stat_Running" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="Dashboard_Stat_NotRunning" xml:space="preserve"><value>Çalışmıyor</value></data>
+  <data name="Dashboard_Notice_Title" xml:space="preserve"><value>Yetkili ve güvenli entegrasyon</value></data>
+  <data name="Dashboard_Notice_Body" xml:space="preserve"><value>Project Free yalnızca Steam'in desteklenen istemci işlevlerini kullanır. Steam şifrenizi istemez veya saklamaz. Lisans, DRM veya içerik dağıtım kontrollerini atlatmaz.</value></data>
+  <data name="Dashboard_Recent_Title" xml:space="preserve"><value>Son İşlemler</value></data>
+  <data name="Dashboard_Recent_Subtitle" xml:space="preserve"><value>Project Free tarafından kaydedilen en yeni işlemler.</value></data>
+  <data name="Dashboard_Recent_Empty" xml:space="preserve"><value>Henüz kayıtlı işlem yok.</value></data>
+  <data name="Dashboard_Modules_Title" xml:space="preserve"><value>Geliştirme Yol Haritası</value></data>
+  <data name="Dashboard_Modules_Subtitle" xml:space="preserve"><value>Hangi modülün hangi aşamada olduğunu açıkça görün. Planlanan modüller henüz işlevsel değildir.</value></data>
+  <data name="Module_SteamDetection_Title" xml:space="preserve"><value>Steam Algılama</value></data>
+  <data name="Module_SteamDetection_Status" xml:space="preserve"><value>Bu sürümde etkin</value></data>
+  <data name="Module_SteamDetection_Desc" xml:space="preserve"><value>Kurulum, kütüphaneler ve istemci durumu.</value></data>
+  <data name="Module_Core_Title" xml:space="preserve"><value>Temel Altyapı</value></data>
+  <data name="Module_Core_Status" xml:space="preserve"><value>Bu sürümde etkin</value></data>
+  <data name="Module_Core_Desc" xml:space="preserve"><value>SQLite ayarları, yapılandırılmış kayıtlar, tema ve dil.</value></data>
+  <data name="Module_Search_Title" xml:space="preserve"><value>AppID ile Oyun Arama</value></data>
+  <data name="Module_Search_Status" xml:space="preserve"><value>Aşama 3'te planlandı</value></data>
+  <data name="Module_Search_Desc" xml:space="preserve"><value>Herkese açık Steam verileriyle oyun bilgisi.</value></data>
+  <data name="Module_Library_Title" xml:space="preserve"><value>Oyun Kütüphanesi</value></data>
+  <data name="Module_Library_Status" xml:space="preserve"><value>Aşama 4'te planlandı</value></data>
+  <data name="Module_Library_Desc" xml:space="preserve"><value>Yüklü oyunların listesi ve kurulum bilgileri.</value></data>
+  <data name="Module_Downloads_Title" xml:space="preserve"><value>İndirme Yönetimi</value></data>
+  <data name="Module_Downloads_Status" xml:space="preserve"><value>Aşama 5'te planlandı</value></data>
+  <data name="Module_Downloads_Desc" xml:space="preserve"><value>Steam destekli kuyruk ve ilerleme takibi.</value></data>
+  <data name="Module_Backups_Title" xml:space="preserve"><value>Doğrulama ve Yedekleme</value></data>
+  <data name="Module_Backups_Status" xml:space="preserve"><value>Aşama 6'da planlandı</value></data>
+  <data name="Module_Backups_Desc" xml:space="preserve"><value>Steam doğrulaması, yedekleme ve geri yükleme.</value></data>
+  <data name="Operation_AppStarted" xml:space="preserve"><value>Uygulama başlatıldı</value></data>
+  <data name="Operation_AppStopped" xml:space="preserve"><value>Uygulama kapatıldı</value></data>
+  <data name="Operation_SteamFound" xml:space="preserve"><value>Steam kurulumu algılandı</value></data>
+  <data name="Operation_SteamNotFound" xml:space="preserve"><value>Steam kurulumu bulunamadı</value></data>
+  <data name="Operation_SteamError" xml:space="preserve"><value>Steam algılama hatası</value></data>
+  <data name="Operation_SettingsChanged" xml:space="preserve"><value>Ayar güncellendi</value></data>
+  <data name="Operation_Detail_Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="Operation_Detail_Accent" xml:space="preserve"><value>Vurgu rengi</value></data>
+  <data name="Operation_Detail_Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="Operation_Detail_None" xml:space="preserve"><value>Ek ayrıntı yok</value></data>
+  <data name="Steam_Status_Idle_Title" xml:space="preserve"><value>Steam henüz kontrol edilmedi</value></data>
+  <data name="Steam_Status_Idle_Desc" xml:space="preserve"><value>Durumu görmek için algılamayı başlatın.</value></data>
+  <data name="Steam_Status_Checking_Title" xml:space="preserve"><value>Steam kontrol ediliyor…</value></data>
+  <data name="Steam_Status_Checking_Desc" xml:space="preserve"><value>Kayıt defteri ve standart kurulum klasörleri taranıyor.</value></data>
+  <data name="Steam_Status_Found_Title" xml:space="preserve"><value>Steam kurulumu bulundu</value></data>
+  <data name="Steam_Status_Found_Desc" xml:space="preserve"><value>Steam istemcisi bu bilgisayarda kurulu.</value></data>
+  <data name="Steam_Status_NotFound_Title" xml:space="preserve"><value>Steam kurulumu bulunamadı</value></data>
+  <data name="Steam_Status_NotFound_Desc" xml:space="preserve"><value>Kayıt defteri kayıtlarında ve standart klasörlerde steam.exe bulunamadı. Steam'i varsayılan bir konuma kurun veya aşağıdan yeniden algılayın.</value></data>
+  <data name="Steam_Status_Error_Title" xml:space="preserve"><value>Steam algılanamadı</value></data>
+  <data name="Steam_Status_Error_AccessDenied" xml:space="preserve"><value>Steam klasörüne erişim reddedildi. Uygulamayı normal kullanıcı yetkileriyle çalıştırın, klasör izinlerini kontrol edin ve yeniden deneyin.</value></data>
+  <data name="Steam_Status_Error_Invalid" xml:space="preserve"><value>Steam kurulumu geçersiz görünüyor. Kurulum klasöründe steam.exe ve steamapps bulunmalıdır.</value></data>
+  <data name="Steam_Status_Error_Unexpected" xml:space="preserve"><value>Steam algılanırken beklenmeyen bir hata oluştu. Ayrıntılar kayıt dosyasında.</value></data>
+  <data name="Steam_Label_InstallPath" xml:space="preserve"><value>Kurulum klasörü</value></data>
+  <data name="Steam_Label_Source" xml:space="preserve"><value>Algılama kaynağı</value></data>
+  <data name="Steam_Label_LastCheck" xml:space="preserve"><value>Son kontrol</value></data>
+  <data name="Steam_Label_Executable" xml:space="preserve"><value>Çalıştırılabilir dosya</value></data>
+  <data name="Steam_Label_ClientState" xml:space="preserve"><value>İstemci durumu</value></data>
+  <data name="Steam_Status_Running" xml:space="preserve"><value>Çalışıyor</value></data>
+  <data name="Steam_Status_NotRunning" xml:space="preserve"><value>Çalışmıyor</value></data>
+  <data name="Steam_Action_Detect" xml:space="preserve"><value>Tekrar Algıla</value></data>
+  <data name="Steam_Action_Refresh" xml:space="preserve"><value>Durumu Yenile</value></data>
+  <data name="Steam_Details_Title" xml:space="preserve"><value>Kurulum ayrıntıları</value></data>
+  <data name="Steam_Library_Count" xml:space="preserve"><value>{0} klasör</value></data>
+  <data name="Steam_Libraries_Title" xml:space="preserve"><value>Steam kütüphaneleri</value></data>
+  <data name="Steam_Libraries_Subtitle" xml:space="preserve"><value>libraryfolders.vdf dosyasından okunan ve kurulum klasörünü içeren kütüphaneler.</value></data>
+  <data name="Steam_Libraries_Empty" xml:space="preserve"><value>Kütüphane klasörü bulunamadı.</value></data>
+  <data name="Steam_Library_Accessible" xml:space="preserve"><value>Erişilebilir</value></data>
+  <data name="Steam_Library_Unavailable" xml:space="preserve"><value>Erişilemiyor</value></data>
+  <data name="Steam_Library_PathMissing" xml:space="preserve"><value>Bu klasör şu anda erişilebilir değil veya taşınmış.</value></data>
+  <data name="Steam_Library_Apps" xml:space="preserve"><value>{0} kayıtlı uygulama</value></data>
+  <data name="Steam_Library_Index" xml:space="preserve"><value>Kütüphane {0}</value></data>
+  <data name="Steam_LastChecked_Never" xml:space="preserve"><value>Henüz kontrol edilmedi</value></data>
+  <data name="Steam_Running_Note" xml:space="preserve"><value>Steam'in çalışıp çalışmadığı steam işlemi üzerinden kontrol edilir.</value></data>
+  <data name="Steam_NotFound_Help_Title" xml:space="preserve"><value>Ne yapabilirsiniz?</value></data>
+  <data name="Steam_NotFound_Help_Step1" xml:space="preserve"><value>Steam'i resmî kurulum aracıyla varsayılan bir klasöre kurun.</value></data>
+  <data name="Steam_NotFound_Help_Step2" xml:space="preserve"><value>Steam başka bir sürücüdeyse PROJECTFREE_STEAM_PATH ortam değişkenini steam.exe dosyasının bulunduğu klasöre ayarlayın.</value></data>
+  <data name="Steam_NotFound_Help_Step3" xml:space="preserve"><value>Ardından "Tekrar Algıla" düğmesine basın.</value></data>
+  <data name="Steam_Source_Registry" xml:space="preserve"><value>Windows Kayıt Defteri</value></data>
+  <data name="Steam_Source_DefaultPath" xml:space="preserve"><value>Standart kurulum klasörü</value></data>
+  <data name="Steam_Source_Environment" xml:space="preserve"><value>Ortam değişkeni</value></data>
+  <data name="Steam_Source_Preferred" xml:space="preserve"><value>Kayıtlı konum</value></data>
+  <data name="Steam_Source_Unknown" xml:space="preserve"><value>Bilinmiyor</value></data>
+  <data name="Settings_Appearance_Title" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Settings_Appearance_Desc" xml:space="preserve"><value>Tema ve vurgu rengi tüm uygulamaya anında uygulanır ve yerel SQLite veritabanında saklanır.</value></data>
+  <data name="Settings_Theme_Label" xml:space="preserve"><value>Tema</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Koyu</value></data>
+  <data name="Settings_Theme_Dark_Desc" xml:space="preserve"><value>Düşük ışıkta göz yormayan derin yüzeyler.</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Açık</value></data>
+  <data name="Settings_Theme_Light_Desc" xml:space="preserve"><value>Gündüz kullanımı için net ve aydınlık yüzeyler.</value></data>
+  <data name="Settings_Accent_Label" xml:space="preserve"><value>Vurgu rengi</value></data>
+  <data name="Settings_Accent_Desc" xml:space="preserve"><value>Hazır renklerden birini seçin veya kendi HEX kodunuzu girin.</value></data>
+  <data name="Settings_Accent_Custom_Label" xml:space="preserve"><value>Özel renk (HEX)</value></data>
+  <data name="Settings_Accent_Custom_Placeholder" xml:space="preserve"><value>#22D3EE</value></data>
+  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Uygula</value></data>
+  <data name="Settings_Accent_Invalid" xml:space="preserve"><value>Geçerli bir HEX kodu girin. Örnek: #22D3EE</value></data>
+  <data name="Settings_Accent_Ocean" xml:space="preserve"><value>Okyanus</value></data>
+  <data name="Settings_Accent_Violet" xml:space="preserve"><value>Menekşe</value></data>
+  <data name="Settings_Accent_Emerald" xml:space="preserve"><value>Zümrüt</value></data>
+  <data name="Settings_Accent_Amber" xml:space="preserve"><value>Kehribar</value></data>
+  <data name="Settings_Accent_Rose" xml:space="preserve"><value>Gül</value></data>
+  <data name="Settings_Accent_Azure" xml:space="preserve"><value>Çelik Mavisi</value></data>
+  <data name="Settings_Language_Title" xml:space="preserve"><value>Dil</value></data>
+  <data name="Settings_Language_Desc" xml:space="preserve"><value>Arayüz dili uygulamayı yeniden başlatmadan değişir.</value></data>
+  <data name="Settings_Language_Label" xml:space="preserve"><value>Arayüz dili</value></data>
+  <data name="Settings_Language_Turkish" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Settings_Language_English" xml:space="preserve"><value>English</value></data>
+  <data name="Settings_Data_Title" xml:space="preserve"><value>Veri ve gizlilik</value></data>
+  <data name="Settings_Data_Desc" xml:space="preserve"><value>Project Free yalnızca tercihlerinizi ve işlem kayıtlarını yerel SQLite veritabanında saklar. Steam şifresi, çerezi veya oturum belirteci saklanmaz.</value></data>
+  <data name="Settings_Data_Location_Label" xml:space="preserve"><value>Yerel veri klasörü</value></data>
+  <data name="Settings_Data_Path_Unavailable" xml:space="preserve"><value>Kullanılamıyor</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Ayar kaydedildi.</value></data>
+  <data name="Settings_Save_Failed" xml:space="preserve"><value>Ayar kaydedilemedi. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
+  <data name="Placeholder_NotAvailable_Title" xml:space="preserve"><value>Bu ekran henüz işlevsel değil</value></data>
+  <data name="Placeholder_NotAvailable_Desc" xml:space="preserve"><value>Bu modül geliştirilme aşamasındadır. Aşağıdaki yetenekler henüz kullanılamaz; bu ekranda çalışan bir işlem gösterilmez.</value></data>
+  <data name="Placeholder_PlannedFeatures" xml:space="preserve"><value>Planlanan yetenekler</value></data>
+  <data name="Placeholder_CurrentState" xml:space="preserve"><value>Mevcut durum: yalnızca bilgilendirme</value></data>
+  <data name="Placeholder_Status_Phase3" xml:space="preserve"><value>Aşama 3 · Planlandı</value></data>
+  <data name="Placeholder_Status_Phase4" xml:space="preserve"><value>Aşama 4 · Planlandı</value></data>
+  <data name="Placeholder_Status_Phase5" xml:space="preserve"><value>Aşama 5 · Planlandı</value></data>
+  <data name="Placeholder_Status_Phase6" xml:space="preserve"><value>Aşama 6 · Planlandı</value></data>
+  <data name="Placeholder_Status_Phase8" xml:space="preserve"><value>Aşama 8 · Planlandı</value></data>
+  <data name="Placeholder_Library_Desc" xml:space="preserve"><value>Yüklü Steam oyunlarını algılama, listeleme, arama, başlatma ve kurulum klasörünü açma özellikleri Aşama 4'te geliştirilecek.</value></data>
+  <data name="Placeholder_Library_F1" xml:space="preserve"><value>Yüklü oyunları appmanifest dosyalarından algılama</value></data>
+  <data name="Placeholder_Library_F2" xml:space="preserve"><value>İsme ve kurulum durumuna göre arama ve sıralama</value></data>
+  <data name="Placeholder_Library_F3" xml:space="preserve"><value>Oyunu Steam üzerinden başlatma ve klasörünü açma</value></data>
+  <data name="Placeholder_Library_F4" xml:space="preserve"><value>Eksik veya hasarlı kurulumları işaretleme</value></data>
+  <data name="Placeholder_Search_Desc" xml:space="preserve"><value>Steam AppID ile herkese açık mağaza verilerinden oyun bilgisi getirme özelliği Aşama 3'te geliştirilecek.</value></data>
+  <data name="Placeholder_Search_F1" xml:space="preserve"><value>AppID doğrulama ve Steam mağaza API'sinden metaveri okuma</value></data>
+  <data name="Placeholder_Search_F2" xml:space="preserve"><value>Kapak görseli, açıklama ve desteklenen işletim sistemleri</value></data>
+  <data name="Placeholder_Search_F3" xml:space="preserve"><value>Yasal sahiplik bilgisinin açıkça ayrılması</value></data>
+  <data name="Placeholder_Search_F4" xml:space="preserve"><value>Çevrimdışı önbellek ve hata durumları</value></data>
+  <data name="Placeholder_Downloads_Desc" xml:space="preserve"><value>Steam'in desteklediği istemci işlevleriyle indirme kuyruğu yönetimi Aşama 5'te geliştirilecek.</value></data>
+  <data name="Placeholder_Downloads_F1" xml:space="preserve"><value>Kuyruk, sıralama, duraklatma ve devam ettirme</value></data>
+  <data name="Placeholder_Downloads_F2" xml:space="preserve"><value>Hız, ilerleme ve tahmini kalan süre</value></data>
+  <data name="Placeholder_Downloads_F3" xml:space="preserve"><value>Bağlantı kesintisinden sonra yeniden deneme</value></data>
+  <data name="Placeholder_Downloads_F4" xml:space="preserve"><value>Ayrıntılı durumlar ve indirme geçmişi</value></data>
+  <data name="Placeholder_Backups_Desc" xml:space="preserve"><value>Steam doğrulaması, oyun yedekleme ve geri yükleme özellikleri Aşama 6'da geliştirilecek.</value></data>
+  <data name="Placeholder_Backups_F1" xml:space="preserve"><value>Steam doğrulama işlemini başlatma</value></data>
+  <data name="Placeholder_Backups_F2" xml:space="preserve"><value>Seçili oyunları bütünlük kontrolüyle yedekleme</value></data>
+  <data name="Placeholder_Backups_F3" xml:space="preserve"><value>Geri yükleme ve ilerleme takibi</value></data>
+  <data name="Placeholder_Backups_F4" xml:space="preserve"><value>Yedek geçmişi ve açık hata mesajları</value></data>
+  <data name="Placeholder_Logs_Desc" xml:space="preserve"><value>Kayıtları arayüzde inceleme ve dışa aktarılabilir tanılama raporu Aşama 8'de geliştirilecek. Kayıtlar bu sürümde zaten dosyaya yazılmaktadır.</value></data>
+  <data name="Placeholder_Logs_F1" xml:space="preserve"><value>Kayıt dosyalarını arayüzde filtreleme</value></data>
+  <data name="Placeholder_Logs_F2" xml:space="preserve"><value>Kişisel bilgilerden arındırılmış tanılama raporu dışa aktarma</value></data>
+  <data name="Placeholder_Logs_F3" xml:space="preserve"><value>Hata ayrıntılarını kullanıcıya gösterme</value></data>
+  <data name="Placeholder_Logs_F4" xml:space="preserve"><value>Kayıt saklama ve temizleme denetimi</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>Steam için güvenli, yerel öncelikli oyun yönetimi.</value></data>
+  <data name="About_Description" xml:space="preserve"><value>Project Free, Steam istemcisiyle çalışan bağımsız bir Windows masaüstü uygulamasıdır. Amaç; oyun keşfi, kütüphane yönetimi, indirme takibi, doğrulama ve yedekleme işlemlerini tek ve güvenilir bir arayüzde toplamaktır.</value></data>
+  <data name="About_Info_Title" xml:space="preserve"><value>Uygulama bilgileri</value></data>
+  <data name="About_Info_Version" xml:space="preserve"><value>Sürüm</value></data>
+  <data name="About_Info_Platform" xml:space="preserve"><value>Platform</value></data>
+  <data name="About_Info_Platform_Value" xml:space="preserve"><value>Windows 10 / 11 (64-bit)</value></data>
+  <data name="About_Info_Framework" xml:space="preserve"><value>Çerçeve</value></data>
+  <data name="About_Info_Framework_Value" xml:space="preserve"><value>.NET 10 LTS · WPF · SQLite</value></data>
+  <data name="About_Info_Architecture" xml:space="preserve"><value>Mimari</value></data>
+  <data name="About_Info_Architecture_Value" xml:space="preserve"><value>MVVM, bağımlılık enjeksiyonu, modüler katmanlar</value></data>
+  <data name="About_Stage_Title" xml:space="preserve"><value>Bu sürümde ne var?</value></data>
+  <data name="About_Stage_1" xml:space="preserve"><value>Çözüm mimarisi, SQLite ayarları ve yapılandırılmış kayıt sistemi</value></data>
+  <data name="About_Stage_2" xml:space="preserve"><value>Koyu/açık tema, özel vurgu rengi ve anlık dil değiştirme</value></data>
+  <data name="About_Stage_3" xml:space="preserve"><value>Steam kurulumu, kütüphane klasörleri ve istemci çalışma durumu algılama</value></data>
+  <data name="About_NotIncluded" xml:space="preserve"><value>Bu sürümde henüz yok: AppID arama, oyun kütüphanesi, indirme yönetimi, doğrulama, yedekleme, kayıt görüntüleme ve tanılama dışa aktarma.</value></data>
+  <data name="About_Legal_Title" xml:space="preserve"><value>Yasal ve güvenlik notu</value></data>
+  <data name="About_Legal_Body" xml:space="preserve"><value>Project Free, Valve Corporation ile bağlantılı değildir ve Steam'in resmî bir ürünü değildir. Steam, Valve Corporation'ın ticari markasıdır. Project Free; Steam şifrelerini istemez, saklamaz ve lisans, DRM veya içerik dağıtım kontrollerini atlatmaz. Steam üzerinden yapılan indirmelerin kötü amaçlı yazılım içermeyeceği garanti edilmez.</value></data>
+  <data name="About_OpenSource_Title" xml:space="preserve"><value>Açık kaynak bileşenler</value></data>
+  <data name="About_OpenSource_Body" xml:space="preserve"><value>.NET 10, WPF, Microsoft.Data.Sqlite, Microsoft.Extensions.DependencyInjection ve Microsoft.Extensions.Logging. Diğer bağımlılıkların lisansları için depodaki lisans dosyalarına bakın.</value></data>
+</root>

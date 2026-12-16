@@ -1,0 +1,59 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-smoke:
+    name: Build, tests and UI smoke (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      DOTNET_NOLOGO: "true"
+      DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore solution
+        run: dotnet restore ProjectFree.sln
+
+      - name: Build solution (Release)
+        run: dotnet build ProjectFree.sln -c Release --no-restore
+
+      - name: Run unit, integration and security tests
+        run: >-
+          dotnet test ProjectFree.sln -c Release --no-build
+          --logger "trx;LogFileName=main-tests.trx"
+          --results-directory TestResults/main
+
+      - name: Build UI smoke test project
+        run: dotnet build tests/ProjectFree.UiSmokeTests/ProjectFree.UiSmokeTests.csproj -c Release
+
+      - name: Run UI smoke test (launches the real app)
+        env:
+          PROJECTFREE_APP_EXE: ${{ github.workspace }}/src/ProjectFree.App/bin/Release/net10.0-windows/win-x64/ProjectFree.exe
+        run: >-
+          dotnet test tests/ProjectFree.UiSmokeTests/ProjectFree.UiSmokeTests.csproj -c Release --no-build
+          --logger "trx;LogFileName=ui-smoke.trx"
+          --results-directory TestResults/ui-smoke
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-test-results
+          path: TestResults
+          if-no-files-found: ignore

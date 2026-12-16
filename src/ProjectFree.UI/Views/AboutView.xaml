@@ -1,0 +1,169 @@
+<UserControl x:Class="ProjectFree.UI.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="clr-namespace:ProjectFree.UI.Localization"
+             mc:Ignorable="d"
+             d:DesignHeight="760"
+             d:DesignWidth="1000">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="0,0,4,0">
+
+            <Border Background="{DynamicResource HeroGradientBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="20"
+                    Padding="28,26">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Width="76" Height="76" CornerRadius="22" Background="{DynamicResource BrandGradientBrush}" VerticalAlignment="Top">
+                        <Path Data="M 0,0 L 25,15 L 0,30 Z"
+                              Fill="{DynamicResource OnBrandBrush}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Margin="6,0,0,0" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="22,0,0,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{loc:Loc App_Name}"
+                                       FontFamily="Segoe UI Variable Display, Segoe UI"
+                                       FontSize="28"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       VerticalAlignment="Center" />
+                            <Border Style="{StaticResource PillBorderStyle}" Margin="12,2,0,0" Padding="10,4" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Version, StringFormat=v{0}}"
+                                           FontSize="11"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Text="{loc:Loc About_Tagline}"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   TextWrapping="Wrap"
+                                   Margin="0,8,0,0" />
+                        <TextBlock Text="{loc:Loc About_Description}"
+                                   Style="{StaticResource BodyTextStyle}"
+                                   Margin="0,7,0,0" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="22,20" Margin="0,0,8,0" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Loc About_Info_Title}" Style="{StaticResource CardTitleTextStyle}" />
+                        <Border Style="{StaticResource SeparatorBorderStyle}" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="125" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{loc:Loc About_Info_Version}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                            <TextBlock Grid.Column="1" Text="{Binding Version}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </Grid>
+                        <Border Style="{StaticResource SeparatorBorderStyle}" Margin="0,11" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="125" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{loc:Loc About_Info_Platform}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                            <TextBlock Grid.Column="1" Text="{loc:Loc About_Info_Platform_Value}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                        </Grid>
+                        <Border Style="{StaticResource SeparatorBorderStyle}" Margin="0,11" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="125" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{loc:Loc About_Info_Framework}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                            <TextBlock Grid.Column="1" Text="{loc:Loc About_Info_Framework_Value}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                        </Grid>
+                        <Border Style="{StaticResource SeparatorBorderStyle}" Margin="0,11" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="125" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{loc:Loc About_Info_Architecture}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                            <TextBlock Grid.Column="1" Text="{loc:Loc About_Info_Architecture_Value}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Padding="22,20" Margin="8,0,0,0" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="{loc:Loc About_Stage_Title}" Style="{StaticResource CardTitleTextStyle}" />
+                        <Border Style="{StaticResource SeparatorBorderStyle}" />
+
+                        <Grid Margin="0,0,0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Top" Margin="0,1,0,0" />
+                            <TextBlock Grid.Column="1" Text="{loc:Loc About_Stage_1}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="10,0,0,0" />
+                        </Grid>
+                        <Grid Margin="0,0,0,9">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Top" Margin="0,1,0,0" />
+                            <TextBlock Grid.Column="1" Text="{loc:Loc About_Stage_2}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="10,0,0,0" />
+                        </Grid>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="&#xE73E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource SuccessBrush}" VerticalAlignment="Top" Margin="0,1,0,0" />
+                            <TextBlock Grid.Column="1" Text="{loc:Loc About_Stage_3}" FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="10,0,0,0" />
+                        </Grid>
+
+                        <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="10" Padding="12,10" Margin="0,14,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="&#xE7BA;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Top" Margin="0,1,0,0" />
+                                <TextBlock Grid.Column="1" Text="{loc:Loc About_NotIncluded}" Style="{StaticResource MutedTextStyle}" Margin="10,0,0,0" />
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource CardBorderStyle}" Padding="22,20" Margin="0,16,0,0">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc About_Legal_Title}" Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Text="{loc:Loc About_Legal_Body}" Style="{StaticResource BodyTextStyle}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}" Padding="22,20" Margin="0,16,0,8">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc About_OpenSource_Title}" Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Text="{loc:Loc About_OpenSource_Body}" Style="{StaticResource BodyTextStyle}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

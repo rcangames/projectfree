@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App_Name" xml:space="preserve"><value>Project Free</value></data>
+  <data name="App_Tagline" xml:space="preserve"><value>Modern game management for Steam</value></data>
+  <data name="App_Fatal_Title" xml:space="preserve"><value>Project Free could not start</value></data>
+  <data name="App_Fatal_Message" xml:space="preserve"><value>A critical error occurred while Project Free was starting. Details were written to the log file.</value></data>
+  <data name="App_Unhandled_Message" xml:space="preserve"><value>An unexpected error occurred. The operation could not be completed. Details were written to the log file.</value></data>
+  <data name="Common_Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Common_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Shell_Titlebar_Hint" xml:space="preserve"><value>Project Free — Steam game management</value></data>
+  <data name="Shell_Badge_Planned" xml:space="preserve"><value>Planned</value></data>
+  <data name="Shell_Sidebar_Footer" xml:space="preserve"><value>Local-first · Secure by design</value></data>
+  <data name="Shell_Nav_Section_Overview" xml:space="preserve"><value>OVERVIEW</value></data>
+  <data name="Shell_Nav_Section_Steam" xml:space="preserve"><value>STEAM</value></data>
+  <data name="Shell_Nav_Section_Tools" xml:space="preserve"><value>TOOLS</value></data>
+  <data name="Shell_Nav_Section_System" xml:space="preserve"><value>SYSTEM</value></data>
+  <data name="Shell_Nav_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Shell_Nav_Steam" xml:space="preserve"><value>Steam Detection</value></data>
+  <data name="Shell_Nav_Library" xml:space="preserve"><value>Game Library</value></data>
+  <data name="Shell_Nav_Search" xml:space="preserve"><value>Game Search</value></data>
+  <data name="Shell_Nav_Downloads" xml:space="preserve"><value>Download Manager</value></data>
+  <data name="Shell_Nav_Backups" xml:space="preserve"><value>Backups</value></data>
+  <data name="Shell_Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Shell_Nav_Logs" xml:space="preserve"><value>Logs</value></data>
+  <data name="Shell_Nav_About" xml:space="preserve"><value>About Project Free</value></data>
+  <data name="Shell_Window_Minimize" xml:space="preserve"><value>Minimize</value></data>
+  <data name="Shell_Window_Maximize" xml:space="preserve"><value>Maximize</value></data>
+  <data name="Shell_Window_Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="Shell_Window_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Page_Dashboard_Title" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Page_Dashboard_Subtitle" xml:space="preserve"><value>The current state of your Steam installation and Project Free.</value></data>
+  <data name="Page_Steam_Title" xml:space="preserve"><value>Steam Detection</value></data>
+  <data name="Page_Steam_Subtitle" xml:space="preserve"><value>Inspect the installed Steam client, its library folders and running state.</value></data>
+  <data name="Page_Library_Title" xml:space="preserve"><value>Game Library</value></data>
+  <data name="Page_Library_Subtitle" xml:space="preserve"><value>Manage installed Steam games from one place.</value></data>
+  <data name="Page_Search_Title" xml:space="preserve"><value>Game Search</value></data>
+  <data name="Page_Search_Subtitle" xml:space="preserve"><value>View game information by Steam AppID.</value></data>
+  <data name="Page_Downloads_Title" xml:space="preserve"><value>Download Manager</value></data>
+  <data name="Page_Downloads_Subtitle" xml:space="preserve"><value>Monitor the download queue and Steam downloads.</value></data>
+  <data name="Page_Backups_Title" xml:space="preserve"><value>Backup Manager</value></data>
+  <data name="Page_Backups_Subtitle" xml:space="preserve"><value>Back up and restore your game files.</value></data>
+  <data name="Page_Settings_Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Page_Settings_Subtitle" xml:space="preserve"><value>Manage appearance, language and application preferences.</value></data>
+  <data name="Page_Logs_Title" xml:space="preserve"><value>Logs and Error Reports</value></data>
+  <data name="Page_Logs_Subtitle" xml:space="preserve"><value>Inspect activity logs and create a diagnostic report.</value></data>
+  <data name="Page_About_Title" xml:space="preserve"><value>About Project Free</value></data>
+  <data name="Page_About_Subtitle" xml:space="preserve"><value>Version information, architecture and legal notes.</value></data>
+  <data name="Dashboard_Hero_Eyebrow" xml:space="preserve"><value>STEAM COMPANION</value></data>
+  <data name="Dashboard_Hero_Title" xml:space="preserve"><value>Your games. One control center.</value></data>
+  <data name="Dashboard_Hero_Description" xml:space="preserve"><value>Project Free detects your Steam client and aims to manage your library and downloads safely through official Steam features.</value></data>
+  <data name="Dashboard_Hero_Phase_Caption" xml:space="preserve"><value>CURRENT STAGE</value></data>
+  <data name="Dashboard_Hero_Phase_Value" xml:space="preserve"><value>Stages 1–3 · Foundation, UI and Steam detection</value></data>
+  <data name="Dashboard_Hero_Refresh" xml:space="preserve"><value>Detect Steam Again</value></data>
+  <data name="Dashboard_Stat_Installation" xml:space="preserve"><value>INSTALL LOCATION</value></data>
+  <data name="Dashboard_Stat_Libraries" xml:space="preserve"><value>LIBRARY FOLDERS</value></data>
+  <data name="Dashboard_Stat_Client" xml:space="preserve"><value>STEAM CLIENT</value></data>
+  <data name="Dashboard_Stat_LastCheck" xml:space="preserve"><value>LAST CHECK</value></data>
+  <data name="Dashboard_Stat_None" xml:space="preserve"><value>Not detected yet</value></data>
+  <data name="Dashboard_Stat_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="Dashboard_Stat_NotRunning" xml:space="preserve"><value>Not running</value></data>
+  <data name="Dashboard_Notice_Title" xml:space="preserve"><value>Authorized and safe integration</value></data>
+  <data name="Dashboard_Notice_Body" xml:space="preserve"><value>Project Free uses only supported Steam client features. It never asks for or stores your Steam password. It does not bypass licensing, DRM or content distribution controls.</value></data>
+  <data name="Dashboard_Recent_Title" xml:space="preserve"><value>Recent Activity</value></data>
+  <data name="Dashboard_Recent_Subtitle" xml:space="preserve"><value>The newest operations recorded by Project Free.</value></data>
+  <data name="Dashboard_Recent_Empty" xml:space="preserve"><value>No recorded operations yet.</value></data>
+  <data name="Dashboard_Modules_Title" xml:space="preserve"><value>Development Roadmap</value></data>
+  <data name="Dashboard_Modules_Subtitle" xml:space="preserve"><value>See which module is in which stage. Planned modules are not functional yet.</value></data>
+  <data name="Module_SteamDetection_Title" xml:space="preserve"><value>Steam Detection</value></data>
+  <data name="Module_SteamDetection_Status" xml:space="preserve"><value>Active in this release</value></data>
+  <data name="Module_SteamDetection_Desc" xml:space="preserve"><value>Installation, library folders and client state.</value></data>
+  <data name="Module_Core_Title" xml:space="preserve"><value>Core Foundation</value></data>
+  <data name="Module_Core_Status" xml:space="preserve"><value>Active in this release</value></data>
+  <data name="Module_Core_Desc" xml:space="preserve"><value>SQLite settings, structured logs, themes and language.</value></data>
+  <data name="Module_Search_Title" xml:space="preserve"><value>Game Search by AppID</value></data>
+  <data name="Module_Search_Status" xml:space="preserve"><value>Planned for Stage 3</value></data>
+  <data name="Module_Search_Desc" xml:space="preserve"><value>Game information from public Steam data.</value></data>
+  <data name="Module_Library_Title" xml:space="preserve"><value>Game Library</value></data>
+  <data name="Module_Library_Status" xml:space="preserve"><value>Planned for Stage 4</value></data>
+  <data name="Module_Library_Desc" xml:space="preserve"><value>Installed games and their installation details.</value></data>
+  <data name="Module_Downloads_Title" xml:space="preserve"><value>Download Management</value></data>
+  <data name="Module_Downloads_Status" xml:space="preserve"><value>Planned for Stage 5</value></data>
+  <data name="Module_Downloads_Desc" xml:space="preserve"><value>Steam-assisted queue and progress tracking.</value></data>
+  <data name="Module_Backups_Title" xml:space="preserve"><value>Verification and Backups</value></data>
+  <data name="Module_Backups_Status" xml:space="preserve"><value>Planned for Stage 6</value></data>
+  <data name="Module_Backups_Desc" xml:space="preserve"><value>Steam verification, backup and restore.</value></data>
+  <data name="Operation_AppStarted" xml:space="preserve"><value>Application started</value></data>
+  <data name="Operation_AppStopped" xml:space="preserve"><value>Application closed</value></data>
+  <data name="Operation_SteamFound" xml:space="preserve"><value>Steam installation detected</value></data>
+  <data name="Operation_SteamNotFound" xml:space="preserve"><value>Steam installation not found</value></data>
+  <data name="Operation_SteamError" xml:space="preserve"><value>Steam detection error</value></data>
+  <data name="Operation_SettingsChanged" xml:space="preserve"><value>Setting updated</value></data>
+  <data name="Operation_Detail_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Operation_Detail_Accent" xml:space="preserve"><value>Accent color</value></data>
+  <data name="Operation_Detail_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Operation_Detail_None" xml:space="preserve"><value>No extra detail</value></data>
+  <data name="Steam_Status_Idle_Title" xml:space="preserve"><value>Steam has not been checked yet</value></data>
+  <data name="Steam_Status_Idle_Desc" xml:space="preserve"><value>Start detection to see the current state.</value></data>
+  <data name="Steam_Status_Checking_Title" xml:space="preserve"><value>Checking for Steam…</value></data>
+  <data name="Steam_Status_Checking_Desc" xml:space="preserve"><value>Scanning the registry and standard installation folders.</value></data>
+  <data name="Steam_Status_Found_Title" xml:space="preserve"><value>Steam installation found</value></data>
+  <data name="Steam_Status_Found_Desc" xml:space="preserve"><value>The Steam client is installed on this computer.</value></data>
+  <data name="Steam_Status_NotFound_Title" xml:space="preserve"><value>Steam installation not found</value></data>
+  <data name="Steam_Status_NotFound_Desc" xml:space="preserve"><value>steam.exe was not found in registry entries or standard folders. Install Steam in a default location or detect again below.</value></data>
+  <data name="Steam_Status_Error_Title" xml:space="preserve"><value>Steam could not be detected</value></data>
+  <data name="Steam_Status_Error_AccessDenied" xml:space="preserve"><value>Access to the Steam folder was denied. Run the app as a normal user, check folder permissions and try again.</value></data>
+  <data name="Steam_Status_Error_Invalid" xml:space="preserve"><value>The Steam installation looks invalid. The install folder must contain steam.exe and steamapps.</value></data>
+  <data name="Steam_Status_Error_Unexpected" xml:space="preserve"><value>An unexpected error occurred while detecting Steam. Details are in the log file.</value></data>
+  <data name="Steam_Label_InstallPath" xml:space="preserve"><value>Install folder</value></data>
+  <data name="Steam_Label_Source" xml:space="preserve"><value>Detection source</value></data>
+  <data name="Steam_Label_LastCheck" xml:space="preserve"><value>Last check</value></data>
+  <data name="Steam_Label_Executable" xml:space="preserve"><value>Executable</value></data>
+  <data name="Steam_Label_ClientState" xml:space="preserve"><value>Client state</value></data>
+  <data name="Steam_Status_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="Steam_Status_NotRunning" xml:space="preserve"><value>Not running</value></data>
+  <data name="Steam_Action_Detect" xml:space="preserve"><value>Detect Again</value></data>
+  <data name="Steam_Action_Refresh" xml:space="preserve"><value>Refresh State</value></data>
+  <data name="Steam_Details_Title" xml:space="preserve"><value>Installation details</value></data>
+  <data name="Steam_Library_Count" xml:space="preserve"><value>{0} folders</value></data>
+  <data name="Steam_Libraries_Title" xml:space="preserve"><value>Steam libraries</value></data>
+  <data name="Steam_Libraries_Subtitle" xml:space="preserve"><value>Libraries read from libraryfolders.vdf, including the installation folder.</value></data>
+  <data name="Steam_Libraries_Empty" xml:space="preserve"><value>No library folders were found.</value></data>
+  <data name="Steam_Library_Accessible" xml:space="preserve"><value>Accessible</value></data>
+  <data name="Steam_Library_Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Steam_Library_PathMissing" xml:space="preserve"><value>This folder is not accessible right now or has been moved.</value></data>
+  <data name="Steam_Library_Apps" xml:space="preserve"><value>{0} listed apps</value></data>
+  <data name="Steam_Library_Index" xml:space="preserve"><value>Library {0}</value></data>
+  <data name="Steam_LastChecked_Never" xml:space="preserve"><value>Not checked yet</value></data>
+  <data name="Steam_Running_Note" xml:space="preserve"><value>Whether Steam is running is checked through the steam process.</value></data>
+  <data name="Steam_NotFound_Help_Title" xml:space="preserve"><value>What can you do?</value></data>
+  <data name="Steam_NotFound_Help_Step1" xml:space="preserve"><value>Install Steam with the official installer in a default folder.</value></data>
+  <data name="Steam_NotFound_Help_Step2" xml:space="preserve"><value>If Steam is on another drive, set the PROJECTFREE_STEAM_PATH environment variable to the folder that contains steam.exe.</value></data>
+  <data name="Steam_NotFound_Help_Step3" xml:space="preserve"><value>Then select "Detect Again".</value></data>
+  <data name="Steam_Source_Registry" xml:space="preserve"><value>Windows Registry</value></data>
+  <data name="Steam_Source_DefaultPath" xml:space="preserve"><value>Standard installation folder</value></data>
+  <data name="Steam_Source_Environment" xml:space="preserve"><value>Environment variable</value></data>
+  <data name="Steam_Source_Preferred" xml:space="preserve"><value>Saved location</value></data>
+  <data name="Steam_Source_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Settings_Appearance_Title" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_Appearance_Desc" xml:space="preserve"><value>The theme and accent color apply to the whole app immediately and are stored in the local SQLite database.</value></data>
+  <data name="Settings_Theme_Label" xml:space="preserve"><value>Theme</value></data>
+  <data name="Settings_Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Settings_Theme_Dark_Desc" xml:space="preserve"><value>Deep surfaces that are easy on the eyes in low light.</value></data>
+  <data name="Settings_Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Settings_Theme_Light_Desc" xml:space="preserve"><value>Clear, bright surfaces for daytime use.</value></data>
+  <data name="Settings_Accent_Label" xml:space="preserve"><value>Accent color</value></data>
+  <data name="Settings_Accent_Desc" xml:space="preserve"><value>Pick a preset or enter your own HEX code.</value></data>
+  <data name="Settings_Accent_Custom_Label" xml:space="preserve"><value>Custom color (HEX)</value></data>
+  <data name="Settings_Accent_Custom_Placeholder" xml:space="preserve"><value>#22D3EE</value></data>
+  <data name="Settings_Accent_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Settings_Accent_Invalid" xml:space="preserve"><value>Enter a valid HEX code. Example: #22D3EE</value></data>
+  <data name="Settings_Accent_Ocean" xml:space="preserve"><value>Ocean</value></data>
+  <data name="Settings_Accent_Violet" xml:space="preserve"><value>Violet</value></data>
+  <data name="Settings_Accent_Emerald" xml:space="preserve"><value>Emerald</value></data>
+  <data name="Settings_Accent_Amber" xml:space="preserve"><value>Amber</value></data>
+  <data name="Settings_Accent_Rose" xml:space="preserve"><value>Rose</value></data>
+  <data name="Settings_Accent_Azure" xml:space="preserve"><value>Azure</value></data>
+  <data name="Settings_Language_Title" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_Language_Desc" xml:space="preserve"><value>The interface language changes without restarting the app.</value></data>
+  <data name="Settings_Language_Label" xml:space="preserve"><value>Interface language</value></data>
+  <data name="Settings_Language_Turkish" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="Settings_Language_English" xml:space="preserve"><value>English</value></data>
+  <data name="Settings_Data_Title" xml:space="preserve"><value>Data and privacy</value></data>
+  <data name="Settings_Data_Desc" xml:space="preserve"><value>Project Free stores only your preferences and operation records in a local SQLite database. It does not store Steam passwords, cookies or session tokens.</value></data>
+  <data name="Settings_Data_Location_Label" xml:space="preserve"><value>Local data folder</value></data>
+  <data name="Settings_Data_Path_Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Setting saved.</value></data>
+  <data name="Settings_Save_Failed" xml:space="preserve"><value>The setting could not be saved. Details were written to the log file.</value></data>
+  <data name="Placeholder_NotAvailable_Title" xml:space="preserve"><value>This screen is not functional yet</value></data>
+  <data name="Placeholder_NotAvailable_Desc" xml:space="preserve"><value>This module is still in development. The capabilities below are not available yet; this screen does not show any working operation.</value></data>
+  <data name="Placeholder_PlannedFeatures" xml:space="preserve"><value>Planned capabilities</value></data>
+  <data name="Placeholder_CurrentState" xml:space="preserve"><value>Current state: information only</value></data>
+  <data name="Placeholder_Status_Phase3" xml:space="preserve"><value>Stage 3 · Planned</value></data>
+  <data name="Placeholder_Status_Phase4" xml:space="preserve"><value>Stage 4 · Planned</value></data>
+  <data name="Placeholder_Status_Phase5" xml:space="preserve"><value>Stage 5 · Planned</value></data>
+  <data name="Placeholder_Status_Phase6" xml:space="preserve"><value>Stage 6 · Planned</value></data>
+  <data name="Placeholder_Status_Phase8" xml:space="preserve"><value>Stage 8 · Planned</value></data>
+  <data name="Placeholder_Library_Desc" xml:space="preserve"><value>Detecting, listing, searching and launching installed Steam games, and opening their install folders, will be built in Stage 4.</value></data>
+  <data name="Placeholder_Library_F1" xml:space="preserve"><value>Detect installed games from appmanifest files</value></data>
+  <data name="Placeholder_Library_F2" xml:space="preserve"><value>Search and sort by name and installation state</value></data>
+  <data name="Placeholder_Library_F3" xml:space="preserve"><value>Launch a game through Steam and open its folder</value></data>
+  <data name="Placeholder_Library_F4" xml:space="preserve"><value>Flag missing or damaged installations</value></data>
+  <data name="Placeholder_Search_Desc" xml:space="preserve"><value>Fetching game information from public Steam store data by AppID will be built in Stage 3.</value></data>
+  <data name="Placeholder_Search_F1" xml:space="preserve"><value>Validate AppID and read metadata from the Steam store API</value></data>
+  <data name="Placeholder_Search_F2" xml:space="preserve"><value>Cover image, description and supported operating systems</value></data>
+  <data name="Placeholder_Search_F3" xml:space="preserve"><value>Clearly separate legal ownership information</value></data>
+  <data name="Placeholder_Search_F4" xml:space="preserve"><value>Offline cache and error states</value></data>
+  <data name="Placeholder_Downloads_Desc" xml:space="preserve"><value>Download queue management through features supported by the Steam client will be built in Stage 5.</value></data>
+  <data name="Placeholder_Downloads_F1" xml:space="preserve"><value>Queue, reordering, pause and resume</value></data>
+  <data name="Placeholder_Downloads_F2" xml:space="preserve"><value>Speed, progress and estimated time left</value></data>
+  <data name="Placeholder_Downloads_F3" xml:space="preserve"><value>Retry after a connection loss</value></data>
+  <data name="Placeholder_Downloads_F4" xml:space="preserve"><value>Detailed states and download history</value></data>
+  <data name="Placeholder_Backups_Desc" xml:space="preserve"><value>Steam verification, game backup and restore features will be built in Stage 6.</value></data>
+  <data name="Placeholder_Backups_F1" xml:space="preserve"><value>Start the Steam verification process</value></data>
+  <data name="Placeholder_Backups_F2" xml:space="preserve"><value>Back up selected games with integrity checks</value></data>
+  <data name="Placeholder_Backups_F3" xml:space="preserve"><value>Restore with progress tracking</value></data>
+  <data name="Placeholder_Backups_F4" xml:space="preserve"><value>Backup history and clear error messages</value></data>
+  <data name="Placeholder_Logs_Desc" xml:space="preserve"><value>Inspecting logs in the UI and exporting a diagnostic report will be built in Stage 8. Logs are already written to disk in this release.</value></data>
+  <data name="Placeholder_Logs_F1" xml:space="preserve"><value>Filter log files in the interface</value></data>
+  <data name="Placeholder_Logs_F2" xml:space="preserve"><value>Export a diagnostic report with personal data removed</value></data>
+  <data name="Placeholder_Logs_F3" xml:space="preserve"><value>Show error details to the user</value></data>
+  <data name="Placeholder_Logs_F4" xml:space="preserve"><value>Log retention and cleanup controls</value></data>
+  <data name="About_Tagline" xml:space="preserve"><value>Secure, local-first game management for Steam.</value></data>
+  <data name="About_Description" xml:space="preserve"><value>Project Free is an independent Windows desktop application that works with the Steam client. Its goal is to bring game discovery, library management, download tracking, verification and backups into one reliable interface.</value></data>
+  <data name="About_Info_Title" xml:space="preserve"><value>Application information</value></data>
+  <data name="About_Info_Version" xml:space="preserve"><value>Version</value></data>
+  <data name="About_Info_Platform" xml:space="preserve"><value>Platform</value></data>
+  <data name="About_Info_Platform_Value" xml:space="preserve"><value>Windows 10 / 11 (64-bit)</value></data>
+  <data name="About_Info_Framework" xml:space="preserve"><value>Framework</value></data>
+  <data name="About_Info_Framework_Value" xml:space="preserve"><value>.NET 10 LTS · WPF · SQLite</value></data>
+  <data name="About_Info_Architecture" xml:space="preserve"><value>Architecture</value></data>
+  <data name="About_Info_Architecture_Value" xml:space="preserve"><value>MVVM, dependency injection, modular layers</value></data>
+  <data name="About_Stage_Title" xml:space="preserve"><value>What is in this release?</value></data>
+  <data name="About_Stage_1" xml:space="preserve"><value>Solution architecture, SQLite settings and structured logging</value></data>
+  <data name="About_Stage_2" xml:space="preserve"><value>Dark/light theme, custom accent color and instant language switching</value></data>
+  <data name="About_Stage_3" xml:space="preserve"><value>Steam installation, library folder and client running-state detection</value></data>
+  <data name="About_NotIncluded" xml:space="preserve"><value>Not in this release yet: AppID search, game library, download management, verification, backups, log viewer and diagnostic export.</value></data>
+  <data name="About_Legal_Title" xml:space="preserve"><value>Legal and security note</value></data>
+  <data name="About_Legal_Body" xml:space="preserve"><value>Project Free is not affiliated with Valve Corporation and is not an official Steam product. Steam is a trademark of Valve Corporation. Project Free does not ask for or store Steam passwords and does not bypass licensing, DRM or content distribution controls. Downloads made through Steam are not guaranteed to be free of malware.</value></data>
+  <data name="About_OpenSource_Title" xml:space="preserve"><value>Open-source components</value></data>
+  <data name="About_OpenSource_Body" xml:space="preserve"><value>.NET 10, WPF, Microsoft.Data.Sqlite, Microsoft.Extensions.DependencyInjection and Microsoft.Extensions.Logging. See the repository license files for the other dependencies.</value></data>
+</root>

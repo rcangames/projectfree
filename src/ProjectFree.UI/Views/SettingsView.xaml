@@ -1,0 +1,209 @@
+<UserControl x:Class="ProjectFree.UI.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="clr-namespace:ProjectFree.UI.Localization"
+             mc:Ignorable="d"
+             d:DesignHeight="760"
+             d:DesignWidth="1000">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="0,0,4,0">
+
+            <!-- Appearance -->
+            <Border Style="{StaticResource CardBorderStyle}" Padding="24,22" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Settings_Appearance_Title}" Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Text="{loc:Loc Settings_Appearance_Desc}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                    <Border Style="{StaticResource SeparatorBorderStyle}" />
+
+                    <TextBlock Text="{loc:Loc Settings_Theme_Label}"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <RadioButton Grid.Column="0"
+                                     Style="{StaticResource ThemeCardStyle}"
+                                     GroupName="ThemeChoice"
+                                     IsChecked="{Binding IsDarkTheme, Mode=OneWay}"
+                                     Command="{Binding SetThemeCommand}"
+                                     CommandParameter="Dark"
+                                     AutomationProperties.Name="{loc:Loc Settings_Theme_Dark}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource SurfaceStrongBrush}" VerticalAlignment="Top">
+                                    <TextBlock Text="&#xE708;"
+                                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                               FontSize="16"
+                                               Foreground="{DynamicResource AccentBrush}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                    <TextBlock Text="{loc:Loc Settings_Theme_Dark}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{loc:Loc Settings_Theme_Dark_Desc}" Style="{StaticResource MutedTextStyle}" FontSize="11.5" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </RadioButton>
+
+                        <RadioButton Grid.Column="1"
+                                     Margin="12,0,0,0"
+                                     Style="{StaticResource ThemeCardStyle}"
+                                     GroupName="ThemeChoice"
+                                     IsChecked="{Binding IsLightTheme, Mode=OneWay}"
+                                     Command="{Binding SetThemeCommand}"
+                                     CommandParameter="Light"
+                                     AutomationProperties.Name="{loc:Loc Settings_Theme_Light}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Width="38" Height="38" CornerRadius="11" Background="{DynamicResource SurfaceStrongBrush}" VerticalAlignment="Top">
+                                    <TextBlock Text="&#xE706;"
+                                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                               FontSize="16"
+                                               Foreground="{DynamicResource AccentBrush}"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                                    <TextBlock Text="{loc:Loc Settings_Theme_Light}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <TextBlock Text="{loc:Loc Settings_Theme_Light_Desc}" Style="{StaticResource MutedTextStyle}" FontSize="11.5" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </RadioButton>
+                    </Grid>
+
+                    <Border Style="{StaticResource SeparatorBorderStyle}" Margin="0,20,0,18" />
+
+                    <TextBlock Text="{loc:Loc Settings_Accent_Label}"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{loc:Loc Settings_Accent_Desc}" Style="{StaticResource MutedTextStyle}" Margin="0,3,0,0" />
+
+                    <ItemsControl ItemsSource="{Binding AccentOptions}" Margin="0,12,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource SwatchButtonStyle}"
+                                        Command="{Binding DataContext.ApplyAccentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding Hex}"
+                                        ToolTip="{Binding Name}"
+                                        AutomationProperties.Name="{Binding Name}">
+                                    <Ellipse Width="24" Height="24" Fill="{Binding Hex, Converter={StaticResource HexToBrush}}" />
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <TextBlock Text="{loc:Loc Settings_Accent_Custom_Label}"
+                               FontSize="12"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,14,0,6" />
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Width="150"
+                                 Style="{StaticResource TextBoxStyle}"
+                                 Text="{Binding CustomAccentHex, UpdateSourceTrigger=PropertyChanged}"
+                                 MaxLength="7"
+                                 ToolTip="{loc:Loc Settings_Accent_Custom_Placeholder}"
+                                 AutomationProperties.Name="{loc:Loc Settings_Accent_Custom_Label}" />
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Content="{loc:Loc Settings_Accent_Apply}"
+                                Command="{Binding ApplyCustomAccentCommand}"
+                                Margin="10,0,0,0" />
+                        <TextBlock Text="{loc:Loc Settings_Accent_Custom_Placeholder}"
+                                   Style="{StaticResource MutedTextStyle}"
+                                   VerticalAlignment="Center"
+                                   Margin="12,0,0,0" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding CustomAccentError}"
+                               FontSize="12"
+                               Foreground="{DynamicResource DangerBrush}"
+                               TextWrapping="Wrap"
+                               Margin="0,8,0,0"
+                               Visibility="{Binding HasCustomAccentError, Converter={StaticResource BoolToVis}}" />
+
+                    <Border Style="{StaticResource SeparatorBorderStyle}" Margin="0,18,0,12" />
+                    <TextBlock Text="{Binding StatusMessage}"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Visibility="{Binding HasStatusMessage, Converter={StaticResource BoolToVis}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsStatusError}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Language -->
+            <Border Style="{StaticResource CardBorderStyle}" Padding="24,22" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Settings_Language_Title}" Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Text="{loc:Loc Settings_Language_Desc}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                    <Border Style="{StaticResource SeparatorBorderStyle}" />
+                    <TextBlock Text="{loc:Loc Settings_Language_Label}"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               Margin="0,0,0,10" />
+                    <ItemsControl ItemsSource="{Binding Languages}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Style="{StaticResource ChoiceButtonStyle}"
+                                        Content="{Binding Label}"
+                                        Command="{Binding DataContext.SetLanguageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding Code}"
+                                        AutomationProperties.Name="{Binding Label}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Data and privacy -->
+            <Border Style="{StaticResource CardBorderStyle}" Padding="24,22" Margin="0,0,0,8">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Settings_Data_Title}" Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock Text="{loc:Loc Settings_Data_Desc}" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                    <Border Style="{StaticResource SeparatorBorderStyle}" />
+                    <TextBlock Text="{loc:Loc Settings_Data_Location_Label}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Text="{Binding DataDirectory}"
+                               FontSize="12.5"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               TextWrapping="Wrap"
+                               Margin="0,5,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

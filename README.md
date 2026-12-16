@@ -1,1 +1,163 @@
-# projectfree
+# Project Free
+
+Project Free, Steam istemcisiyle çalışan bağımsız bir Windows masaüstü oyun yönetimi uygulamasıdır.
+Bu depo, ürünün aşamalı geliştirmesinin **ilk teslimini** içerir: çözüm mimarisi, temel altyapı, ilk modern arayüz, Steam kurulumu ve kütüphane algılama ile otomatik testler.
+
+> Project Free, Valve Corporation ile bağlantılı değildir ve Steam'in resmî bir ürünü değildir.
+> Steam, Valve Corporation'ın ticari markasıdır.
+
+## Bu sürümde gerçekten çalışanlar
+
+- **Çözüm ve katmanlar:** Domain, Core, Infrastructure, Steam, Presentation, UI ve App projeleri; MVVM, dependency injection, async/await. View model'ler WPF'ten bağımsız `Presentation` projesindedir.
+- **Yerel veri:** SQLite veritabanı, sıralı ve işlemsel şema geçişleri (`PRAGMA user_version`), bozuk veritabanını silmeden kenara alma ve yeniden oluşturma.
+- **Ayarlar:** Tema (koyu/açık), vurgu rengi (6 hazır renk + özel HEX), dil (Türkçe/İngilizce) ve son Steam yolu SQLite'ta saklanır.
+- **Tema sistemi:** Tüm renkler `DynamicResource` ile bağlıdır. Tema veya vurgu rengi değişince uygulamanın tamamı anında güncellenir.
+- **Yerelleştirme:** 219 anahtarlık gömülü `.resx` kaynakları; dil uygulama yeniden başlatılmadan değişir. XAML'deki sabit metinler `{loc:Loc Anahtar}` ile bağlanır.
+- **Steam algılama:** Kayıt defteri (HKCU `SteamPath`, HKLM `InstallPath`), standart klasörler ve `PROJECTFREE_STEAM_PATH` ortam değişkeni; kayıtlı son yolun öncelikli denenmesi.
+- **Kütüphane algılama:** `steamapps\libraryfolders.vdf` dosyasını güvenli bir KeyValues ayrıştırıcıyla okur; hem güncel hem eski biçimi destekler. Kurulum klasörü her zaman listeye eklenir; her klasörün erişilebilirliği ve listelenen uygulama sayısı raporlanır.
+- **İstemci durumu:** `steam` işlemi üzerinden çalışıyor/çalışmıyor bilgisi.
+- **Hata durumları:** Bulunamadı, erişim reddedildi, geçersiz kurulum ve beklenmeyen hata ayrı mesajlarla gösterilir.
+- **Kayıtlar:** Günlük JSON-lines dosyaları; gizli bilgi, e-posta, Steam kimliği ve kullanıcı klasörü adlarını maskeleyen filtre. Yazma işlemi arka plan kanalında yapılır.
+- **İşlem geçmişi:** Uygulama başlangıcı, Steam algılama sonuçları ve ayar değişiklikleri SQLite'ta tutulur; kontrol panelinde son 8 işlem görünür.
+- **Arayüz:** Özel başlık çubuğu, kenar çubuğu, kontrol paneli, Steam algılama sayfası, ayarlar ve hakkında sayfaları; planlanan modüller için açıkça "işlevsel değil" diyen bilgilendirme sayfaları.
+
+## Bu sürümde henüz olmayanlar
+
+Aşağıdaki özellikler için **çalışan düğme veya sahte ilerleme çubuğu yoktur**. Kenar çubuğunda "Planlandı" rozetiyle görünürler ve yalnızca bilgilendirme sayfası açar:
+
+- AppID ile oyun arama ve oyun detayları (Aşama 3'ün kalanı)
+- Yerel oyun kütüphanesi yönetimi (Aşama 4)
+- İndirme kuyruğu, duraklatma/devam ettirme, hız sınırı, indirme geçmişi (Aşama 5)
+- Steam doğrulama, yedekleme ve geri yükleme (Aşama 6)
+- Depot ve manifest bilgi ekranları (Aşama 7)
+- Kayıt görüntüleyici ve tanılama raporu dışa aktarma (Aşama 8)
+- Kurulum paketi / imzalı güncelleme (Aşama 9)
+- Steam hesap entegrasyonu: bu sürüm yalnızca yerel Steam kurulumunu algılar; hesap, Steam Guard veya oturum belirteci işlemez.
+
+## Neden WPF?
+
+- **Kararlı ve desteklenen:** WPF, .NET 10 LTS'nin Windows Desktop paylaşılan çatısının parçasıdır; ayrı bir Windows App SDK sürümüyle uyumluluk sorunu çıkarmaz.
+- **Tek paket, düşük karmaşıklık:** WinUI 3 genellikle Windows App SDK, MSIX paketleme ve ek dağıtım adımları ister. WPF, klasik bir Win32 masaüstü EXE'si olarak Windows 10 ve 11'de doğrudan çalışır.
+- **Olgun MVVM ve veri bağlama:** `DataTemplate`, `DynamicResource`, komutlar ve doğrulama için ihtiyaç duyulan her şey çerçevede vardır; ek UI kütüphanesi gerekmez.
+- **Windows Forms değildir:** Özel stiller, vektör simgeler, yüksek DPI farkındalığı (`PerMonitorV2`) ve tutarlı tasarım sistemi WPF şablonlarıyla kurulmuştur.
+- **Test edilebilirlik:** İş mantığı ve view model'ler `net10.0` sınıf kütüphanelerindedir (`Presentation` dahil); WPF yalnızca görünümler, tema ve App katmanındadır.
+
+## Teknolojiler ve bağımlılıklar
+
+- C# / .NET 10 LTS (`net10.0`, UI ve App için `net10.0-windows`)
+- WPF (özel tasarım sistemi, harici UI kütüphanesi yok)
+- SQLite: `Microsoft.Data.Sqlite` 10.0.16
+- DI ve günlükleme: `Microsoft.Extensions.DependencyInjection`, `Microsoft.Extensions.Logging` 10.0.16
+- Test: xUnit 2.9.3, `Microsoft.NET.Test.Sdk` 18.13.0
+
+Sürümler `Directory.Packages.props` içinde merkezî olarak sabitlenmiştir.
+
+## Gereksinimler
+
+- Windows 10 (64-bit) veya Windows 11 (64-bit)
+- .NET 10 SDK (10.0.100 veya üzeri bir 10.0 özellik sürümü)
+
+## Derleme, çalıştırma ve test
+
+Windows PowerShell:
+
+```powershell
+dotnet build ProjectFree.sln -c Release
+dotnet test ProjectFree.sln -c Release --no-build
+dotnet run --project src/ProjectFree.App -c Release
+```
+
+Gerçek `ProjectFree.exe` dosyasını başlatıp ana sayfaları UI Automation ile gezen duman testi Windows'ta ayrıca çalıştırılır. Proje ana çözüme dahil değildir; Linux'ta yalnızca derlenir:
+
+```powershell
+dotnet build tests/ProjectFree.UiSmokeTests/ProjectFree.UiSmokeTests.csproj -c Release
+dotnet test tests/ProjectFree.UiSmokeTests/ProjectFree.UiSmokeTests.csproj -c Release --no-build
+```
+
+Duman testi, çözümün Release derlemesindeki EXE'yi bulur (`src\ProjectFree.App\bin\Release\net10.0-windows\win-x64\ProjectFree.exe`). Farklı bir konum için `PROJECTFREE_APP_EXE` ortam değişkenini kullanın. Test, geçici bir `PROJECTFREE_DATA_DIR` ve sahte bir `PROJECTFREE_STEAM_PATH` (içinde `steam.exe` ve `steamapps` bulunan bir klasör) ile çalışır; gerçek verilerinize veya Steam kurulumunuza dokunmaz.
+
+Linux üzerinde yalnızca derleme ve çözümdeki testler çalıştırılabilir (WindowsDesktop çalışma zamanı yoktur, arayüz açılamaz):
+
+```bash
+dotnet build ProjectFree.sln -c Release
+dotnet test ProjectFree.sln -c Release --no-build
+```
+
+`EnableWindowsTargeting` özelliği, WPF projelerinin Windows dışında derlenmesini sağlar. Bu bir çapraz derleme kolaylığıdır; uygulamanın çalışması için Windows gerekir.
+
+## Bu geliştirme ortamında doğrulama
+
+Çalışma, Linux tabanlı geliştirme ortamında .NET SDK **10.0.405** ile doğrulandı:
+
+| Kontrol | Sonuç |
+| --- | --- |
+| `ProjectFree.sln` Release derlemesi | Başarılı, 0 uyarı, 0 hata |
+| Birim testleri | 68 / 68 geçti (Steam durum ve ayarlar view model testleri dahil) |
+| Entegrasyon testleri | 12 / 12 geçti |
+| Güvenlik testleri | 36 / 36 geçti |
+| Toplam çözüm testi | **116 / 116 geçti** |
+| UI duman testi projesinin derlemesi | Başarılı, 0 uyarı, 0 hata |
+| UI duman testinin çalıştırılması | **Bu ortamda yapılamadı**: Linux'ta WPF çalışma zamanı ve Windows masaüstü oturumu yok |
+| WPF arayüzünün çalıştırılması | **Yapılamadı**: ortamda Windows masaüstü çalışma zamanı yok |
+| Gerçek Steam istemcisiyle test | **Yapılamadı**: ortamda Steam yok; algılama mantığı geçici klasörlerle simüle edildi |
+| Gerçek ekran görüntüsü | **Üretilemedi**: uygulama bu ortamda başlatılamıyor |
+
+Windows'ta gerçek EXE'yi başlatan duman testi ve diğer tüm testler `.github/workflows/windows-ci.yml` iş akışıyla `windows-latest` üzerinde çalışacak şekilde tanımlandı: Release derlemesi, çözüm testleri, duman testi ve sonuç artefaktı. Bu iş akışının ilk çalıştırması GitHub Actions'ta yapılacaktır; sonucu bu ortamda gözlenmedi.
+
+Kod, XAML derlemesi ve testler doğrulanmıştır. Arayüzün gerçek Windows'ta ilk açılışı, yerleşimi, yazı tipleri ve fare/klavye davranışı henüz bir insan tarafından görülmemiştir. Windows'ta ilk çalıştırmada kontrol edilmesi gerekenler için [docs/ROADMAP.md](docs/ROADMAP.md) dosyasına bakın.
+
+## Proje yapısı
+
+```text
+ProjectFree/
+├── ProjectFree.sln
+├── Directory.Build.props / Directory.Packages.props / global.json
+├── README.md
+├── LICENSE
+├── .github/workflows/windows-ci.yml # Windows derleme, test ve UI duman testi
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── SECURITY.md
+│   ├── STEAM_INTEGRATION.md
+│   └── ROADMAP.md
+├── src/
+│   ├── ProjectFree.Domain/          # Modeller, enum'lar, kalıcı işlem kodları
+│   ├── ProjectFree.Core/            # Soyutlamalar, tercih ve yerelleştirme servisleri, .resx
+│   ├── ProjectFree.Infrastructure/  # SQLite, geçişler, dosya günlükçüsü, maskeler, AppPaths
+│   ├── ProjectFree.Steam/           # VDF ayrıştırıcı, yol doğrulama, algılama servisi
+│   ├── ProjectFree.Presentation/    # WPF'siz view model'ler, komutlar, IThemeService (net10.0)
+│   ├── ProjectFree.UI/              # WPF görünümleri, tema, dönüştürücüler ve tasarım sistemi
+│   └── ProjectFree.App/             # Giriş noktası, DI kompozisyonu, manifest, uygulama simgesi
+├── tests/
+│   ├── ProjectFree.UnitTests/       # 68 test (view model testleri dahil)
+│   ├── ProjectFree.IntegrationTests/# 12 test (SQLite ve simüle Steam algılama)
+│   ├── ProjectFree.SecurityTests/   # 36 test (maskeleme, yol güvenliği, SQL enjeksiyonu)
+│   └── ProjectFree.UiSmokeTests/    # Windows'ta gerçek EXE'yi UI Automation ile gezer (çözüm dışı)
+└── installer/README.md              # Paketleme aşamasının planı (henüz yükleyici yok)
+```
+
+İstenen `ProjectFree.Downloads`, `ProjectFree.Library`, `ProjectFree.Backups` ve `ProjectFree.Security` projeleri, ilgili aşamalar başlayınca gerçek kodla oluşturulacaktır. Bu sürümde boş proje açılmamıştır. Güvenlik testleri ve günlük maskeleme gibi bu aşamada gerekli parçalar Core/Infrastructure içinde gerçek kod olarak bulunur.
+
+## Çalışma zamanı verileri
+
+Varsayılan konum: `%LOCALAPPDATA%\ProjectFree`
+
+- `projectfree.db`: ayarlar ve işlem geçmişi (Steam şifresi, çerezi veya belirteci **saklanmaz**)
+- `logs\projectfree-YYYYMMDD.log`: maskelenmiş JSON-lines kayıtları (7 gün saklanır)
+- `backups\`: yedekleme modülü için ayrılmış klasör (henüz kullanılmıyor)
+
+Ortam değişkenleri:
+
+- `PROJECTFREE_DATA_DIR`: Mutlak bir klasöre ayarlanırsa yerel veriler oraya yazılır (taşınabilir kullanım ve testler).
+- `PROJECTFREE_STEAM_PATH`: `steam.exe` dosyasını içeren klasöre ayarlanırsa Steam algılamada ilk sırada denenir.
+
+## Belgeler
+
+- [Mimari](docs/ARCHITECTURE.md)
+- [Güvenlik](docs/SECURITY.md)
+- [Steam entegrasyonu](docs/STEAM_INTEGRATION.md)
+- [Yol haritası ve durum](docs/ROADMAP.md)
+
+## Lisans
+
+[MIT](LICENSE)
