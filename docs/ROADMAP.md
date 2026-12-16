@@ -61,11 +61,11 @@ Tamamlananlar:
 - Oyun Arama sayfası: AppID girişi, yükleniyor/bulunamadı/geçersiz/hata durumları, kapak, açıklama, metaveri, kaynak ve önbellek zamanı etiketi, açık "Sahiplik durumu: doğrulanmadı" notu. Kenar çubuğunda artık "Planlandı" rozeti yok.
 - 48 yeni yerelleştirme anahtarı (toplam 312); Türkçe ve İngilizce.
 - Testler: 47 yeni birim testi (`StoreTests.cs`), 5 entegrasyon testi (`StoreCacheTests.cs`, isteğe bağlı canlı API testi dahil), 6 güvenlik testi (`StoreApiSecurityTests.cs`). Toplam çözüm testi 218. İsteğe bağlı canlı API testi `PROJECTFREE_LIVE_STEAM_API=1` ile AppID 620 için Linux'ta geçti (16 Aralık 2026).
-- Windows CI run #4 (`4d0a43a`) başarılı; AppID arama değişiklikleri için henüz yeni Windows CI çalıştırması yapılmadı.
+- Windows CI run #5 (`004b4f7`, 16 Aralık 2026) tüm adımlarıyla başarılı; güncellenmiş duman testi arama sayfasında `StoreIdleTitleText` başlığını doğruladı.
 
 Kalanlar:
 
-- Windows'ta Oyun Arama sayfasının görsel, klavye, yüksek DPI ve kapak görseli yükleme kontrolü; güncellenmiş duman testinin Windows CI'da çalıştırılması.
+- Windows'ta Oyun Arama sayfasının görsel, klavye, yüksek DPI ve kapak görseli yükleme kontrolü (güncellenmiş duman testi Windows CI run #5'te geçti).
 - İsteğe bağlı: mağaza API'si için daha fazla canlı senaryo (ücretsiz oyun, yakında çıkacak oyun, Türkçe içerik) ve manuel doğrulama.
 
 ## Aşama 4 – Yerel oyun kütüphanesi (kısmi)
@@ -81,7 +81,7 @@ Tamamlananlar:
 - `StateFlags` bayraklarına göre Kurulu / Güncelleme gerekli / Eksik veya hasarlı durumu gösterilir.
 - Kurulum klasörü denetimi: her oyunun `steamapps/common/<installdir>` klasörünün diskte var ve boş olmaması kontrol edilir. Klasör yoksa veya boşsa oyun "Kurulum klasörü eksik" olarak işaretlenir ve eksik/hasarlı sayılır. Klasör okunamazsa yanlış sonuç vermemek için kontrol atlanır.
 - Birim, entegrasyon ve güvenlik testleri eklendi (manifest ayrıştırma, tarama, eksik/boş klasör, view model, geçiş yolu reddi); toplam 218 çözüm testi.
-- Duman testi kütüphane sayfasında boş kütüphane başlığını doğrular; 16 Aralık 2026'da Windows CI run #3 ve run #4'te geçti. Arama ekranı için güncellenmiş duman testi henüz Windows CI'da çalıştırılmadı.
+- Duman testi kütüphane sayfasında boş kütüphane başlığını doğrular; 16 Aralık 2026'da Windows CI run #3, run #4 ve run #5'te geçti. Güncellenmiş duman testi arama sayfasında `StoreIdleTitleText` başlığını run #5'te doğruladı.
 
 Kalanlar:
 
@@ -137,7 +137,7 @@ Kalanlar:
 
 ## Bu teslimde bilinen sınırlamalar
 
-1. WPF arayüzü Linux'ta çalıştırılamadı; gerçek ekran görüntüsü yoktur. Windows CI'daki duman testi (run #4) gerçek EXE'yi başlatıp dokuz sayfayı gezdi ve geçti; ancak Oyun Arama ekranı ve güncellenmiş duman testi henüz Windows CI'da çalıştırılmadı. Görsel yerleşim, yazı tipleri, kapak görseli yükleme ve yüksek DPI Windows'ta bir insan tarafından kontrol edilmelidir.
+1. WPF arayüzü Linux'ta çalıştırılamadı; gerçek ekran görüntüsü yoktur. Windows CI'daki duman testi (run #5) gerçek EXE'yi başlatıp dokuz sayfayı gezdi ve geçti; güncellenmiş duman testi arama sayfasında `StoreIdleTitleText` başlığını doğruladı. Görsel yerleşim, yazı tipleri, kapak görseli yükleme ve yüksek DPI Windows'ta bir insan tarafından hâlâ kontrol edilmelidir.
 2. Gerçek Steam istemcisiyle algılama ve gerçek oyun manifestleriyle kütüphane taraması denenmedi; kütüphane testleri geçici sahte klasörlerle, Windows CI'daki duman testi ise boş sahte bir Steam klasörüyle çalışır. Klasör denetimi yalnızca varlık ve boş olmama durumuna bakar; dosya bazında doğrulama yoktur.
 3. Steam mağaza API'si gerçek uç noktaya karşı isteğe bağlı testle bir kez doğrulandı (AppID 620, 16 Aralık 2026); yaygın hata senaryoları sahte HTTP yanıtlarıyla test edilir. Steam hesap entegrasyonu ve diğer planlanan modüller yoktur.
 4. Güncelleme imzalama, yükleyici ve tanılama dışa aktarma yoktur.
@@ -145,4 +145,4 @@ Kalanlar:
 
 ## Sonraki adım için öneri
 
-Önce bu değişiklikleri commit edip Windows CI'yi çalıştırın; güncellenmiş duman testi arama sayfasının açıldığını doğrular. Ardından Windows'ta `dotnet run --project src/ProjectFree.App -c Release` ile uygulamayı açın; Oyun Arama sayfasında AppID 620 ile aramayı, kapak görselini, Türkçe/İngilizce içerik ve etiketleri, çevrimdışıyken önbellek etiketini kontrol edin. Kütüphane sayfasında gerçek oyunların listelendiğini, arama/filtre/sıralamayı, onaylı başlatma ve klasör açmayı, Steam kapalıyken davranışı ve görsel yerleşimi kontrol edin. Sonraki geliştirme adımı Aşama 2 görsel kapanışı ve Aşama 4'ün depot manifest dosya listesi doğrulaması veya Aşama 5 olabilir.
+Windows CI run #5 güncellenmiş duman testini geçti. Şimdi Windows'ta `dotnet run --project src/ProjectFree.App -c Release` ile uygulamayı açın; Oyun Arama sayfasında AppID 620 ile aramayı, kapak görselini, Türkçe/İngilizce içerik ve etiketleri, çevrimdışıyken önbellek etiketini kontrol edin. Kütüphane sayfasında gerçek oyunların listelendiğini, arama/filtre/sıralamayı, onaylı başlatma ve klasör açmayı, Steam kapalıyken davranışı ve görsel yerleşimi kontrol edin. Sonraki geliştirme adımı Aşama 2 görsel kapanışı ve Aşama 4'ün depot manifest dosya listesi doğrulaması veya Aşama 5 olabilir.

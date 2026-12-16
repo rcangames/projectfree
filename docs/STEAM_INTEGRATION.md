@@ -135,7 +135,7 @@ Aşağıdakiler bu Linux ortamında doğrulanamadı:
 - Gerçek bir Steam kurulumunun `libraryfolders.vdf` dosyasının okunması (biçim uyumu simülasyonla sınırlı).
 - Yükseltilmiş kurulumlar ve farklı sürücü harfleri.
 - WPF arayüzünde durum kartlarının ve Oyun Arama ekranının gerçek görünümü; kapak görseli yükleme davranışı ve yüksek DPI.
-- Güncellenmiş duman testinin ve AppID arama değişikliklerinin Windows CI'da çalıştırılması (son başarılı çalıştırma run #4, `4d0a43a`, 16 Aralık 2026).
+- Oyun Arama ekranının Windows'ta görsel, klavye ve yüksek DPI kontrolü (güncellenmiş duman testi Windows CI run #5'te geçti, `004b4f7`, 16 Aralık 2026; görsel kontrol bir insan tarafından yapılmalıdır).
 
 Windows'ta ilk manuel doğrulama adımları:
 

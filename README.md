@@ -98,12 +98,12 @@ dotnet test ProjectFree.sln -c Release --no-build
 | Toplam çözüm testi | **218 / 218 geçti** |
 | İsteğe bağlı canlı mağaza API testi | Geçti (`PROJECTFREE_LIVE_STEAM_API=1`, AppID 620, 16 Aralık 2026) |
 | UI duman testi projesinin derlemesi | Başarılı, 0 uyarı, 0 hata |
-| UI duman testinin çalıştırılması | **Windows CI'da geçti** (GitHub Actions run #4, 16 Aralık 2026, `4d0a43a`); arama ekranı için güncellenmiş duman testi bu ortamda yalnızca derlendi |
-| WPF arayüzünün çalıştırılması | **Windows CI'da geçti** (gerçek EXE başlatıldı, dokuz ana sayfa gezildi, run #4); arama ekranı henüz Windows'ta çalıştırılmadı |
+| UI duman testinin çalıştırılması | **Windows CI'da geçti** (GitHub Actions run #5, 16 Aralık 2026, `004b4f7`); güncellenmiş duman testi arama sayfasında `StoreIdleTitleText` başlığını doğruladı |
+| WPF arayüzünün çalıştırılması | **Windows CI'da geçti** (gerçek EXE başlatıldı, dokuz ana sayfa gezildi, run #5); arama ekranının görsel yerleşimi Windows'ta bir insan tarafından henüz görülmedi |
 | Gerçek Steam istemcisiyle test | **Yapılamadı**: ortamda Steam yok; algılama mantığı geçici klasörlerle simüle edildi |
 | Gerçek ekran görüntüsü | **Üretilemedi**: uygulama bu ortamda başlatılamıyor |
 
-Windows'ta gerçek EXE'yi başlatan duman testi ve diğer tüm testler `.github/workflows/windows-ci.yml` iş akışıyla `windows-latest` üzerinde çalışır: Release derlemesi, çözüm testleri, duman testi ve sonuç artefaktı. 16 Aralık 2026'da yapılan çalıştırmada ([Windows CI #4](https://github.com/rcangames/projectfree/actions/runs/49832667691), commit `4d0a43a`) tüm adımlar başarılı oldu; duman testi kütüphane sayfasında boş kütüphane başlığını (`LibraryEmptyTitleText`) doğruladı ve geçti. İş akışındaki "Verify test results" adımı, duman testi TRX sonucunda en az bir test bulunmasını ve tüm testlerin geçmesini şart koşar; bu adım da geçti. AppID arama ekranı ve onu doğrulayan güncellenmiş duman testi bu çalıştırmadan sonra eklendi; bu değişiklikler için henüz yeni bir Windows CI çalıştırması yapılmadı.
+Windows'ta gerçek EXE'yi başlatan duman testi ve diğer tüm testler `.github/workflows/windows-ci.yml` iş akışıyla `windows-latest` üzerinde çalışır: Release derlemesi, çözüm testleri, duman testi ve sonuç artefaktı. 16 Aralık 2026'da yapılan son çalıştırmada ([Windows CI #5](https://github.com/rcangames/projectfree/actions/runs/49855174583), commit `004b4f7`) tüm adımlar başarılı oldu; güncellenmiş duman testi arama sayfasında başlangıç başlığını (`StoreIdleTitleText`) ve kütüphane sayfasında boş kütüphane başlığını (`LibraryEmptyTitleText`) doğruladı ve geçti. İş akışındaki "Verify test results" adımı, duman testi TRX sonucunda en az bir test bulunmasını ve tüm testlerin geçmesini şart koşar; bu adım da geçti.
 
 Kod, XAML derlemesi ve testler doğrulanmıştır. Arayüzün gerçek Windows'ta ilk açılışı, yerleşimi, yazı tipleri ve fare/klavye davranışı henüz bir insan tarafından görülmemiştir. Windows'ta ilk çalıştırmada kontrol edilmesi gerekenler için [docs/ROADMAP.md](docs/ROADMAP.md) dosyasına bakın.
 
