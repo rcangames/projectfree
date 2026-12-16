@@ -50,6 +50,48 @@ jobs:
           --logger "trx;LogFileName=ui-smoke.trx"
           --results-directory TestResults/ui-smoke
 
+      - name: Verify test results
+        if: always()
+        shell: pwsh
+        run: |
+          $errors = @()
+          $lines = @()
+
+          $mainTrx = Get-ChildItem -Path TestResults/main -Filter main-tests.trx -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $mainTrx) {
+            $errors += 'Main test TRX was not found.'
+          } else {
+            [xml]$mainXml = Get-Content $mainTrx.FullName
+            $mainCounters = $mainXml.TestRun.ResultSummary.Counters
+            $lines += "Main tests: total=$($mainCounters.total), passed=$($mainCounters.passed), failed=$($mainCounters.failed)"
+            if ([int]$mainCounters.total -lt 1 -or [int]$mainCounters.failed -ne 0) {
+              $errors += 'Main tests did not all pass or no tests were discovered.'
+            }
+          }
+
+          $smokeTrx = Get-ChildItem -Path TestResults/ui-smoke -Filter ui-smoke.trx -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $smokeTrx) {
+            $errors += 'UI smoke test TRX was not found.'
+          } else {
+            [xml]$smokeXml = Get-Content $smokeTrx.FullName
+            $smokeCounters = $smokeXml.TestRun.ResultSummary.Counters
+            $lines += "UI smoke tests: total=$($smokeCounters.total), passed=$($smokeCounters.passed), failed=$($smokeCounters.failed)"
+            $lines += "UI smoke outcomes: $($smokeXml.TestRun.Results.UnitTestResult | ForEach-Object { $_.testName + '=' + $_.outcome })"
+            if ([int]$smokeCounters.total -lt 1 -or [int]$smokeCounters.passed -ne [int]$smokeCounters.total -or [int]$smokeCounters.failed -ne 0) {
+              $errors += 'UI smoke test did not pass or no tests were discovered.'
+            }
+          }
+
+          $lines | ForEach-Object { Write-Output $_ }
+          if (Test-Path $env:GITHUB_STEP_SUMMARY) {
+            $lines | ForEach-Object { Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value $_ }
+          }
+
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_ }
+            exit 1
+          }
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
