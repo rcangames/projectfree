@@ -1,6 +1,6 @@
 # Project Free – Steam Entegrasyonu
 
-Bu belge, ilk teslimdeki Steam algılama modülünü anlatır. Modül `src/ProjectFree.Steam` projesindedir ve yalnızca yerel, salt okunur verileri kullanır.
+Bu belge, Steam algılama modülünü ve Aşama 3'te eklenen herkese açık Steam mağaza API'siyle AppID arama özelliğini anlatır. Modül `src/ProjectFree.Steam` projesindedir; yerel, salt okunur verileri ve herkese açık mağaza verilerini kullanır.
 
 ## 1. Kapsam
 
@@ -12,11 +12,11 @@ Bu belge, ilk teslimdeki Steam algılama modülünü anlatır. Modül `src/Proje
 - Her kütüphanenin erişilebilirliğini ve listelenen uygulama sayısını raporlama.
 - Steam istemcisinin çalışıp çalışmadığını kontrol etme.
 - Anlamlı hata durumları ve günlükleme.
+- AppID ile oyun arama ve oyun bilgisi (herkese açık Steam mağaza API'si, SQLite önbelleği ve çevrimdışı gösterim) – Aşama 3.
 
 **Bu sürümde yok:**
 
 - Steam hesabı, oturum açma, Steam Guard, çerez veya belirteç çıkarma.
-- AppID ile oyun arama (Steam mağaza API'si) – Aşama 3'ün kalanı.
 - Yüklü oyun listesi (`appmanifest_*.acf`) – bu sürümde `ProjectFree.Library` modülünde kısmen vardır (bkz. bölüm 8).
 - İndirme başlatma, duraklatma, hız sınırı – Aşama 5.
 - Doğrulama, onarma, yedekleme – Aşama 6.
@@ -107,7 +107,8 @@ VDF ayrıştırılamazsa uyarı günlüğe yazılır ve yalnızca kurulum klasö
 - Kullanıcıdan Steam şifresi veya Steam Guard kodu istenmez. Bu sürümde hesap oturumu açılmaz.
 - Lua dosyaları çalıştırılmaz; `libraryfolders.vdf` yalnızca veri olarak okunur.
 - Yetkisiz manifest/depot indirme, lisans atlatma veya DRM kaldırma yoktur ve eklenmeyecektir.
-- Üçüncü taraf kaynaklar "resmî sahiplik doğrulaması" gibi gösterilmez. Gelecekte AppID arama yalnızca herkese açık Steam mağaza verilerini kullanacak; sahiplik bilgisi ayrı ve açıkça etiketlenecektir.
+- AppID arama yalnızca herkese açık Steam mağaza verilerini kullanır: sabit `https://store.steampowered.com/api/appdetails` adresi, yönlendirme yok, çerez yok, Steam hesabı veya API anahtarı yok. Sahiplik bilgisi istenmez, çıkarılmaz ve gösterilmez; sonuç ekranında "Sahiplik durumu: doğrulanmadı" etiketi bulunur.
+- Mağaza API'si yanıtı güvenilmeyen veri olarak işlenir: 1 MiB boyut sınırı, JSON derinlik sınırı, AppID eşleşmesi, HTML temizleme, metin/liste sınırları ve yalnızca HTTPS `steamstatic.com` görselleri.
 
 ## 7. Test durumu
 
@@ -119,8 +120,11 @@ VDF ayrıştırılamazsa uyarı günlüğe yazılır ve yalnızca kurulum klasö
 - `SteamDetectionServiceTests`: bulundu, bulunamadı, geçersiz kurulum, erişim reddi, G/Ç hatası, süreç yoklayıcı hatası, işlem Deposu hatası, iptal.
 - `CompositeSteamInstallationLocatorTests`: öncelik sırası, geçersiz adaylar, sağlayıcı hatası.
 - `SimulatedSteamDetectionTests` (entegrasyon): geçici sahte Steam klasörü, gerçek VDF, SQLite işlem geçmişi ve gerçek `CompositeSteamInstallationLocator` ile uçtan uca algılama.
+- `SteamStoreApiClientTests`, `StoreGameServiceTests`, `StoreSearchViewModelTests`: gerçek API kullanmadan sahte HTTP yanıtlarıyla ayrıştırma, HTML temizleme, HTTPS hedefi, yeniden deneme, zaman aşımı, 1 MiB sınırı, bulunamadı/geçersiz yanıt, taze/eski önbellek, çevrimdışı geri dönüş ve arama ekranı durumları.
+- `StoreCacheTests` (entegrasyon): SQLite önbelleği, geçiş 1'den 2'ye yükseltme, bozuk satırlar, taze önbellek, süresi dolmuş önbellek ve ağ hatasında eski önbelleğe dönüş. `PROJECTFREE_LIVE_STEAM_API=1` ayarlanırsa gerçek Steam mağaza API'sine AppID 620 için istek atar; bu isteğe bağlı test Linux'ta 16 Aralık 2026'da geçti.
+- `StoreApiSecurityTests`: güvenilmeyen görsel adreslerinin reddi, HTML temizleme, liste/metin sınırları, Content-Length olmadan büyük yanıtın reddi, yönlendirmenin izlenmemesi ve sabit istek hedefi.
 
-Bu testler **gerçek Steam istemcisi kullanmaz**. Geçici klasörlerde `steam.exe` adlı boş bir dosya ve `steamapps/libraryfolders.vdf` oluşturulur.
+Bu testler normalde **gerçek Steam istemcisi kullanmaz**; yalnızca isteğe bağlı canlı mağaza API testi ağa çıkar. Geçici klasörlerde `steam.exe` adlı boş bir dosya ve `steamapps/libraryfolders.vdf` oluşturulur.
 
 ### Çalıştırılamayan (gerçek Windows / Steam gerekli)
 
@@ -130,7 +134,8 @@ Aşağıdakiler bu Linux ortamında doğrulanamadı:
 - Windows'ta gerçek `steam.exe` sürecinin algılanması.
 - Gerçek bir Steam kurulumunun `libraryfolders.vdf` dosyasının okunması (biçim uyumu simülasyonla sınırlı).
 - Yükseltilmiş kurulumlar ve farklı sürücü harfleri.
-- WPF arayüzünde durum kartlarının gerçek görünümü.
+- WPF arayüzünde durum kartlarının ve Oyun Arama ekranının gerçek görünümü; kapak görseli yükleme davranışı ve yüksek DPI.
+- Güncellenmiş duman testinin ve AppID arama değişikliklerinin Windows CI'da çalıştırılması (son başarılı çalıştırma run #4, `4d0a43a`, 16 Aralık 2026).
 
 Windows'ta ilk manuel doğrulama adımları:
 
@@ -140,7 +145,18 @@ Windows'ta ilk manuel doğrulama adımları:
 4. `PROJECTFREE_STEAM_PATH` değişkenini yanlış bir klasöre ayarlayıp hata/geri dönüş davranışını gözlemleyin.
 5. Kayıt defterinde Steam anahtarı olmayan bir kullanıcıyla "bulunamadı" mesajını doğrulayın.
 6. Oyun Kütüphanesi sayfasında gerçek oyunların listelendiğini, arama/filtre/sıralamayı ve onaylı başlatma/klasör açmayı kontrol edin.
+7. Oyun Arama sayfasında AppID 620 ve geçersiz bir AppID girin; kapak görselini, Türkçe/İngilizce içerik ve etiketleri, hata mesajlarını kontrol edin. Ağı kesip aynı AppID'yi arayarak önbellek etiketini ve çevrimdışı notu doğrulayın.
 
 ## 8. Yerel oyun kütüphanesi bağlantısı (Aşama 4)
 
 `ProjectFree.Library`, `SteamLibraryReader` tarafından bulunan erişilebilir kütüphanelerin `steamapps` klasörlerini tarar. `appmanifest_*.acf` dosyaları `VdfParser` ile ayrıştırılır; AppID dosya adıyla eşleşmeli, `installdir` güvenli tek bir klasör adı olmalıdır. Oyun durumu manifestin `StateFlags` bayrağından türetilir; ayrıca kurulum klasörünün diskte var olup olmadığı ve boş olmadığı kontrol edilir (yoksa veya boşsa "Kurulum klasörü eksik"). Dosya listesiyle (depot manifestleriyle) doğrulama henüz yoktur. Oyun başlatma `steam://rungameid/<appid>` URI'si ile Steam'e devredilir, kurulum klasörü yalnızca doğrulama ve kullanıcı onayıyla açılır. Ayrıntı ve testler için [README](../README.md) ve [ARCHITECTURE](ARCHITECTURE.md) belgelerine bakın.
+
+## 9. AppID arama ve oyun bilgisi (Aşama 3)
+
+- Uç nokta: `GET https://store.steampowered.com/api/appdetails?appids=<AppID>&l=<turkish|english>&cc=us`. Uygulama dili `tr` ise `l=turkish`, aksi halde `l=english` kullanılır. İstek hedefi sabittir; kullanıcı girdisi yalnızca pozitif tam sayı AppID olarak eklenir.
+- `SteamStoreApiClient` istekleri: HTTPS zorunlu, yönlendirme izlenmez, çerez kullanılmaz, istek başına 10 saniye zaman aşımı. Zaman aşımı, ağ hatası ve HTTP 429/500/502/503/504 yanıtlarında 200 ms ve 400 ms beklemeyle en fazla 3 deneme yapılır. Diğer HTTP hataları ve geçersiz yanıtlar yeniden denenmez.
+- Yanıt en fazla 1 MiB okunur; Content-Length bilgisi olmasa da akış sınırlanır. JSON derinliği 32'dir. Kök anahtar ve `steam_appid` istenen AppID ile eşleşmelidir; ad zorunludur. Kısa açıklama, geliştirici, yayıncı, türler, platformlar, çıkış tarihi, fiyat ve desteklenen diller okunur. HTML varlıkları ve etiketleri temizlenir; metin uzunlukları ve liste sayıları sınırlanır. Yalnızca HTTPS ve `steamstatic.com`/alt alan adı görselleri kabul edilir.
+- `StoreGameService`: AppID sıfırsa `InvalidAppId` döner. 24 saatten yeni SQLite önbellek kaydı (`store_game_cache`, dil başına) ağ isteği yapmadan döner. Aksi halde API çağrılır; başarılı sonuç önbelleğe yazılır. Önbellek okuma/yazma hatası günlüğe yazılır ve başarılı yanıtı gizlemez. Ağ hatasında eski önbellek varsa `FromCache=true`, `UsedStaleCache=true` ile döner; API "bulunamadı" derse eski önbellek kullanılmaz.
+- Hata kodları: `InvalidAppId`, `NotFound`, `Timeout`, `Network`, `HttpError`, `InvalidResponse`, `Unexpected`. Arayüz bunları ayrı yerelleştirilmiş mesajlarla gösterir.
+- `StoreSearchViewModel` ve `SearchView`: sayısal AppID doğrulama, yükleniyor/bulundu/bulunamadı/geçersiz giriş/hata durumları, kapak görseli, ad, tür, kısa açıklama, geliştirici, yayıncı, türler, platformlar, çıkış tarihi, fiyat, desteklenen diller, kaynak etiketi (`Steam Store API`, `Yerel önbellek`, `Yerel önbellek (çevrimdışı)`), önbellek zamanı ve açık sahiplik doğrulanmadı notu.
+- Test sayıları: 47 birim, 5 entegrasyon (biri isteğe bağlı canlı test), 6 güvenlik testi. Çözüm toplamı 218 test.

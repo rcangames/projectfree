@@ -74,6 +74,19 @@ public sealed class AppLaunchSmokeTests
                         "Steam detection status from the simulated installation");
                 }
 
+                if (page.NavigationId == "search")
+                {
+                    var idleTitle = await WaitForElementAsync(window, "StoreIdleTitleText", TimeSpan.FromSeconds(10));
+                    var expectedIdleTitle = useTurkish
+                        ? "Başlamak için bir AppID girin"
+                        : "Enter an AppID to start";
+                    await WaitForNameAsync(
+                        idleTitle,
+                        name => name == expectedIdleTitle,
+                        TimeSpan.FromSeconds(10),
+                        "game search idle-state title");
+                }
+
                 if (page.NavigationId == "library")
                 {
                     var emptyTitle = await WaitForElementAsync(window, "LibraryEmptyTitleText", TimeSpan.FromSeconds(10));

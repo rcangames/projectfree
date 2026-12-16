@@ -225,8 +225,8 @@
   <data name="About_Stage_Title" xml:space="preserve"><value>What is in this release?</value></data>
   <data name="About_Stage_1" xml:space="preserve"><value>Solution architecture, SQLite settings and structured logging</value></data>
   <data name="About_Stage_2" xml:space="preserve"><value>Dark/light theme, custom accent color and instant language switching</value></data>
-  <data name="About_Stage_3" xml:space="preserve"><value>Steam installation, library folder and client running-state detection</value></data>
-  <data name="About_NotIncluded" xml:space="preserve"><value>Not in this release yet: AppID search, game library, download management, verification, backups, log viewer and diagnostic export.</value></data>
+  <data name="About_Stage_3" xml:space="preserve"><value>Steam installation, library folder and client running-state detection; game search by AppID from public Steam store data</value></data>
+  <data name="About_NotIncluded" xml:space="preserve"><value>Not in this release yet: download management, verification, backups, log viewer and diagnostic export.</value></data>
   <data name="About_Legal_Title" xml:space="preserve"><value>Legal and security note</value></data>
   <data name="About_Legal_Body" xml:space="preserve"><value>Project Free is not affiliated with Valve Corporation and is not an official Steam product. Steam is a trademark of Valve Corporation. Project Free does not ask for or store Steam passwords and does not bypass licensing, DRM or content distribution controls. Downloads made through Steam are not guaranteed to be free of malware.</value></data>
   <data name="About_OpenSource_Title" xml:space="preserve"><value>Open-source components</value></data>
@@ -276,4 +276,52 @@
   <data name="Library_Scan_Failed" xml:space="preserve"><value>The game library could not be scanned. Details were written to the log file.</value></data>
   <data name="Library_ReadOnly_Note" xml:space="preserve"><value>Project Free only reads Steam files. It does not change game files or ownership records.</value></data>
   <data name="About_Stage_4" xml:space="preserve"><value>Installed game library: search, sorting, game launch and folder access</value></data>
+  <data name="Store_Summary_Title" xml:space="preserve"><value>Look up a game by AppID</value></data>
+  <data name="Store_Summary_Desc" xml:space="preserve"><value>Read public name, description, platforms and other metadata from the Steam store. No Steam account is needed.</value></data>
+  <data name="Store_Search_Label" xml:space="preserve"><value>Steam AppID</value></data>
+  <data name="Store_Search_Hint" xml:space="preserve"><value>Enter numbers only. Example: 620</value></data>
+  <data name="Store_Search_Action" xml:space="preserve"><value>Search</value></data>
+  <data name="Store_Searching" xml:space="preserve"><value>Loading game information from the Steam store…</value></data>
+  <data name="Store_Idle_Title" xml:space="preserve"><value>Enter an AppID to start</value></data>
+  <data name="Store_Idle_Desc" xml:space="preserve"><value>Game details come from public Steam store data. A successful lookup does not prove ownership.</value></data>
+  <data name="Store_AppId" xml:space="preserve"><value>AppID {0}</value></data>
+  <data name="Store_Cover_Alt" xml:space="preserve"><value>Game cover image</value></data>
+  <data name="Store_Field_Developers" xml:space="preserve"><value>Developer</value></data>
+  <data name="Store_Field_Publishers" xml:space="preserve"><value>Publisher</value></data>
+  <data name="Store_Field_Genres" xml:space="preserve"><value>Genres</value></data>
+  <data name="Store_Field_Platforms" xml:space="preserve"><value>Platforms</value></data>
+  <data name="Store_Field_ReleaseDate" xml:space="preserve"><value>Release date</value></data>
+  <data name="Store_Field_Price" xml:space="preserve"><value>Price</value></data>
+  <data name="Store_Field_Languages" xml:space="preserve"><value>Supported languages</value></data>
+  <data name="Store_NotSpecified" xml:space="preserve"><value>Not specified</value></data>
+  <data name="Store_Type_Game" xml:space="preserve"><value>Game</value></data>
+  <data name="Store_Type_Dlc" xml:space="preserve"><value>Downloadable content</value></data>
+  <data name="Store_Type_Demo" xml:space="preserve"><value>Demo</value></data>
+  <data name="Store_Type_Music" xml:space="preserve"><value>Soundtrack</value></data>
+  <data name="Store_Type_Video" xml:space="preserve"><value>Video</value></data>
+  <data name="Store_Type_Mod" xml:space="preserve"><value>Mod</value></data>
+  <data name="Store_Platform_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Store_Platform_Mac" xml:space="preserve"><value>macOS</value></data>
+  <data name="Store_Platform_Linux" xml:space="preserve"><value>Linux</value></data>
+  <data name="Store_Price_Free" xml:space="preserve"><value>Free</value></data>
+  <data name="Store_Price_Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="Store_Release_ComingSoon" xml:space="preserve"><value>{0} (coming soon)</value></data>
+  <data name="Store_ComingSoon_Only" xml:space="preserve"><value>Coming soon</value></data>
+  <data name="Store_Source_Api" xml:space="preserve"><value>Steam Store API</value></data>
+  <data name="Store_Source_Cache" xml:space="preserve"><value>Local cache</value></data>
+  <data name="Store_Source_CacheOffline" xml:space="preserve"><value>Local cache (offline)</value></data>
+  <data name="Store_FetchedAt" xml:space="preserve"><value>Cached: {0}</value></data>
+  <data name="Store_Offline_Note" xml:space="preserve"><value>The Steam store could not be reached. Older cached information is shown.</value></data>
+  <data name="Store_Ownership_Title" xml:space="preserve"><value>Ownership status: not verified</value></data>
+  <data name="Store_Ownership_Note" xml:space="preserve"><value>This page shows public Steam store data only. It does not check or change whether you own the game.</value></data>
+  <data name="Store_Invalid_Title" xml:space="preserve"><value>Invalid AppID</value></data>
+  <data name="Store_Invalid_Desc" xml:space="preserve"><value>Enter the AppID as a whole number greater than zero. Example: 620</value></data>
+  <data name="Store_NotFound_Title" xml:space="preserve"><value>Game not found</value></data>
+  <data name="Store_NotFound_Desc" xml:space="preserve"><value>The Steam store has no public information for AppID {0}.</value></data>
+  <data name="Store_Error_Title" xml:space="preserve"><value>Game information could not be loaded</value></data>
+  <data name="Store_Error_Timeout" xml:space="preserve"><value>The Steam store did not respond in time. Check your connection and try again.</value></data>
+  <data name="Store_Error_Network" xml:space="preserve"><value>The Steam store could not be reached. Check your connection and try again.</value></data>
+  <data name="Store_Error_Http" xml:space="preserve"><value>The Steam store could not complete the request right now. Try again later.</value></data>
+  <data name="Store_Error_InvalidResponse" xml:space="preserve"><value>The Steam store returned an unexpected response. Details were written to the log file.</value></data>
+  <data name="Store_Error_Unexpected" xml:space="preserve"><value>Game information could not be retrieved. Details were written to the log file.</value></data>
 </root>

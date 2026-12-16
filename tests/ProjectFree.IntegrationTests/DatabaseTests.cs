@@ -22,14 +22,14 @@ public sealed class DatabaseTests
         await using var command = connection.CreateCommand();
         command.CommandText =
             """
-            SELECT (SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('settings', 'operations'))
+            SELECT (SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name IN ('settings', 'operations', 'store_game_cache'))
                 AS table_count,
                 (SELECT user_version FROM pragma_user_version) AS schema_version;
             """;
         await using var reader = await command.ExecuteReaderAsync();
         Assert.True(await reader.ReadAsync());
-        Assert.Equal(2, reader.GetInt32(0));
-        Assert.Equal(1, reader.GetInt32(1));
+        Assert.Equal(3, reader.GetInt32(0));
+        Assert.Equal(2, reader.GetInt32(1));
     }
 
     [Fact]

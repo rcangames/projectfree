@@ -36,6 +36,20 @@ public sealed class DatabaseInitializer
             );
 
             CREATE INDEX IF NOT EXISTS ix_operations_timestamp ON operations (id DESC);
+            """),
+        new Migration(
+            2,
+            "store_game_cache",
+            """
+            CREATE TABLE IF NOT EXISTS store_game_cache (
+                app_id INTEGER NOT NULL CHECK (app_id > 0 AND app_id <= 4294967295),
+                language_code TEXT NOT NULL CHECK (length(language_code) BETWEEN 2 AND 16),
+                name TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 300),
+                short_description TEXT NOT NULL CHECK (length(short_description) <= 4000),
+                details_json TEXT NOT NULL CHECK (length(details_json) <= 65536),
+                fetched_at_utc TEXT NOT NULL,
+                PRIMARY KEY (app_id, language_code)
+            );
             """)
     ];
 

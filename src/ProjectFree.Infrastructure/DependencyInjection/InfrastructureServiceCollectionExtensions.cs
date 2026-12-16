@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using ProjectFree.Core.Abstractions.Settings;
+using ProjectFree.Core.Abstractions.Store;
 using ProjectFree.Infrastructure.Paths;
 using ProjectFree.Infrastructure.Persistence;
 
@@ -18,6 +19,7 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddSingleton<DatabaseInitializer>();
         services.AddSingleton<ISettingsStore, SqliteSettingsStore>();
         services.AddSingleton<IOperationLogStore, SqliteOperationLogStore>();
+        services.AddSingleton<IStoreGameCache, SqliteStoreGameCache>();
         return services;
     }
 }

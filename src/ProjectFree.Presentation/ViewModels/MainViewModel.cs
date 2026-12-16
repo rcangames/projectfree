@@ -11,6 +11,7 @@ public sealed class MainViewModel : ObservableObject
     private readonly DashboardViewModel _dashboard;
     private readonly SteamStatusViewModel _steam;
     private readonly LibraryViewModel _library;
+    private readonly StoreSearchViewModel _storeSearch;
     private readonly SettingsViewModel _settings;
     private readonly Dictionary<string, PlaceholderViewModel> _placeholders = new(StringComparer.Ordinal);
     private NavigationItem _selectedItem;
@@ -20,19 +21,21 @@ public sealed class MainViewModel : ObservableObject
         DashboardViewModel dashboard,
         SteamStatusViewModel steam,
         LibraryViewModel library,
+        StoreSearchViewModel storeSearch,
         SettingsViewModel settings,
         ILocalizationService localization)
     {
         _dashboard = dashboard;
         _steam = steam;
         _library = library;
+        _storeSearch = storeSearch;
         _settings = settings;
         _localization = localization;
         About = new AboutViewModel();
 
         var dashboardItem = new NavigationItem("dashboard", "Shell_Nav_Dashboard", "Page_Dashboard_Title", "Page_Dashboard_Subtitle", "\uE80F", false, localization);
         var steamItem = new NavigationItem("steam", "Shell_Nav_Steam", "Page_Steam_Title", "Page_Steam_Subtitle", "\uE7FC", false, localization);
-        var searchItem = new NavigationItem("search", "Shell_Nav_Search", "Page_Search_Title", "Page_Search_Subtitle", "\uE721", true, localization);
+        var searchItem = new NavigationItem("search", "Shell_Nav_Search", "Page_Search_Title", "Page_Search_Subtitle", "\uE721", false, localization);
         var libraryItem = new NavigationItem("library", "Shell_Nav_Library", "Page_Library_Title", "Page_Library_Subtitle", "\uE8F1", false, localization);
         var downloadsItem = new NavigationItem("downloads", "Shell_Nav_Downloads", "Page_Downloads_Title", "Page_Downloads_Subtitle", "\uE896", true, localization);
         var backupsItem = new NavigationItem("backups", "Shell_Nav_Backups", "Page_Backups_Title", "Page_Backups_Subtitle", "\uE74E", true, localization);
@@ -63,6 +66,8 @@ public sealed class MainViewModel : ObservableObject
     public SteamStatusViewModel Steam => _steam;
 
     public LibraryViewModel Library => _library;
+
+    public StoreSearchViewModel StoreSearch => _storeSearch;
 
     public SettingsViewModel Settings => _settings;
 
@@ -110,6 +115,7 @@ public sealed class MainViewModel : ObservableObject
         {
             "dashboard" => _dashboard,
             "steam" => _steam,
+            "search" => _storeSearch,
             "library" => _library,
             "settings" => _settings,
             "about" => About,

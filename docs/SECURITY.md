@@ -5,9 +5,9 @@ Bu belge, ilk teslimde **uygulanan** güvenlik kontrollerini, henüz uygulanmaya
 ## 1. Temel ilkeler
 
 - **En az yetki:** Uygulama `asInvoker` bildirimiyle normal kullanıcı haklarıyla çalışır. Yönetici izni istemez, sistem genelinde değişiklik yapmaz. Tüm yazılabilir veriler `%LOCALAPPDATA%\ProjectFree` altındadır (gerekirse `PROJECTFREE_DATA_DIR` ile mutlak bir klasöre taşınır).
-- **Kimlik bilgisi yok:** Steam şifresi, Steam Guard kodu, çerez, oturum belirteci veya API anahtarı istenmez, okunmaz, saklanmaz ve günlüğe yazılmaz. `settings` tablosu yalnızca tema, vurgu rengi, dil ve son Steam klasörü gibi tercihleri tutar.
+- **Kimlik bilgisi yok:** Steam şifresi, Steam Guard kodu, çerez, oturum belirteci veya API anahtarı istenmez, okunmaz, saklanmaz ve günlüğe yazılmaz. `settings` tablosu yalnızca tema, vurgu rengi, dil ve son Steam klasörü gibi tercihleri tutar; `store_game_cache` yalnızca herkese açık mağaza metaverisini tutar.
 - **Yetkisiz erişim yok:** Lisans, DRM, sahiplik veya içerik dağıtım kontrollerini atlatan hiçbir mekanizma yoktur. Lua veya başka bir betik dosyası çalıştırılmaz; VDF ve yapılandırma dosyaları yalnızca veri olarak ayrıştırılır.
-- **HTTPS:** Bu sürümde uzak servise istek yapılmaz. Ağ özellikleri eklendiğinde yalnızca HTTPS kullanılacak ve sertifika doğrulaması devre dışı bırakılmayacaktır.
+- **HTTPS:** Ağ isteği yalnızca AppID aramasında sabit `https://store.steampowered.com/api/appdetails` adresine yapılır. Yönlendirmeler izlenmez, çerez kullanılmaz, sertifika doğrulaması açıktır ve istek hedefi kullanıcı girdisinden kurulmaz.
 
 ## 2. Uygulanan kontroller
 
@@ -38,6 +38,17 @@ Kullanıldığı yerler:
 - Ad ve alanlar kısaltılır/doğrulanır; bozuk, geçersiz veya yinelenen manifestler atlanır ve diğerleri taranmaya devam eder.
 - Manifeste veya oyun dosyalarına yazılmaz.
 
+### 2.2b Güvenilmeyen Steam mağaza API verisi
+
+`SteamStoreApiClient` ve `StoreGameService` (`ProjectFree.Steam`):
+
+- İstek yalnızca HTTPS ile sabit alan adına (`store.steampowered.com`) gider; AppID pozitif bir tam sayıdır ve URL'ye yalnızca sayı olarak eklenir. Yönlendirmeler izlenmez (`AllowAutoRedirect=false`), çerez kullanılmaz (`UseCookies=false`).
+- İstek başına 10 saniye zaman aşımı vardır. Geçici hatalarda (zaman aşımı, ağ hatası, HTTP 429/5xx) 200/400 ms beklemeyle en fazla 3 deneme yapılır; diğer hatalar yeniden denenmez.
+- Yanıt en fazla 1 MiB okunur; `Content-Length` olmasa da akış sınırı aşılırsa yanıt reddedilir. JSON derinliği 32 ile sınırlıdır.
+- Kök anahtar ve `steam_appid` istenen AppID ile eşleşmelidir; ad zorunludur. HTML varlıkları ve etiketleri temizlenir, metin uzunlukları ve liste sayıları sınırlanır.
+- Görsel adresleri yalnızca HTTPS ve `steamstatic.com` ya da alt alan adıysa kabul edilir; kullanıcı bilgisi içeren adresler reddedilir.
+- Yalnızca herkese açık mağaza verisi işlenir; sahiplik veya lisans bilgisi istenmez, çıkarılmaz ve gösterilmez. Önbellekte bozuk JSON veya geçersiz zaman damgası olan satırlar yok sayılır.
+
 ### 2.2 Güvenilmeyen VDF verisi
 
 `VdfParser` bir betik yorumlayıcısı değildir; yalnızca sınırlı bir KeyValues dilini ayrıştırır:
@@ -51,7 +62,7 @@ Kullanıldığı yerler:
 ### 2.3 SQLite
 
 - Tüm sorgular parametrelidir; kullanıcı verisi SQL metnine eklenmez. Enjeksiyon metinleri düz veri olarak saklanır (test: `SqliteInjectionTests`).
-- Tablolarda `CHECK` kısıtları vardır (anahtar/değer/olay kodu/ayrıntı uzunlukları, düzey değerleri). Depolar ayrıca girişleri doğrular.
+- Tablolarda `CHECK` kısıtları vardır (anahtar/değer/olay kodu/ayrıntı uzunlukları, düzey değerleri, mağaza önbelleği AppID/dil/metin boyutları). Depolar ayrıca girişleri doğrular.
 - Geçişler işlem (transaction) içinde çalışır; hata olursa geri alınır.
 - Bozuk veritabanı dosyası **silinmez**; `*.corrupt-<zaman damgası>` adıyla korunur. Yeni veritabanı oluşturulur.
 - Uygulamadan yeni şema sürümüne sahip veritabanına yazılmaz; açık hata verilir.
@@ -76,7 +87,7 @@ Kullanıldığı yerler:
 
 ### 2.6 Kullanıcı onayı
 
-Bu sürümde kullanıcı verisini silen veya değiştiren bir işlem yoktur. Gelecekteki silme, geri yükleme ve onarma işlemleri kullanıcı onayı olmadan çalıştırılmayacaktır.
+Bu sürümde kullanıcı verisini, oyun dosyalarını veya sahiplik kayıtlarını silen/değiştiren bir işlem yoktur. Oyun başlatma ve kurulum klasörü açma işlemleri kullanıcı onayı olmadan çalıştırılmaz. Gelecekteki silme, geri yükleme ve onarma işlemleri de kullanıcı onayı olmadan çalıştırılmayacaktır.
 
 ### 2.7 Hata sınırları
 
@@ -86,8 +97,8 @@ Bu sürümde kullanıcı verisini silen veya değiştiren bir işlem yoktur. Gel
 
 ## 3. Testlerle doğrulananlar
 
-- `ProjectFree.SecurityTests` (44 test): günlük maskeleri, dosya günlükçüsünün filtrelenmesi, kullanıcı adı/e-posta/Steam kimliği temizliği, yol doğrulama, VDF içindeki geçiş yollarının reddi, appmanifest `installdir` geçiş yollarının ve kontrol karakterlerinin reddi, betik metninin çalıştırılmaması, `AppPaths` doğrulaması, SQL enjeksiyonu denemeleri.
-- `ProjectFree.UnitTests`: VDF boyut/derinlik/belirteç sınırları, bozuk VDF davranışı, tercih doğrulaması ve hatalı ayarların güvenli varsayılana dönmesi.
+- `ProjectFree.SecurityTests` (50 test): günlük maskeleri, dosya günlükçüsünün filtrelenmesi, kullanıcı adı/e-posta/Steam kimliği temizliği, yol doğrulama, VDF içindeki geçiş yollarının reddi, appmanifest `installdir` geçiş yollarının ve kontrol karakterlerinin reddi, betik metninin çalıştırılmaması, `AppPaths` doğrulaması, SQL enjeksiyonu denemeleri, mağaza API'sinde güvenilmeyen görsel adreslerinin reddi, HTML temizleme, metin/liste sınırları, Content-Length olmadan büyük yanıtın reddi, yönlendirmenin izlenmemesi ve sabit istek hedefi.
+- `ProjectFree.UnitTests`: VDF boyut/derinlik/belirteç sınırları, bozuk VDF davranışı, tercih doğrulaması, hatalı ayarların güvenli varsayılana dönmesi, mağaza API'sinde zaman aşımı/yeniden deneme/yanıt sınırı ve AppID doğrulaması.
 
 ## 4. Henüz uygulanmayanlar
 
@@ -98,7 +109,8 @@ Bu sürümde kullanıcı verisini silen veya değiştiren bir işlem yoktur. Gel
 | Tanılama raporu dışa aktarma | Yok (kayıt dosyaları maskeli yazılıyor) | Aşama 8: ikinci bir maskeleme geçişi ve önizleme |
 | Bağımlılık güvenlik taraması | Elle/yok | CI'da `dotnet list package --vulnerable` ve merkezî sürüm kilidi |
 | Steam hesap entegrasyonu | Yok | Yalnızca resmî/desteklenen yöntemler; parola veya belirteç saklama yok |
-| Ağ katmanı | Yok | Yalnızca HTTPS, sertifika doğrulaması açık, zaman aşımı ve sınırlı yeniden deneme |
+| Mağaza API ağı | Var (yalnızca AppID araması) | Sabit HTTPS alan adı, yönlendirme/çerez yok, zaman aşımı, 1 MiB sınırı ve sınırlı yeniden deneme |
+| İndirme/güncelleme ağı | Yok | Aşama 9: yalnızca HTTPS, imza doğrulaması |
 | Yedek/geri yükleme dosya işlemleri | Yok | Aşama 6: hedef yol doğrulaması, atomik yazma, bütünlük kontrolü, kullanıcı onayı |
 | Kod imzalama (Authenticode) | Yok | Paketleme aşamasında dağıtım sertifikasıyla |
 
@@ -109,3 +121,4 @@ Bu sürümde kullanıcı verisini silen veya değiştiren bir işlem yoktur. Gel
 - Günlük maskesi kalıp tabanlıdır. Bilinmeyen biçimdeki gizli bilgileri kaçırabilir; bu nedenle gizli bilgi hiç toplanmamalıdır.
 - Simülasyon testleri gerçek bir Steam istemcisinin güvenlik davranışını doğrulamaz.
 - `StateFlags` tabanlı kurulum durumu yalnızca manifestteki bayrağa dayanır; oyun dosyalarının bütünlüğünü doğrulamaz. Steam dışından değiştirilmiş oyun klasörleri tespit edilmez.
+- Mağaza metaverisi Steam tarafından sağlanır; Project Free bu bilginin doğruluğunu veya güncelliğini garanti etmez. Önbellek 24 saat sonra tazelenir ve ağ hatasında eski veri açıkça işaretlenir.

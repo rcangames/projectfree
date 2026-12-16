@@ -1,8 +1,11 @@
+using System.Net;
 using Microsoft.Extensions.DependencyInjection;
 using ProjectFree.Core.Abstractions.Steam;
+using ProjectFree.Core.Abstractions.Store;
 using ProjectFree.Steam.Detection;
 using ProjectFree.Steam.Libraries;
 using ProjectFree.Steam.Runtime;
+using ProjectFree.Steam.Store;
 
 namespace ProjectFree.Steam.DependencyInjection;
 
@@ -23,6 +26,25 @@ public static class SteamServiceCollectionExtensions
         services.AddSingleton<ISteamLibraryReader, SteamLibraryReader>();
         services.AddSingleton<ISteamProcessProbe, SystemSteamProcessProbe>();
         services.AddSingleton<ISteamDetectionService, SteamDetectionService>();
+
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton(_ => new SocketsHttpHandler
+        {
+            AllowAutoRedirect = false,
+            UseCookies = false,
+            AutomaticDecompression = DecompressionMethods.All,
+            ConnectTimeout = TimeSpan.FromSeconds(5),
+            PooledConnectionLifetime = TimeSpan.FromMinutes(5)
+        });
+        services.AddSingleton(provider => new HttpClient(
+            provider.GetRequiredService<SocketsHttpHandler>(),
+            disposeHandler: false)
+        {
+            BaseAddress = SteamStoreApiClient.BaseAddress,
+            Timeout = Timeout.InfiniteTimeSpan
+        });
+        services.AddSingleton<IStoreGameApiClient, SteamStoreApiClient>();
+        services.AddSingleton<IStoreGameService, StoreGameService>();
         return services;
     }
 }

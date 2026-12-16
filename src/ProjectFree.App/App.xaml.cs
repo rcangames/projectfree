@@ -52,6 +52,7 @@ public partial class App : Application
             services.AddSingleton<IConfirmationService, DialogConfirmationService>();
             services.AddSingleton<SteamStatusViewModel>();
             services.AddSingleton<DashboardViewModel>();
+            services.AddSingleton<StoreSearchViewModel>();
             services.AddSingleton<LibraryViewModel>();
             services.AddSingleton<SettingsViewModel>();
             services.AddSingleton<MainViewModel>();

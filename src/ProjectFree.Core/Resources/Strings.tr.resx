@@ -225,8 +225,8 @@
   <data name="About_Stage_Title" xml:space="preserve"><value>Bu sürümde ne var?</value></data>
   <data name="About_Stage_1" xml:space="preserve"><value>Çözüm mimarisi, SQLite ayarları ve yapılandırılmış kayıt sistemi</value></data>
   <data name="About_Stage_2" xml:space="preserve"><value>Koyu/açık tema, özel vurgu rengi ve anlık dil değiştirme</value></data>
-  <data name="About_Stage_3" xml:space="preserve"><value>Steam kurulumu, kütüphane klasörleri ve istemci çalışma durumu algılama</value></data>
-  <data name="About_NotIncluded" xml:space="preserve"><value>Bu sürümde henüz yok: AppID arama, oyun kütüphanesi, indirme yönetimi, doğrulama, yedekleme, kayıt görüntüleme ve tanılama dışa aktarma.</value></data>
+  <data name="About_Stage_3" xml:space="preserve"><value>Steam kurulumu, kütüphane klasörleri ve istemci çalışma durumu algılama; herkese açık Steam mağaza verileriyle AppID arama</value></data>
+  <data name="About_NotIncluded" xml:space="preserve"><value>Bu sürümde henüz yok: indirme yönetimi, doğrulama, yedekleme, kayıt görüntüleme ve tanılama dışa aktarma.</value></data>
   <data name="About_Legal_Title" xml:space="preserve"><value>Yasal ve güvenlik notu</value></data>
   <data name="About_Legal_Body" xml:space="preserve"><value>Project Free, Valve Corporation ile bağlantılı değildir ve Steam'in resmî bir ürünü değildir. Steam, Valve Corporation'ın ticari markasıdır. Project Free; Steam şifrelerini istemez, saklamaz ve lisans, DRM veya içerik dağıtım kontrollerini atlatmaz. Steam üzerinden yapılan indirmelerin kötü amaçlı yazılım içermeyeceği garanti edilmez.</value></data>
   <data name="About_OpenSource_Title" xml:space="preserve"><value>Açık kaynak bileşenler</value></data>
@@ -276,4 +276,52 @@
   <data name="Library_Scan_Failed" xml:space="preserve"><value>Oyun kütüphanesi taranamadı. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
   <data name="Library_ReadOnly_Note" xml:space="preserve"><value>Project Free yalnızca Steam dosyalarını okur. Oyun dosyalarını veya sahiplik kayıtlarını değiştirmez.</value></data>
   <data name="About_Stage_4" xml:space="preserve"><value>Yüklü oyun kütüphanesi: arama, sıralama, oyun başlatma ve klasör açma</value></data>
+  <data name="Store_Summary_Title" xml:space="preserve"><value>AppID ile oyun arayın</value></data>
+  <data name="Store_Summary_Desc" xml:space="preserve"><value>Steam mağazasından herkese açık adı, açıklamayı, platformları ve diğer bilgileri okuyun. Steam hesabı gerekmez.</value></data>
+  <data name="Store_Search_Label" xml:space="preserve"><value>Steam AppID</value></data>
+  <data name="Store_Search_Hint" xml:space="preserve"><value>Yalnızca rakam girin. Örnek: 620</value></data>
+  <data name="Store_Search_Action" xml:space="preserve"><value>Ara</value></data>
+  <data name="Store_Searching" xml:space="preserve"><value>Oyun bilgisi Steam mağazasından yükleniyor…</value></data>
+  <data name="Store_Idle_Title" xml:space="preserve"><value>Başlamak için bir AppID girin</value></data>
+  <data name="Store_Idle_Desc" xml:space="preserve"><value>Oyun bilgileri herkese açık Steam mağaza verilerinden gelir. Başarılı bir arama oyun sahipliğini kanıtlamaz.</value></data>
+  <data name="Store_AppId" xml:space="preserve"><value>AppID {0}</value></data>
+  <data name="Store_Cover_Alt" xml:space="preserve"><value>Oyun kapak görseli</value></data>
+  <data name="Store_Field_Developers" xml:space="preserve"><value>Geliştirici</value></data>
+  <data name="Store_Field_Publishers" xml:space="preserve"><value>Yayıncı</value></data>
+  <data name="Store_Field_Genres" xml:space="preserve"><value>Türler</value></data>
+  <data name="Store_Field_Platforms" xml:space="preserve"><value>Platformlar</value></data>
+  <data name="Store_Field_ReleaseDate" xml:space="preserve"><value>Çıkış tarihi</value></data>
+  <data name="Store_Field_Price" xml:space="preserve"><value>Fiyat</value></data>
+  <data name="Store_Field_Languages" xml:space="preserve"><value>Desteklenen diller</value></data>
+  <data name="Store_NotSpecified" xml:space="preserve"><value>Belirtilmemiş</value></data>
+  <data name="Store_Type_Game" xml:space="preserve"><value>Oyun</value></data>
+  <data name="Store_Type_Dlc" xml:space="preserve"><value>İndirilebilir içerik</value></data>
+  <data name="Store_Type_Demo" xml:space="preserve"><value>Demo</value></data>
+  <data name="Store_Type_Music" xml:space="preserve"><value>Müzik albümü</value></data>
+  <data name="Store_Type_Video" xml:space="preserve"><value>Video</value></data>
+  <data name="Store_Type_Mod" xml:space="preserve"><value>Mod</value></data>
+  <data name="Store_Platform_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="Store_Platform_Mac" xml:space="preserve"><value>macOS</value></data>
+  <data name="Store_Platform_Linux" xml:space="preserve"><value>Linux</value></data>
+  <data name="Store_Price_Free" xml:space="preserve"><value>Ücretsiz</value></data>
+  <data name="Store_Price_Paid" xml:space="preserve"><value>Ücretli</value></data>
+  <data name="Store_Release_ComingSoon" xml:space="preserve"><value>{0} (çıkış yakında)</value></data>
+  <data name="Store_ComingSoon_Only" xml:space="preserve"><value>Çıkış yakında</value></data>
+  <data name="Store_Source_Api" xml:space="preserve"><value>Steam Mağaza API'si</value></data>
+  <data name="Store_Source_Cache" xml:space="preserve"><value>Yerel önbellek</value></data>
+  <data name="Store_Source_CacheOffline" xml:space="preserve"><value>Yerel önbellek (çevrimdışı)</value></data>
+  <data name="Store_FetchedAt" xml:space="preserve"><value>Önbellek zamanı: {0}</value></data>
+  <data name="Store_Offline_Note" xml:space="preserve"><value>Steam mağazasına ulaşılamadı. Daha eski önbellek bilgisi gösteriliyor.</value></data>
+  <data name="Store_Ownership_Title" xml:space="preserve"><value>Sahiplik durumu: doğrulanmadı</value></data>
+  <data name="Store_Ownership_Note" xml:space="preserve"><value>Bu sayfa yalnızca herkese açık Steam mağaza verilerini gösterir. Oyunun size ait olup olmadığını denetlemez veya değiştirmez.</value></data>
+  <data name="Store_Invalid_Title" xml:space="preserve"><value>Geçersiz AppID</value></data>
+  <data name="Store_Invalid_Desc" xml:space="preserve"><value>AppID değerini sıfırdan büyük bir tam sayı olarak girin. Örnek: 620</value></data>
+  <data name="Store_NotFound_Title" xml:space="preserve"><value>Oyun bulunamadı</value></data>
+  <data name="Store_NotFound_Desc" xml:space="preserve"><value>Steam mağazasında {0} AppID için herkese açık bilgi yok.</value></data>
+  <data name="Store_Error_Title" xml:space="preserve"><value>Oyun bilgisi yüklenemedi</value></data>
+  <data name="Store_Error_Timeout" xml:space="preserve"><value>Steam mağazası zamanında yanıt vermedi. Bağlantınızı kontrol edip yeniden deneyin.</value></data>
+  <data name="Store_Error_Network" xml:space="preserve"><value>Steam mağazasına ulaşılamadı. Bağlantınızı kontrol edip yeniden deneyin.</value></data>
+  <data name="Store_Error_Http" xml:space="preserve"><value>Steam mağazası isteği şu anda tamamlayamadı. Daha sonra yeniden deneyin.</value></data>
+  <data name="Store_Error_InvalidResponse" xml:space="preserve"><value>Steam mağazası beklenmeyen bir yanıt döndürdü. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
+  <data name="Store_Error_Unexpected" xml:space="preserve"><value>Oyun bilgisi alınamadı. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
 </root>

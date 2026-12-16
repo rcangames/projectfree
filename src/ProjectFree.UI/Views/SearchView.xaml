@@ -1,0 +1,262 @@
+<UserControl x:Class="ProjectFree.UI.Views.SearchView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:loc="clr-namespace:ProjectFree.UI.Localization"
+             mc:Ignorable="d"
+             d:DesignHeight="760"
+             d:DesignWidth="1000">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel Margin="0,0,4,0">
+
+            <!-- Search input -->
+            <Border Style="{StaticResource CardBorderStyle}" Padding="24,22">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Store_Summary_Title}"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{loc:Loc Store_Summary_Desc}"
+                               Style="{StaticResource BodyTextStyle}"
+                               Margin="0,5,0,0" />
+
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                            <TextBlock Text="{loc:Loc Store_Search_Label}"
+                                       FontSize="12.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBox Style="{StaticResource TextBoxStyle}"
+                                     Text="{Binding AppIdText, UpdateSourceTrigger=PropertyChanged}"
+                                     MaxLength="10"
+                                     Margin="0,7,0,0"
+                                     ToolTip="{loc:Loc Store_Search_Hint}"
+                                     AutomationProperties.Name="{loc:Loc Store_Search_Label}"
+                                     AutomationProperties.AutomationId="StoreSearchBox" />
+                            <TextBlock Text="{loc:Loc Store_Search_Hint}"
+                                       Style="{StaticResource MutedTextStyle}"
+                                       FontSize="11.5"
+                                       Margin="2,6,0,0" />
+                        </StackPanel>
+
+                        <Button Grid.Column="1"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Content="{loc:Loc Store_Search_Action}"
+                                Command="{Binding SearchCommand}"
+                                MinWidth="130"
+                                VerticalAlignment="Top"
+                                Margin="0,26,0,0"
+                                AutomationProperties.AutomationId="StoreSearchButton" />
+                    </Grid>
+
+                    <TextBlock Text="{loc:Loc Store_Searching}"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentBrush}"
+                               Margin="2,12,0,0"
+                               Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Idle guidance -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Padding="22,18"
+                    Margin="0,16,0,0"
+                    Visibility="{Binding IsIdle, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <TextBlock Text="{loc:Loc Store_Idle_Title}"
+                               Style="{StaticResource CardTitleTextStyle}"
+                               AutomationProperties.AutomationId="StoreIdleTitleText" />
+                    <TextBlock Text="{loc:Loc Store_Idle_Desc}"
+                               Style="{StaticResource BodyTextStyle}"
+                               Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Not found, invalid input or network error -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Padding="22,18"
+                    Margin="0,16,0,0"
+                    Visibility="{Binding HasStatus, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <TextBlock Text="{Binding StatusTitle}"
+                               Style="{StaticResource CardTitleTextStyle}"
+                               AutomationProperties.AutomationId="StoreStatusTitleText" />
+                    <TextBlock Text="{Binding StatusDescription}"
+                               Style="{StaticResource BodyTextStyle}"
+                               Margin="0,8,0,0"
+                               AutomationProperties.AutomationId="StoreStatusDescriptionText" />
+                </StackPanel>
+            </Border>
+
+            <!-- Game details -->
+            <Border Style="{StaticResource CardBorderStyle}"
+                    Padding="24,22"
+                    Margin="0,16,0,0"
+                    Visibility="{Binding IsFound, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <Border CornerRadius="12"
+                            Background="{DynamicResource SurfaceAltBrush}"
+                            ClipToBounds="True"
+                            Margin="0,0,0,18"
+                            Visibility="{Binding HasHeaderImage, Converter={StaticResource BoolToVis}}">
+                        <Image Source="{Binding HeaderImageUrl}"
+                               Height="180"
+                               Stretch="UniformToFill"
+                               AutomationProperties.Name="{loc:Loc Store_Cover_Alt}" />
+                    </Border>
+
+                    <TextBlock Text="{Binding Name}"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               TextWrapping="Wrap"
+                               AutomationProperties.AutomationId="StoreGameNameText" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Border Style="{StaticResource PillBorderStyle}"
+                                Background="{DynamicResource AccentSoftBrush}"
+                                BorderBrush="{DynamicResource AccentBorderBrush}"
+                                Padding="10,4"
+                                Margin="0,0,8,0">
+                            <TextBlock Text="{Binding AppIdBadgeText}"
+                                       FontSize="11.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource AccentBrush}" />
+                        </Border>
+                        <Border Style="{StaticResource PillBorderStyle}" Padding="10,4" Margin="0,0,8,0">
+                            <TextBlock Text="{Binding TypeText}"
+                                       FontSize="11.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </Border>
+                        <Border Style="{StaticResource PillBorderStyle}" Padding="10,4">
+                            <TextBlock Text="{Binding SourceText}"
+                                       FontSize="11.5"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </Border>
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding ShortDescription}"
+                               Style="{StaticResource BodyTextStyle}"
+                               Margin="0,16,0,0"
+                               Visibility="{Binding HasShortDescription, Converter={StaticResource BoolToVis}}" />
+
+                    <Border Background="{DynamicResource WarningSoftBrush}"
+                            BorderBrush="{DynamicResource WarningBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="10"
+                            Padding="12,9"
+                            Margin="0,14,0,0"
+                            Visibility="{Binding IsOfflineFallback, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{loc:Loc Store_Offline_Note}"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource WarningBrush}"
+                                   TextWrapping="Wrap" />
+                    </Border>
+
+                    <Border Style="{StaticResource SeparatorBorderStyle}" />
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{loc:Loc Store_Field_Developers}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                        <TextBlock Grid.Column="1" Text="{Binding DevelopersText}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{loc:Loc Store_Field_Publishers}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                        <TextBlock Grid.Column="1" Text="{Binding PublishersText}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{loc:Loc Store_Field_Genres}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                        <TextBlock Grid.Column="1" Text="{Binding GenresText}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{loc:Loc Store_Field_Platforms}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                        <TextBlock Grid.Column="1" Text="{Binding PlatformsText}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{loc:Loc Store_Field_ReleaseDate}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                        <TextBlock Grid.Column="1" Text="{Binding ReleaseDateText}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                    </Grid>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{loc:Loc Store_Field_Price}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                        <TextBlock Grid.Column="1" Text="{Binding PriceText}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{loc:Loc Store_Field_Languages}" Style="{StaticResource MutedTextStyle}" FontSize="12.5" />
+                        <TextBlock Grid.Column="1" Text="{Binding SupportedLanguagesText}" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                    </Grid>
+
+                    <TextBlock Text="{Binding FetchedAtText}"
+                               Style="{StaticResource MutedTextStyle}"
+                               FontSize="11.5"
+                               Margin="0,14,0,0"
+                               Visibility="{Binding HasCachedAt, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Ownership note -->
+            <Border Background="{DynamicResource SurfaceAltBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    Padding="16,13"
+                    Margin="0,16,0,0"
+                    Visibility="{Binding IsFound, Converter={StaticResource BoolToVis}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE946;"
+                               FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                               FontSize="14"
+                               Foreground="{DynamicResource AccentBrush}"
+                               VerticalAlignment="Top"
+                               Margin="0,1,0,0" />
+                    <StackPanel Margin="9,0,0,0">
+                        <TextBlock Text="{loc:Loc Store_Ownership_Title}"
+                                   FontSize="12.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{loc:Loc Store_Ownership_Note}"
+                                   Style="{StaticResource MutedTextStyle}"
+                                   FontSize="11.5"
+                                   Margin="0,3,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

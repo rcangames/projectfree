@@ -1,7 +1,7 @@
 # Project Free
 
 Project Free, Steam istemcisiyle çalışan bağımsız bir Windows masaüstü oyun yönetimi uygulamasıdır.
-Bu depo, ürünün aşamalı geliştirmesinin ilk teslimlerini içerir: çözüm mimarisi, temel altyapı, modern arayüz, Steam kurulumu ve kütüphane algılama, yerel oyun kütüphanesi ve otomatik testler.
+Bu depo, ürünün aşamalı geliştirmesinin ilk teslimlerini içerir: çözüm mimarisi, temel altyapı, modern arayüz, Steam kurulumu ve kütüphane algılama, AppID ile oyun arama, yerel oyun kütüphanesi ve otomatik testler.
 
 > Project Free, Valve Corporation ile bağlantılı değildir ve Steam'in resmî bir ürünü değildir.
 > Steam, Valve Corporation'ın ticari markasıdır.
@@ -12,10 +12,11 @@ Bu depo, ürünün aşamalı geliştirmesinin ilk teslimlerini içerir: çözüm
 - **Yerel veri:** SQLite veritabanı, sıralı ve işlemsel şema geçişleri (`PRAGMA user_version`), bozuk veritabanını silmeden kenara alma ve yeniden oluşturma.
 - **Ayarlar:** Tema (koyu/açık), vurgu rengi (6 hazır renk + özel HEX), dil (Türkçe/İngilizce) ve son Steam yolu SQLite'ta saklanır.
 - **Tema sistemi:** Tüm renkler `DynamicResource` ile bağlıdır. Tema veya vurgu rengi değişince uygulamanın tamamı anında güncellenir.
-- **Yerelleştirme:** 264 anahtarlık gömülü `.resx` kaynakları; dil uygulama yeniden başlatılmadan değişir. XAML'deki sabit metinler `{loc:Loc Anahtar}` ile bağlanır.
+- **Yerelleştirme:** 312 anahtarlık gömülü `.resx` kaynakları; dil uygulama yeniden başlatılmadan değişir. XAML'deki sabit metinler `{loc:Loc Anahtar}` ile bağlanır.
 - **Steam algılama:** Kayıt defteri (HKCU `SteamPath`, HKLM `InstallPath`), standart klasörler ve `PROJECTFREE_STEAM_PATH` ortam değişkeni; kayıtlı son yolun öncelikli denenmesi.
 - **Kütüphane algılama:** `steamapps\libraryfolders.vdf` dosyasını güvenli bir KeyValues ayrıştırıcıyla okur; hem güncel hem eski biçimi destekler. Kurulum klasörü her zaman listeye eklenir; her klasörün erişilebilirliği ve listelenen uygulama sayısı raporlanır.
 - **İstemci durumu:** `steam` işlemi üzerinden çalışıyor/çalışmıyor bilgisi.
+- **AppID ile oyun arama:** Steam'in herkese açık mağaza API'sinden (`store.steampowered.com/api/appdetails`) AppID doğrulanır; ad, tür, kısa açıklama, kapak görseli, geliştirici, yayıncı, türler, desteklenen platformlar, çıkış tarihi, fiyat ve desteklenen diller gösterilir. İstekler yalnızca HTTPS ile sabit alan adına gider; yönlendirme izlenmez, çerez kullanılmaz, zaman aşımı 10 saniyedir, geçici hatalarda en fazla 3 deneme yapılır ve yanıt 1 MiB ile sınırlıdır. Sonuçlar dil başına SQLite önbelleğinde (`store_game_cache`) 24 saat taze tutulur; ağ hatasında eski önbellek açıkça "çevrimdışı önbellek" etiketiyle gösterilir. Oyun sahipliği doğrulanmaz ve bu durum ekranda açıkça yazılır.
 - **Yerel oyun kütüphanesi:** Erişilebilir Steam kütüphanelerindeki `appmanifest_*.acf` dosyalarından yüklü oyunlar (AppID, ad, klasör, disk boyutu, `StateFlags` durumu) okunur. Arama, kurulum durumuna göre filtreleme, isme/boyuta göre sıralama, kullanıcı onayıyla Steam üzerinden başlatma (`steam://rungameid/<appid>`) ve doğrulanmış kurulum klasörünü açma vardır. Bozuk, geçersiz veya geçiş yolu içeren manifestler atlanır; tam kurulu görünen bir oyunun klasörü diskte yoksa veya boşsa "Kurulum klasörü eksik" olarak işaretlenir. Oyun dosyalarına ve sahiplik kayıtlarına yazılmaz.
 - **Hata durumları:** Bulunamadı, erişim reddedildi, geçersiz kurulum ve beklenmeyen hata ayrı mesajlarla gösterilir.
 - **Kayıtlar:** Günlük JSON-lines dosyaları; gizli bilgi, e-posta, Steam kimliği ve kullanıcı klasörü adlarını maskeleyen filtre. Yazma işlemi arka plan kanalında yapılır.
@@ -26,7 +27,6 @@ Bu depo, ürünün aşamalı geliştirmesinin ilk teslimlerini içerir: çözüm
 
 Aşağıdaki özellikler için **çalışan düğme veya sahte ilerleme çubuğu yoktur**. Kenar çubuğunda "Planlandı" rozetiyle görünürler ve yalnızca bilgilendirme sayfası açar:
 
-- AppID ile oyun arama ve oyun detayları (Aşama 3'ün kalanı)
 - İndirme kuyruğu, duraklatma/devam ettirme, hız sınırı, indirme geçmişi (Aşama 5)
 - Steam doğrulama, yedekleme ve geri yükleme (Aşama 6)
 - Depot ve manifest bilgi ekranları (Aşama 7)
@@ -92,17 +92,18 @@ dotnet test ProjectFree.sln -c Release --no-build
 | Kontrol | Sonuç |
 | --- | --- |
 | `ProjectFree.sln` Release derlemesi | Başarılı, 0 uyarı, 0 hata |
-| Birim testleri | 103 / 103 geçti (Steam durum, ayarlar ve oyun kütüphanesi view model testleri dahil) |
-| Entegrasyon testleri | 13 / 13 geçti |
-| Güvenlik testleri | 44 / 44 geçti |
-| Toplam çözüm testi | **160 / 160 geçti** |
+| Birim testleri | 150 / 150 geçti (Steam durum, ayarlar, oyun kütüphanesi ve mağaza arama view model testleri dahil) |
+| Entegrasyon testleri | 18 / 18 geçti (SQLite mağaza önbelleği ve geçiş 2 dahil) |
+| Güvenlik testleri | 50 / 50 geçti (mağaza API'si yanıt sınırları ve metin temizleme dahil) |
+| Toplam çözüm testi | **218 / 218 geçti** |
+| İsteğe bağlı canlı mağaza API testi | Geçti (`PROJECTFREE_LIVE_STEAM_API=1`, AppID 620, 16 Aralık 2026) |
 | UI duman testi projesinin derlemesi | Başarılı, 0 uyarı, 0 hata |
-| UI duman testinin çalıştırılması | **Windows CI'da geçti** (GitHub Actions run #3, 16 Aralık 2026); bu Linux ortamında yalnızca derlendi |
-| WPF arayüzünün çalıştırılması | **Windows CI'da geçti** (gerçek EXE başlatıldı, dokuz ana sayfa gezildi); bu ortamda çalıştırılamadı |
+| UI duman testinin çalıştırılması | **Windows CI'da geçti** (GitHub Actions run #4, 16 Aralık 2026, `4d0a43a`); arama ekranı için güncellenmiş duman testi bu ortamda yalnızca derlendi |
+| WPF arayüzünün çalıştırılması | **Windows CI'da geçti** (gerçek EXE başlatıldı, dokuz ana sayfa gezildi, run #4); arama ekranı henüz Windows'ta çalıştırılmadı |
 | Gerçek Steam istemcisiyle test | **Yapılamadı**: ortamda Steam yok; algılama mantığı geçici klasörlerle simüle edildi |
 | Gerçek ekran görüntüsü | **Üretilemedi**: uygulama bu ortamda başlatılamıyor |
 
-Windows'ta gerçek EXE'yi başlatan duman testi ve diğer tüm testler `.github/workflows/windows-ci.yml` iş akışıyla `windows-latest` üzerinde çalışır: Release derlemesi, çözüm testleri, duman testi ve sonuç artefaktı. 16 Aralık 2026'da yapılan çalıştırmada ([Windows CI #3](https://github.com/rcangames/projectfree/actions/runs/49829823151)) tüm adımlar başarılı oldu; duman testi kütüphane sayfasında boş kütüphane başlığını (`LibraryEmptyTitleText`) doğruladı ve geçti. İş akışındaki "Verify test results" adımı, duman testi TRX sonucunda en az bir test bulunmasını ve tüm testlerin geçmesini şart koşar; bu adım da geçti.
+Windows'ta gerçek EXE'yi başlatan duman testi ve diğer tüm testler `.github/workflows/windows-ci.yml` iş akışıyla `windows-latest` üzerinde çalışır: Release derlemesi, çözüm testleri, duman testi ve sonuç artefaktı. 16 Aralık 2026'da yapılan çalıştırmada ([Windows CI #4](https://github.com/rcangames/projectfree/actions/runs/49832667691), commit `4d0a43a`) tüm adımlar başarılı oldu; duman testi kütüphane sayfasında boş kütüphane başlığını (`LibraryEmptyTitleText`) doğruladı ve geçti. İş akışındaki "Verify test results" adımı, duman testi TRX sonucunda en az bir test bulunmasını ve tüm testlerin geçmesini şart koşar; bu adım da geçti. AppID arama ekranı ve onu doğrulayan güncellenmiş duman testi bu çalıştırmadan sonra eklendi; bu değişiklikler için henüz yeni bir Windows CI çalıştırması yapılmadı.
 
 Kod, XAML derlemesi ve testler doğrulanmıştır. Arayüzün gerçek Windows'ta ilk açılışı, yerleşimi, yazı tipleri ve fare/klavye davranışı henüz bir insan tarafından görülmemiştir. Windows'ta ilk çalıştırmada kontrol edilmesi gerekenler için [docs/ROADMAP.md](docs/ROADMAP.md) dosyasına bakın.
 
@@ -123,16 +124,16 @@ ProjectFree/
 ├── src/
 │   ├── ProjectFree.Domain/          # Modeller, enum'lar, kalıcı işlem kodları
 │   ├── ProjectFree.Core/            # Soyutlamalar, tercih ve yerelleştirme servisleri, .resx
-│   ├── ProjectFree.Infrastructure/  # SQLite, geçişler, dosya günlükçüsü, maskeler, AppPaths
-│   ├── ProjectFree.Steam/           # VDF ayrıştırıcı, yol doğrulama, algılama servisi
+│   ├── ProjectFree.Infrastructure/  # SQLite, geçişler, mağaza önbelleği, dosya günlükçüsü, maskeler, AppPaths
+│   ├── ProjectFree.Steam/           # VDF ayrıştırıcı, algılama servisi, Steam mağaza API istemcisi ve oyun arama servisi
 │   ├── ProjectFree.Library/         # appmanifest ayrıştırıcı, oyun tarama, Steam ile başlatma
 │   ├── ProjectFree.Presentation/    # WPF'siz view model'ler, komutlar, IThemeService (net10.0)
 │   ├── ProjectFree.UI/              # WPF görünümleri, tema, dönüştürücüler ve tasarım sistemi
 │   └── ProjectFree.App/             # Giriş noktası, DI kompozisyonu, manifest, uygulama simgesi
 ├── tests/
-│   ├── ProjectFree.UnitTests/       # 103 test (view model ve kütüphane testleri dahil)
-│   ├── ProjectFree.IntegrationTests/# 13 test (SQLite, simüle Steam algılama ve kütüphane tarama)
-│   ├── ProjectFree.SecurityTests/   # 44 test (maskeleme, yol güvenliği, SQL enjeksiyonu, manifest geçişi)
+│   ├── ProjectFree.UnitTests/       # 150 test (view model, kütüphane ve mağaza API testleri dahil)
+│   ├── ProjectFree.IntegrationTests/# 18 test (SQLite, simüle Steam algılama, kütüphane tarama ve mağaza önbelleği)
+│   ├── ProjectFree.SecurityTests/   # 50 test (maskeleme, yol güvenliği, SQL enjeksiyonu, manifest geçişi, mağaza API sınırları)
 │   └── ProjectFree.UiSmokeTests/    # Windows'ta gerçek EXE'yi UI Automation ile gezer (çözüm dışı)
 └── installer/README.md              # Paketleme aşamasının planı (henüz yükleyici yok)
 ```
@@ -143,7 +144,7 @@ ProjectFree/
 
 Varsayılan konum: `%LOCALAPPDATA%\ProjectFree`
 
-- `projectfree.db`: ayarlar ve işlem geçmişi (Steam şifresi, çerezi veya belirteci **saklanmaz**)
+- `projectfree.db`: ayarlar, işlem geçmişi ve herkese açık mağaza metaverisi önbelleği (Steam şifresi, çerezi veya belirteci **saklanmaz**)
 - `logs\projectfree-YYYYMMDD.log`: maskelenmiş JSON-lines kayıtları (7 gün saklanır)
 - `backups\`: yedekleme modülü için ayrılmış klasör (henüz kullanılmıyor)
 
