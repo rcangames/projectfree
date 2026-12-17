@@ -38,7 +38,7 @@ Yapılanlar:
 - Ayarlar, Hakkında ve planlanan modüller için dürüst bilgilendirme sayfaları.
 - Tasarım sistemi: düğmeler, kartlar, girdiler, gezinme, rozetler, tipografi, odak stilleri, simgeler.
 - View model'ler WPF'ten bağımsız `ProjectFree.Presentation` projesine ayrıldı; Steam durum ve ayarlar view model'leri için 21 birim testi eklendi (birim testleri toplamı 68).
-- Gerçek `ProjectFree.exe` dosyasını UI Automation ile başlatıp dokuz ana sayfayı gezen duman testi (`tests/ProjectFree.UiSmokeTests`) ve Windows CI iş akışı (`.github/workflows/windows-ci.yml`) eklendi. Duman testi Windows CI'da ilk kez 16 Aralık 2026'da çalıştı ve geçti (run #2). Kütüphane boş başlığını doğrulayan güncellenmiş duman testi 16 Aralık 2026'da run #3'te geçti; arama sayfası başlangıç başlığını doğrulayan güncelleme run #5'te (`004b4f7`) geçti. Belge commit'i için run #6 (`7b17f6b`) tüm adımlarıyla başarılı oldu. Depot manifest doğrulama arayüzü henüz Windows CI'da çalıştırılmadı. CI'daki "Verify test results" adımı ana testlerin hatasız olmasını ve duman testi TRX sonucunun en az bir geçen test içermesini zorunlu kılar. Bu Linux ortamında duman testi yalnızca derlenir.
+- Gerçek `ProjectFree.exe` dosyasını UI Automation ile başlatıp dokuz ana sayfayı gezen duman testi (`tests/ProjectFree.UiSmokeTests`) ve Windows CI iş akışı (`.github/workflows/windows-ci.yml`) eklendi. Duman testi Windows CI'da ilk kez 16 Aralık 2026'da çalıştı ve geçti (run #2). Kütüphane boş başlığını doğrulayan güncellenmiş duman testi 16 Aralık 2026'da run #3'te geçti; arama sayfası başlangıç başlığını doğrulayan güncelleme run #5'te (`004b4f7`) geçti. Belge commit'i için run #6 (`7b17f6b`) tüm adımlarıyla başarılı oldu. Depot manifest doğrulama değişiklikleri ve yeni doğrulama arayüzü run #7'de (`5d7bb74`, 17 Aralık 2026) tüm adımlarıyla geçti; duman testi yeni düğmeyi kapsamaz. CI'daki "Verify test results" adımı ana testlerin hatasız olmasını ve duman testi TRX sonucunun en az bir geçen test içermesini zorunlu kılar. Bu Linux ortamında duman testi yalnızca derlenir.
 
 Sonraki işler (Arayüz):
 
@@ -84,7 +84,8 @@ Tamamlananlar:
 - Kurulum klasörü denetimi: her oyunun `steamapps/common/<installdir>` klasörünün diskte var ve boş olmaması kontrol edilir. Klasör yoksa veya boşsa oyun "Kurulum klasörü eksik" olarak işaretlenir ve eksik/hasarlı sayılır. Klasör okunamazsa yanlış sonuç vermemek için kontrol atlanır.
 - Oyun Kütüphanesi satırında "Dosyaları doğrula" düğmesi ve sonuç metni: doğrulanan/eksik/hasarlı/atlanan dosya sayıları, kontrol edilemeyen depot nedenleri, ilk üç dosya sorunu ve kalan sayı. Dil değişince metinler yenilenir; yeni tarama doğrulama sonuçlarını temizler.
 - Birim, entegrasyon ve güvenlik testleri eklendi (manifest ayrıştırma, tarama, eksik/boş klasör, `InstalledDepots`, sentetik protobuf/ZIP depot manifestleri, boyut/SHA-1 doğrulaması, view model, geçiş yolu ve boyut sınırı reddi); toplam 260 çözüm testi (179 birim, 19 entegrasyon, 62 güvenlik).
-- Duman testi kütüphane sayfasında boş kütüphane başlığını doğrular; 16 Aralık 2026'da Windows CI run #3, run #4 ve run #5'te geçti. Güncellenmiş duman testi arama sayfasında `StoreIdleTitleText` başlığını run #5'te doğruladı. Yeni doğrulama düğmesi henüz duman testinde yok.
+- Duman testi kütüphane sayfasında boş kütüphane başlığını doğrular; 16 Aralık 2026'da Windows CI run #3, run #4 ve run #5'te, 17 Aralık 2026'da run #7'de geçti. Güncellenmiş duman testi arama sayfasında `StoreIdleTitleText` başlığını run #5'te doğruladı. Yeni doğrulama düğmesi henüz duman testinde yok.
+- Windows CI run #7 (`5d7bb74`, 17 Aralık 2026) tüm adımlarıyla başarılı; Release derlemesi, 260 çözüm testi, duman testi derlemesi ve gerçek EXE ile duman testi geçti.
 
 Kalanlar:
 
@@ -140,7 +141,7 @@ Kalanlar:
 
 ## Bu teslimde bilinen sınırlamalar
 
-1. WPF arayüzü Linux'ta çalıştırılamadı; gerçek ekran görüntüsü yoktur. Windows CI'daki duman testi (run #5) gerçek EXE'yi başlatıp dokuz sayfayı gezdi ve geçti; güncellenmiş duman testi arama sayfasında `StoreIdleTitleText` başlığını doğruladı. Görsel yerleşim, yazı tipleri, kapak görseli yükleme ve yüksek DPI Windows'ta bir insan tarafından hâlâ kontrol edilmelidir.
+1. WPF arayüzü Linux'ta çalıştırılamadı; gerçek ekran görüntüsü yoktur. Windows CI'daki duman testi (run #5 ve run #7) gerçek EXE'yi başlatıp dokuz sayfayı gezdi ve geçti; güncellenmiş duman testi arama sayfasında `StoreIdleTitleText` başlığını doğruladı. Görsel yerleşim, yazı tipleri, kapak görseli yükleme, kütüphanedeki "Dosyaları doğrula" düğmesi ve yüksek DPI Windows'ta bir insan tarafından hâlâ kontrol edilmelidir.
 2. Gerçek Steam istemcisiyle algılama ve gerçek oyun manifestleriyle kütüphane taraması denenmedi; kütüphane ve dosya doğrulama testleri geçici sahte klasörler ve sentetik depot manifestleriyle, Windows CI'daki duman testi ise boş sahte bir Steam klasörüyle çalışır. Dosya doğrulaması protobuf/ZIP depot manifestlerini destekler; eski Steam3 v4 biçimi desteklenmez ve şifreli dosya adları doğrulanamaz olarak raporlanır.
 3. Steam mağaza API'si gerçek uç noktaya karşı isteğe bağlı testle bir kez doğrulandı (AppID 620, 16 Aralık 2026); yaygın hata senaryoları sahte HTTP yanıtlarıyla test edilir. Steam hesap entegrasyonu ve diğer planlanan modüller yoktur.
 4. Güncelleme imzalama, yükleyici ve tanılama dışa aktarma yoktur.
@@ -148,4 +149,4 @@ Kalanlar:
 
 ## Sonraki adım için öneri
 
-Windows CI run #5 güncellenmiş duman testini geçti. Depo manifest doğrulaması değişikliklerini commit edip Windows CI'yi çalıştırın; ardından Windows'ta `dotnet run --project src/ProjectFree.App -c Release` ile uygulamayı açın. Kütüphane sayfasında bir oyunda "Dosyaları doğrula" düğmesini deneyin; eksik bir dosya ve aynı boyutlu değiştirilmiş bir dosyayla sonucu kontrol edin. Oyun Arama sayfasında AppID 620 aramasını ve çevrimdışı önbellek etiketini, kütüphanede arama/filtre/sıralama ve onaylı başlatmayı kontrol edin. Sonraki geliştirme adımı Aşama 5 veya Aşama 2 görsel kapanışı olabilir.
+Windows CI run #7 (`5d7bb74`) depot manifest doğrulaması dahil tüm adımlarıyla geçti. Ardından Windows'ta `dotnet run --project src/ProjectFree.App -c Release` ile uygulamayı açın. Kütüphane sayfasında bir oyunda "Dosyaları doğrula" düğmesini deneyin; eksik bir dosya ve aynı boyutlu değiştirilmiş bir dosyayla sonucu kontrol edin. Oyun Arama sayfasında AppID 620 aramasını ve çevrimdışı önbellek etiketini, kütüphanede arama/filtre/sıralama ve onaylı başlatmayı kontrol edin. Sonraki geliştirme adımı Aşama 5 veya Aşama 2 görsel kapanışı olabilir.

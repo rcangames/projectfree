@@ -142,7 +142,7 @@ Aşağıdakiler bu Linux ortamında doğrulanamadı:
 - WPF arayüzünde durum kartlarının ve Oyun Arama ekranının gerçek görünümü; kapak görseli yükleme davranışı ve yüksek DPI.
 - Oyun Arama ekranının Windows'ta görsel, klavye ve yüksek DPI kontrolü (güncellenmiş duman testi Windows CI run #5'te geçti, `004b4f7`, 16 Aralık 2026; görsel kontrol bir insan tarafından yapılmalıdır).
 - Gerçek Steam depot manifestleriyle doğrulama: testler sentetik protobuf/ZIP manifestleri kullanır. Eski Steam3 v4 biçimi desteklenmez; şifreli dosya adları doğrulanamaz olarak raporlanır.
-- Oyun Kütüphanesi "Dosyaları doğrula" düğmesinin Windows görünümü ve duman testi kapsamı (yeni arayüz değişikliği henüz Windows CI'da çalıştırılmadı).
+- Oyun Kütüphanesi "Dosyaları doğrula" düğmesinin Windows görünümü ve duman testi kapsamı (değişiklik Windows CI run #7'de, `5d7bb74`, 17 Aralık 2026, başarıyla derlendi ve duman testi geçti; ancak duman testi bu düğmeyi kapsamıyor, görünüm bir insan tarafından kontrol edilmelidir).
 
 Windows'ta ilk manuel doğrulama adımları:
 
