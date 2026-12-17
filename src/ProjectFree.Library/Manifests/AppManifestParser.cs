@@ -14,6 +14,7 @@ public static class AppManifestParser
     public const long MaxManifestBytes = 1024 * 1024;
     public const int MaxNameLength = 256;
     public const int MaxInstallDirectoryLength = 255;
+    public const int MaxInstalledDepots = 1000;
     private const string FilePrefix = "appmanifest_";
     private const string FileSuffix = ".acf";
     private const string InvalidInstallDirectoryCharacters = "<>:\"/\\|?*";
@@ -124,8 +125,51 @@ public static class AppManifestParser
             fullInstallDirectory,
             sizeBytes,
             stateFlags,
-            lastUpdated);
+            lastUpdated)
+        {
+            InstalledDepots = ParseInstalledDepots(fields)
+        };
         return true;
+    }
+
+    private static IReadOnlyList<InstalledDepot> ParseInstalledDepots(IReadOnlyList<VdfNode> fields)
+    {
+        var node = fields.FirstOrDefault(field =>
+            field.IsObject && string.Equals(field.Key, "InstalledDepots", StringComparison.OrdinalIgnoreCase));
+        if (node?.Children is not { } children)
+        {
+            return [];
+        }
+
+        var depots = new List<InstalledDepot>();
+        var seen = new HashSet<uint>();
+        foreach (var child in children)
+        {
+            if (depots.Count >= MaxInstalledDepots)
+            {
+                break;
+            }
+
+            if (!child.IsObject
+                || !uint.TryParse(child.Key, NumberStyles.None, CultureInfo.InvariantCulture, out var depotId)
+                || depotId == 0
+                || !seen.Add(depotId))
+            {
+                continue;
+            }
+
+            var manifestText = GetValue(child.Children!, "manifest");
+            if (string.IsNullOrWhiteSpace(manifestText)
+                || !ulong.TryParse(manifestText.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var manifestId)
+                || manifestId == 0)
+            {
+                continue;
+            }
+
+            depots.Add(new InstalledDepot(depotId, manifestId));
+        }
+
+        return depots;
     }
 
     private static string? GetValue(IReadOnlyList<VdfNode> fields, string key)

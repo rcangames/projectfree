@@ -18,3 +18,14 @@ public interface IGameLauncher
 
     void OpenFolder(InstalledGame game);
 }
+
+/// <summary>
+/// Compares the files on disk with the file list in the local Steam depot manifests.
+/// The implementation is read-only; it never changes or repairs game files.
+/// </summary>
+public interface IGameFileVerifier
+{
+    Task<GameFileVerificationResult> VerifyAsync(
+        InstalledGame game,
+        CancellationToken cancellationToken = default);
+}

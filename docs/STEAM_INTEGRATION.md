@@ -109,6 +109,7 @@ VDF ayrıştırılamazsa uyarı günlüğe yazılır ve yalnızca kurulum klasö
 - Yetkisiz manifest/depot indirme, lisans atlatma veya DRM kaldırma yoktur ve eklenmeyecektir.
 - AppID arama yalnızca herkese açık Steam mağaza verilerini kullanır: sabit `https://store.steampowered.com/api/appdetails` adresi, yönlendirme yok, çerez yok, Steam hesabı veya API anahtarı yok. Sahiplik bilgisi istenmez, çıkarılmaz ve gösterilmez; sonuç ekranında "Sahiplik durumu: doğrulanmadı" etiketi bulunur.
 - Mağaza API'si yanıtı güvenilmeyen veri olarak işlenir: 1 MiB boyut sınırı, JSON derinlik sınırı, AppID eşleşmesi, HTML temizleme, metin/liste sınırları ve yalnızca HTTPS `steamstatic.com` görselleri.
+- Yerel depot manifestleri güvenilmeyen veri olarak ayrıştırılır: 16 MiB ham / 64 MiB açılmış sınır, tek ZIP girdisi, 200.000 dosya sınırı, katı UTF-8, güvenli göreli yol zorunluluğu ve kimlik eşleşmesi. Şifreli dosya adları için depot anahtarı istenmez; eski Steam3 v4 biçimi desteklenmez. Dosya doğrulaması salt okunurdur ve sembolik bağlantıları izlemez.
 
 ## 7. Test durumu
 
@@ -123,8 +124,12 @@ VDF ayrıştırılamazsa uyarı günlüğe yazılır ve yalnızca kurulum klasö
 - `SteamStoreApiClientTests`, `StoreGameServiceTests`, `StoreSearchViewModelTests`: gerçek API kullanmadan sahte HTTP yanıtlarıyla ayrıştırma, HTML temizleme, HTTPS hedefi, yeniden deneme, zaman aşımı, 1 MiB sınırı, bulunamadı/geçersiz yanıt, taze/eski önbellek, çevrimdışı geri dönüş ve arama ekranı durumları.
 - `StoreCacheTests` (entegrasyon): SQLite önbelleği, geçiş 1'den 2'ye yükseltme, bozuk satırlar, taze önbellek, süresi dolmuş önbellek ve ağ hatasında eski önbelleğe dönüş. `PROJECTFREE_LIVE_STEAM_API=1` ayarlanırsa gerçek Steam mağaza API'sine AppID 620 için istek atar; bu isteğe bağlı test Linux'ta 16 Aralık 2026'da geçti.
 - `StoreApiSecurityTests`: güvenilmeyen görsel adreslerinin reddi, HTML temizleme, liste/metin sınırları, Content-Length olmadan büyük yanıtın reddi, yönlendirmenin izlenmemesi ve sabit istek hedefi.
+- `AppManifestDepotTests`, `DepotManifestParserTests`, `GameFileVerifierTests`: `InstalledDepots` ayrıştırma, sentetik protobuf/ZIP depot manifestleri, kimlik/yol doğrulaması, şifreli bayrak, eski biçimin reddi, dosya varlık/boyut/SHA-1 karşılaştırması, kısmi doğrulama, kullanılamayan manifestler, sorun raporu sınırı ve iptal.
+- `DepotVerificationIntegrationTests`: geçici kütüphanede `appmanifest` + ZIP sarmalı `depotcache` manifesti + gerçek oyun dosyalarıyla tarama ve doğrulama; eksik ve değiştirilmiş dosya tespiti.
+- `DepotManifestSecurityTests`: geçiş yolu/mutlak yol reddi, kurulum klasörü dışındaki dosyanın okunmaması, büyük manifest dosyasının okunmadan reddi, çoklu ZIP girdisi/bozuk ZIP reddi, yinelenen yol reddi.
+- Toplam çözüm testi 260 (179 birim, 19 entegrasyon, 62 güvenlik).
 
-Bu testler normalde **gerçek Steam istemcisi kullanmaz**; yalnızca isteğe bağlı canlı mağaza API testi ağa çıkar. Geçici klasörlerde `steam.exe` adlı boş bir dosya ve `steamapps/libraryfolders.vdf` oluşturulur.
+Bu testler normalde **gerçek Steam istemcisi kullanmaz**; yalnızca isteğe bağlı canlı mağaza API testi ağa çıkar. Geçici klasörlerde `steam.exe` adlı boş bir dosya ve `steamapps/libraryfolders.vdf` oluşturulur; depot manifest testleri sentetik manifest dosyaları üretir.
 
 ### Çalıştırılamayan (gerçek Windows / Steam gerekli)
 
@@ -136,6 +141,8 @@ Aşağıdakiler bu Linux ortamında doğrulanamadı:
 - Yükseltilmiş kurulumlar ve farklı sürücü harfleri.
 - WPF arayüzünde durum kartlarının ve Oyun Arama ekranının gerçek görünümü; kapak görseli yükleme davranışı ve yüksek DPI.
 - Oyun Arama ekranının Windows'ta görsel, klavye ve yüksek DPI kontrolü (güncellenmiş duman testi Windows CI run #5'te geçti, `004b4f7`, 16 Aralık 2026; görsel kontrol bir insan tarafından yapılmalıdır).
+- Gerçek Steam depot manifestleriyle doğrulama: testler sentetik protobuf/ZIP manifestleri kullanır. Eski Steam3 v4 biçimi desteklenmez; şifreli dosya adları doğrulanamaz olarak raporlanır.
+- Oyun Kütüphanesi "Dosyaları doğrula" düğmesinin Windows görünümü ve duman testi kapsamı (yeni arayüz değişikliği henüz Windows CI'da çalıştırılmadı).
 
 Windows'ta ilk manuel doğrulama adımları:
 
@@ -144,12 +151,12 @@ Windows'ta ilk manuel doğrulama adımları:
 3. İkinci bir kütüphane klasörü ekleyip listede "Erişilebilir" olarak göründüğünü kontrol edin.
 4. `PROJECTFREE_STEAM_PATH` değişkenini yanlış bir klasöre ayarlayıp hata/geri dönüş davranışını gözlemleyin.
 5. Kayıt defterinde Steam anahtarı olmayan bir kullanıcıyla "bulunamadı" mesajını doğrulayın.
-6. Oyun Kütüphanesi sayfasında gerçek oyunların listelendiğini, arama/filtre/sıralamayı ve onaylı başlatma/klasör açmayı kontrol edin.
+6. Oyun Kütüphanesi sayfasında gerçek oyunların listelendiğini, arama/filtre/sıralamayı, onaylı başlatma/klasör açmayı ve "Dosyaları doğrula" düğmesini kontrol edin. Bir oyunun bir dosyasını geçici olarak yeniden adlandırıp eksik dosya raporunu, aynı boyutlu bir dosyanın içeriğini değiştirip hasarlı dosya raporunu gözlemleyin; ardından dosyaları eski haline getirin.
 7. Oyun Arama sayfasında AppID 620 ve geçersiz bir AppID girin; kapak görselini, Türkçe/İngilizce içerik ve etiketleri, hata mesajlarını kontrol edin. Ağı kesip aynı AppID'yi arayarak önbellek etiketini ve çevrimdışı notu doğrulayın.
 
 ## 8. Yerel oyun kütüphanesi bağlantısı (Aşama 4)
 
-`ProjectFree.Library`, `SteamLibraryReader` tarafından bulunan erişilebilir kütüphanelerin `steamapps` klasörlerini tarar. `appmanifest_*.acf` dosyaları `VdfParser` ile ayrıştırılır; AppID dosya adıyla eşleşmeli, `installdir` güvenli tek bir klasör adı olmalıdır. Oyun durumu manifestin `StateFlags` bayrağından türetilir; ayrıca kurulum klasörünün diskte var olup olmadığı ve boş olmadığı kontrol edilir (yoksa veya boşsa "Kurulum klasörü eksik"). Dosya listesiyle (depot manifestleriyle) doğrulama henüz yoktur. Oyun başlatma `steam://rungameid/<appid>` URI'si ile Steam'e devredilir, kurulum klasörü yalnızca doğrulama ve kullanıcı onayıyla açılır. Ayrıntı ve testler için [README](../README.md) ve [ARCHITECTURE](ARCHITECTURE.md) belgelerine bakın.
+`ProjectFree.Library`, `SteamLibraryReader` tarafından bulunan erişilebilir kütüphanelerin `steamapps` klasörlerini tarar. `appmanifest_*.acf` dosyaları `VdfParser` ile ayrıştırılır; AppID dosya adıyla eşleşmeli, `installdir` güvenli tek bir klasör adı olmalıdır. Oyun durumu manifestin `StateFlags` bayrağından türetilir; ayrıca kurulum klasörünün diskte var olup olmadığı ve boş olmadığı kontrol edilir (yoksa veya boşsa "Kurulum klasörü eksik"). `InstalledDepots` bloğundaki depot/manifest kimlikleri okunur. Kullanıcı "Dosyaları doğrula" dediğinde `GameFileVerifier`, `steamapps/depotcache/<depot>_<manifest>.manifest` dosyalarındaki güncel protobuf/ZIP dosya listelerini diskteki dosyalarla karşılaştırır: varlık, boyut ve SHA-1 kontrol edilir; eksik, hasarlı veya okunamayan dosyalar raporlanır. Dizinler ve sembolik bağlantılar izlenmeden atlanır; eksik/geçersiz/desteklenmeyen/şifreli manifestler kontrol edilemedi olarak gösterilir. İşlem salt okunurdur. Oyun başlatma `steam://rungameid/<appid>` URI'si ile Steam'e devredilir, kurulum klasörü yalnızca doğrulama ve kullanıcı onayıyla açılır. Ayrıntı ve testler için [README](../README.md) ve [ARCHITECTURE](ARCHITECTURE.md) belgelerine bakın.
 
 ## 9. AppID arama ve oyun bilgisi (Aşama 3)
 
@@ -159,4 +166,4 @@ Windows'ta ilk manuel doğrulama adımları:
 - `StoreGameService`: AppID sıfırsa `InvalidAppId` döner. 24 saatten yeni SQLite önbellek kaydı (`store_game_cache`, dil başına) ağ isteği yapmadan döner. Aksi halde API çağrılır; başarılı sonuç önbelleğe yazılır. Önbellek okuma/yazma hatası günlüğe yazılır ve başarılı yanıtı gizlemez. Ağ hatasında eski önbellek varsa `FromCache=true`, `UsedStaleCache=true` ile döner; API "bulunamadı" derse eski önbellek kullanılmaz.
 - Hata kodları: `InvalidAppId`, `NotFound`, `Timeout`, `Network`, `HttpError`, `InvalidResponse`, `Unexpected`. Arayüz bunları ayrı yerelleştirilmiş mesajlarla gösterir.
 - `StoreSearchViewModel` ve `SearchView`: sayısal AppID doğrulama, yükleniyor/bulundu/bulunamadı/geçersiz giriş/hata durumları, kapak görseli, ad, tür, kısa açıklama, geliştirici, yayıncı, türler, platformlar, çıkış tarihi, fiyat, desteklenen diller, kaynak etiketi (`Steam Store API`, `Yerel önbellek`, `Yerel önbellek (çevrimdışı)`), önbellek zamanı ve açık sahiplik doğrulanmadı notu.
-- Test sayıları: 47 birim, 5 entegrasyon (biri isteğe bağlı canlı test), 6 güvenlik testi. Çözüm toplamı 218 test.
+- Test sayıları: 47 birim, 5 entegrasyon (biri isteğe bağlı canlı test), 6 güvenlik testi. Çözüm toplamı 260 test (depot manifest doğrulama testleri dahil).

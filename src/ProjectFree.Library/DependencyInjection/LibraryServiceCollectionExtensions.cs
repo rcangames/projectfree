@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using ProjectFree.Core.Abstractions.Library;
+using ProjectFree.Library.Manifests;
 using ProjectFree.Library.Runtime;
 
 namespace ProjectFree.Library.DependencyInjection;
@@ -13,6 +14,7 @@ public static class LibraryServiceCollectionExtensions
 
         services.AddSingleton<IGameLibraryService, GameLibraryService>();
         services.AddSingleton<IGameLauncher, SteamGameLauncher>();
+        services.AddSingleton<IGameFileVerifier, GameFileVerifier>();
         return services;
     }
 }

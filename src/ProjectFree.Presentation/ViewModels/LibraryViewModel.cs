@@ -31,11 +31,13 @@ public sealed class LibraryViewModel : ObservableObject
     private readonly SteamStatusViewModel _steam;
     private readonly IGameLibraryService _libraryService;
     private readonly IGameLauncher _launcher;
+    private readonly IGameFileVerifier _fileVerifier;
     private readonly IConfirmationService _confirmation;
     private readonly ILocalizationService _localization;
     private readonly ILogger<LibraryViewModel> _logger;
 
     private List<InstalledGame> _allGames = [];
+    private readonly Dictionary<uint, GameFileVerificationResult> _verificationResults = [];
     private GameLibraryScanResult? _lastResult;
     private bool _isScanning;
     private bool _hasScanned;
@@ -51,6 +53,7 @@ public sealed class LibraryViewModel : ObservableObject
         SteamStatusViewModel steam,
         IGameLibraryService libraryService,
         IGameLauncher launcher,
+        IGameFileVerifier fileVerifier,
         IConfirmationService confirmation,
         ILocalizationService localization,
         ILogger<LibraryViewModel> logger)
@@ -58,6 +61,7 @@ public sealed class LibraryViewModel : ObservableObject
         _steam = steam;
         _libraryService = libraryService;
         _launcher = launcher;
+        _fileVerifier = fileVerifier;
         _confirmation = confirmation;
         _localization = localization;
         _logger = logger;
@@ -81,6 +85,7 @@ public sealed class LibraryViewModel : ObservableObject
         SetSortCommand = new RelayCommand(SetSort);
         LaunchCommand = new RelayCommand(LaunchGame);
         OpenFolderCommand = new RelayCommand(OpenFolder);
+        VerifyCommand = new AsyncRelayCommand(VerifyGameAsync);
 
         _localization.LanguageChanged += (_, _) => OnLanguageChanged();
     }
@@ -100,6 +105,8 @@ public sealed class LibraryViewModel : ObservableObject
     public RelayCommand LaunchCommand { get; }
 
     public RelayCommand OpenFolderCommand { get; }
+
+    public AsyncRelayCommand VerifyCommand { get; }
 
     public string SearchText
     {
@@ -185,6 +192,7 @@ public sealed class LibraryViewModel : ObservableObject
         }
 
         _isScanning = true;
+        _verificationResults.Clear();
         SetStatus(null, isError: false, argument: null);
         RaiseScanState();
 
@@ -352,6 +360,40 @@ public sealed class LibraryViewModel : ObservableObject
         }
     }
 
+    private async Task VerifyGameAsync(object? parameter)
+    {
+        if (parameter is not InstalledGameItemViewModel item || item.IsVerifying)
+        {
+            return;
+        }
+
+        item.SetVerifying(true);
+        SetStatus(null, isError: false, argument: null);
+        try
+        {
+            var result = await _fileVerifier.VerifyAsync(item.Game);
+            _verificationResults[item.AppId] = result;
+            item.SetVerification(result);
+            _logger.LogInformation(
+                "File verification finished in the view model. AppId={AppId} Status={Status}",
+                item.AppId,
+                result.Status);
+        }
+        catch (OperationCanceledException)
+        {
+            _logger.LogDebug("Game file verification was cancelled.");
+        }
+        catch (Exception exception)
+        {
+            _logger.LogError(exception, "The game files could not be verified. AppId={AppId}", item.AppId);
+            SetStatus("Library_Verify_Failed", isError: true, argument: null);
+        }
+        finally
+        {
+            item.SetVerifying(false);
+        }
+    }
+
     private void ApplyView()
     {
         IEnumerable<InstalledGame> query = _allGames;
@@ -390,7 +432,13 @@ public sealed class LibraryViewModel : ObservableObject
         VisibleGames.Clear();
         foreach (var game in query)
         {
-            VisibleGames.Add(new InstalledGameItemViewModel(game, _localization));
+            var item = new InstalledGameItemViewModel(game, _localization);
+            if (_verificationResults.TryGetValue(game.AppId, out var verification))
+            {
+                item.SetVerification(verification);
+            }
+
+            VisibleGames.Add(item);
         }
 
         RaiseViewProperties();
@@ -476,6 +524,8 @@ public sealed class LibraryViewModel : ObservableObject
 public sealed class InstalledGameItemViewModel : ObservableObject
 {
     private readonly ILocalizationService _localization;
+    private GameFileVerificationResult? _verification;
+    private bool _isVerifying;
 
     public InstalledGameItemViewModel(InstalledGame game, ILocalizationService localization)
     {
@@ -485,6 +535,138 @@ public sealed class InstalledGameItemViewModel : ObservableObject
     }
 
     public InstalledGame Game { get; }
+
+    public bool IsVerifying => _isVerifying;
+
+    public bool HasVerification => _verification is not null;
+
+    public bool VerificationIsOk => _verification is { Status: GameFileVerificationStatus.Verified };
+
+    public bool VerificationHasIssues => _verification is { Status: GameFileVerificationStatus.IssuesFound };
+
+    public bool VerificationIsWarning => _verification is
+    {
+        Status: GameFileVerificationStatus.PartiallyVerified or GameFileVerificationStatus.NotVerifiable
+    };
+
+    public string VerifyButtonText => _localization[_isVerifying ? "Library_Action_Verifying" : "Library_Action_Verify"];
+
+    public string VerificationTitleText => _verification is null
+        ? string.Empty
+        : _localization[_verification.Status switch
+        {
+            GameFileVerificationStatus.Verified => "Library_Verify_Status_Verified",
+            GameFileVerificationStatus.IssuesFound => "Library_Verify_Status_Issues",
+            GameFileVerificationStatus.PartiallyVerified => "Library_Verify_Status_Partial",
+            _ => "Library_Verify_Status_NotVerified"
+        }];
+
+    public bool HasVerificationSummary => _verification is { Status: not GameFileVerificationStatus.NotVerifiable };
+
+    public string VerificationSummaryText => _verification is null or { Status: GameFileVerificationStatus.NotVerifiable }
+        ? string.Empty
+        : _localization.Format(
+            "Library_Verify_Summary",
+            _verification.VerifiedFiles + _verification.MissingFiles + _verification.DamagedFiles,
+            _verification.MissingFiles,
+            _verification.DamagedFiles,
+            _verification.SkippedEntries,
+            _verification.UnverifiedDepots.Count);
+
+    public bool HasVerificationDetail => !string.IsNullOrEmpty(VerificationDetailText);
+
+    public string VerificationDetailText
+    {
+        get
+        {
+            if (_verification is null)
+            {
+                return string.Empty;
+            }
+
+            var lines = new List<string>();
+            if (_verification.Reason != GameFileVerificationReason.None)
+            {
+                lines.Add(_localization[_verification.Reason switch
+                {
+                    GameFileVerificationReason.FolderMissing => "Library_Verify_Reason_FolderMissing",
+                    GameFileVerificationReason.NoInstalledDepots => "Library_Verify_Reason_NoInstalledDepots",
+                    GameFileVerificationReason.NoManifestAvailable => "Library_Verify_Reason_NoManifestAvailable",
+                    _ => "Library_Verify_Reason_NoFilesInManifests"
+                }]);
+            }
+
+            const int maxDetailLines = 3;
+            var depotLines = _verification.UnverifiedDepots
+                .Take(maxDetailLines)
+                .Select(depot => _localization.Format(
+                    "Library_Verify_DepotProblem",
+                    depot.DepotId,
+                    _localization[depot.Problem switch
+                    {
+                        DepotVerificationProblem.ManifestMissing => "Library_Verify_Problem_ManifestMissing",
+                        DepotVerificationProblem.ManifestUnreadable => "Library_Verify_Problem_ManifestUnreadable",
+                        DepotVerificationProblem.ManifestUnsupported => "Library_Verify_Problem_ManifestUnsupported",
+                        DepotVerificationProblem.ManifestEncrypted => "Library_Verify_Problem_ManifestEncrypted",
+                        _ => "Library_Verify_Problem_ManifestInvalid"
+                    }]));
+            lines.AddRange(depotLines);
+            var remainingDepots = _verification.UnverifiedDepots.Count - maxDetailLines;
+            if (remainingDepots > 0)
+            {
+                lines.Add(_localization.Format("Library_Verify_MoreIssues", remainingDepots));
+            }
+
+            var issueLines = _verification.Issues
+                .Take(maxDetailLines)
+                .Select(issue => _localization.Format(
+                    "Library_Verify_IssueLine",
+                    issue.RelativePath,
+                    _localization[issue.Kind switch
+                    {
+                        GameFileIssueKind.Missing => "Library_Verify_Issue_Missing",
+                        GameFileIssueKind.SizeMismatch => "Library_Verify_Issue_SizeMismatch",
+                        GameFileIssueKind.ContentMismatch => "Library_Verify_Issue_ContentMismatch",
+                        _ => "Library_Verify_Issue_Unreadable"
+                    }]));
+            lines.AddRange(issueLines);
+            var remainingShownIssues = Math.Min(_verification.Issues.Count, maxDetailLines);
+            var remainingIssues = _verification.TotalIssues - remainingShownIssues;
+            if (remainingIssues > 0)
+            {
+                lines.Add(_localization.Format("Library_Verify_MoreIssues", remainingIssues));
+            }
+
+            return string.Join(Environment.NewLine, lines);
+        }
+    }
+
+    public void SetVerifying(bool isVerifying)
+    {
+        if (_isVerifying == isVerifying)
+        {
+            return;
+        }
+
+        _isVerifying = isVerifying;
+        OnPropertyChanged(nameof(IsVerifying));
+        OnPropertyChanged(nameof(VerifyButtonText));
+    }
+
+    public void SetVerification(GameFileVerificationResult result)
+    {
+        ArgumentNullException.ThrowIfNull(result);
+        _verification = result;
+        OnPropertyChanged(nameof(HasVerification));
+        OnPropertyChanged(nameof(VerificationIsOk));
+        OnPropertyChanged(nameof(VerificationHasIssues));
+        OnPropertyChanged(nameof(VerificationIsWarning));
+        OnPropertyChanged(nameof(VerificationTitleText));
+        OnPropertyChanged(nameof(HasVerificationSummary));
+        OnPropertyChanged(nameof(VerificationSummaryText));
+        OnPropertyChanged(nameof(HasVerificationDetail));
+        OnPropertyChanged(nameof(VerificationDetailText));
+    }
 
     public uint AppId => Game.AppId;
 
@@ -532,6 +714,10 @@ public sealed class InstalledGameItemViewModel : ObservableObject
         OnPropertyChanged(nameof(InstallStateText));
         OnPropertyChanged(nameof(SizeText));
         OnPropertyChanged(nameof(LastUpdatedText));
+        OnPropertyChanged(nameof(VerifyButtonText));
+        OnPropertyChanged(nameof(VerificationTitleText));
+        OnPropertyChanged(nameof(VerificationSummaryText));
+        OnPropertyChanged(nameof(VerificationDetailText));
     }
 }
 

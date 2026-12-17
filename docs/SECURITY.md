@@ -49,6 +49,17 @@ Kullanıldığı yerler:
 - Görsel adresleri yalnızca HTTPS ve `steamstatic.com` ya da alt alan adıysa kabul edilir; kullanıcı bilgisi içeren adresler reddedilir.
 - Yalnızca herkese açık mağaza verisi işlenir; sahiplik veya lisans bilgisi istenmez, çıkarılmaz ve gösterilmez. Önbellekte bozuk JSON veya geçersiz zaman damgası olan satırlar yok sayılır.
 
+### 2.2c Güvenilmeyen depot manifest verisi
+
+`AppManifestParser`, `DepotManifestParser` ve `GameFileVerifier` (`ProjectFree.Library`):
+
+- `appmanifest_*.acf` en fazla 1 MiB okunur. `InstalledDepots` bloğundan yalnızca sayısal depot ve manifest kimlikleri kabul edilir (en fazla 1000 kayıt); geçersiz veya yinelenen kayıtlar atlanır. Manifest dosya yolu yalnızca bu sayılardan `steamapps/depotcache/<depot>_<manifest>.manifest` olarak kurulur.
+- Depot manifesti en fazla 16 MiB okunur; ZIP sarmalı bellek içinde en fazla 64 MiB'a açılır ve yalnızca tek bir girdi kabul edilir. Diske çıkarma yapılmaz. Bölüm uzunlukları, protobuf varint değerleri ve alan sınırları kontrol edilir; en fazla 200.000 dosya girdisi işlenir.
+- Dosya yolları katı UTF-8 olarak okunur ve en fazla 1024 karakter, parça başına 255 karakter olabilir. Mutlak yollar, `..` veya `.` parçaları, sürücü harfi/iki nokta, ters eğik çizgi dışındaki kontrol karakterleri, Windows'ta geçersiz karakterler (`< > : " | ? *`), sondaki nokta/boşluk ve büyük/küçük harf farklı yinelenen yollar reddedilir. Böyle bir girdi manifestin tamamını geçersiz kılar.
+- Metadata'daki depot ve manifest kimlikleri dosya adıyla eşleşmelidir. 20 bayt olmayan dosya özetleri geçersiz sayılır.
+- Eski Steam3 v4 ikili manifest biçimi desteklenmez. Şifreli dosya adları olan manifestler için depot anahtarı istenmez veya çözülmez; bu depotlar "kontrol edilemedi" olarak raporlanır.
+- Doğrulama salt okunurdur. Her dosya yalnızca kurulum klasörü `Path.GetFullPath` ile çözülüp kök klasör öneki kontrol edildikten sonra açılır. Dizinler yok sayılır; sembolik bağlantı veya reparse point içeren girdiler izlenmeden atlanır. Okunamayan dosyalar sorun olarak raporlanır. Rapor en fazla 50 sorun ayrıntısı saklar, toplam sayı korunur.
+
 ### 2.2 Güvenilmeyen VDF verisi
 
 `VdfParser` bir betik yorumlayıcısı değildir; yalnızca sınırlı bir KeyValues dilini ayrıştırır:
@@ -83,7 +94,7 @@ Kullanıldığı yerler:
 - Kurulum klasörü açılmadan önce yolun kütüphanenin `steamapps/common` klasörü içinde olduğu ve klasörün var olduğu kontrol edilir. Her iki işlem öncesi kullanıcıdan onay istenir.
 - `SystemSteamProcessProbe` yalnızca `steam` adlı işlemlerin varlığını sorgular ve döndürdüğü `Process` nesnelerini bellekten temizler.
 - Kayıt defteri yalnızca okunur (`OpenSubKey(..., writable: false)`); yazma yapılmaz.
-- Steam kitaplıklarına, oyun dosyalarına veya Steam yapılandırmasına yazma yoktur.
+- Steam kitaplıklarına, oyun dosyalarına, depot manifestlerine veya Steam yapılandırmasına yazma yoktur. Dosya doğrulaması yalnızca okuma yapar.
 
 ### 2.6 Kullanıcı onayı
 
@@ -97,8 +108,8 @@ Bu sürümde kullanıcı verisini, oyun dosyalarını veya sahiplik kayıtların
 
 ## 3. Testlerle doğrulananlar
 
-- `ProjectFree.SecurityTests` (50 test): günlük maskeleri, dosya günlükçüsünün filtrelenmesi, kullanıcı adı/e-posta/Steam kimliği temizliği, yol doğrulama, VDF içindeki geçiş yollarının reddi, appmanifest `installdir` geçiş yollarının ve kontrol karakterlerinin reddi, betik metninin çalıştırılmaması, `AppPaths` doğrulaması, SQL enjeksiyonu denemeleri, mağaza API'sinde güvenilmeyen görsel adreslerinin reddi, HTML temizleme, metin/liste sınırları, Content-Length olmadan büyük yanıtın reddi, yönlendirmenin izlenmemesi ve sabit istek hedefi.
-- `ProjectFree.UnitTests`: VDF boyut/derinlik/belirteç sınırları, bozuk VDF davranışı, tercih doğrulaması, hatalı ayarların güvenli varsayılana dönmesi, mağaza API'sinde zaman aşımı/yeniden deneme/yanıt sınırı ve AppID doğrulaması.
+- `ProjectFree.SecurityTests` (62 test): günlük maskeleri, dosya günlükçüsünün filtrelenmesi, kullanıcı adı/e-posta/Steam kimliği temizliği, yol doğrulama, VDF içindeki geçiş yollarının reddi, appmanifest `installdir` geçiş yollarının ve kontrol karakterlerinin reddi, depot manifestlerinde geçiş yolu/mutlak yol/iki nokta/kontrol karakteri reddi, büyük manifest dosyasının okunmadan reddi, çoklu ZIP girdisi ve bozuk ZIP reddi, büyük/küçük harf farklı yinelenen yolların reddi, betik metninin çalıştırılmaması, `AppPaths` doğrulaması, SQL enjeksiyonu denemeleri, mağaza API'sinde güvenilmeyen görsel adreslerinin reddi, HTML temizleme, metin/liste sınırları, Content-Length olmadan büyük yanıtın reddi, yönlendirmenin izlenmemesi ve sabit istek hedefi.
+- `ProjectFree.UnitTests`: VDF boyut/derinlik/belirteç sınırları, bozuk VDF davranışı, tercih doğrulaması, hatalı ayarların güvenli varsayılana dönmesi, mağaza API'sinde zaman aşımı/yeniden deneme/yanıt sınırı ve AppID doğrulaması, depot manifest bölüm/protobuf/yol doğrulama ve dosya karşılaştırma davranışı.
 
 ## 4. Henüz uygulanmayanlar
 

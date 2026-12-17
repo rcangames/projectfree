@@ -226,7 +226,7 @@
   <data name="About_Stage_1" xml:space="preserve"><value>Solution architecture, SQLite settings and structured logging</value></data>
   <data name="About_Stage_2" xml:space="preserve"><value>Dark/light theme, custom accent color and instant language switching</value></data>
   <data name="About_Stage_3" xml:space="preserve"><value>Steam installation, library folder and client running-state detection; game search by AppID from public Steam store data</value></data>
-  <data name="About_NotIncluded" xml:space="preserve"><value>Not in this release yet: download management, verification, backups, log viewer and diagnostic export.</value></data>
+  <data name="About_NotIncluded" xml:space="preserve"><value>Not in this release yet: download management, Steam's own verification and repair service, backups, log viewer and diagnostic export.</value></data>
   <data name="About_Legal_Title" xml:space="preserve"><value>Legal and security note</value></data>
   <data name="About_Legal_Body" xml:space="preserve"><value>Project Free is not affiliated with Valve Corporation and is not an official Steam product. Steam is a trademark of Valve Corporation. Project Free does not ask for or store Steam passwords and does not bypass licensing, DRM or content distribution controls. Downloads made through Steam are not guaranteed to be free of malware.</value></data>
   <data name="About_OpenSource_Title" xml:space="preserve"><value>Open-source components</value></data>
@@ -274,8 +274,8 @@
   <data name="Library_Status_FolderOpened" xml:space="preserve"><value>The install folder was opened.</value></data>
   <data name="Library_Action_Failed" xml:space="preserve"><value>The action could not be completed. Details were written to the log file.</value></data>
   <data name="Library_Scan_Failed" xml:space="preserve"><value>The game library could not be scanned. Details were written to the log file.</value></data>
-  <data name="Library_ReadOnly_Note" xml:space="preserve"><value>Project Free only reads Steam files. It does not change game files or ownership records.</value></data>
-  <data name="About_Stage_4" xml:space="preserve"><value>Installed game library: search, sorting, game launch and folder access</value></data>
+  <data name="Library_ReadOnly_Note" xml:space="preserve"><value>Project Free only reads Steam files, including appmanifest and depot manifest files. It does not change game files or ownership records.</value></data>
+  <data name="About_Stage_4" xml:space="preserve"><value>Installed game library: search, sorting, game launch, folder access and read-only file verification against local depot manifests</value></data>
   <data name="Store_Summary_Title" xml:space="preserve"><value>Look up a game by AppID</value></data>
   <data name="Store_Summary_Desc" xml:space="preserve"><value>Read public name, description, platforms and other metadata from the Steam store. No Steam account is needed.</value></data>
   <data name="Store_Search_Label" xml:space="preserve"><value>Steam AppID</value></data>
@@ -324,4 +324,28 @@
   <data name="Store_Error_Http" xml:space="preserve"><value>The Steam store could not complete the request right now. Try again later.</value></data>
   <data name="Store_Error_InvalidResponse" xml:space="preserve"><value>The Steam store returned an unexpected response. Details were written to the log file.</value></data>
   <data name="Store_Error_Unexpected" xml:space="preserve"><value>Game information could not be retrieved. Details were written to the log file.</value></data>
+  <data name="Library_Action_Verify" xml:space="preserve"><value>Verify files</value></data>
+  <data name="Library_Action_Verifying" xml:space="preserve"><value>Verifying…</value></data>
+  <data name="Library_Verify_Failed" xml:space="preserve"><value>The files could not be verified. Details were written to the log file.</value></data>
+  <data name="Library_Verify_Status_Verified" xml:space="preserve"><value>No missing or damaged files</value></data>
+  <data name="Library_Verify_Status_Issues" xml:space="preserve"><value>Missing or damaged files found</value></data>
+  <data name="Library_Verify_Status_Partial" xml:space="preserve"><value>Some depots could not be checked</value></data>
+  <data name="Library_Verify_Status_NotVerified" xml:space="preserve"><value>Files could not be verified</value></data>
+  <data name="Library_Verify_Summary" xml:space="preserve"><value>Checked: {0} · Missing: {1} · Damaged: {2} · Skipped: {3} · Unchecked depots: {4}</value></data>
+  <data name="Library_Verify_DepotProblem" xml:space="preserve"><value>Depot {0}: {1}</value></data>
+  <data name="Library_Verify_IssueLine" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Library_Verify_Issue_Missing" xml:space="preserve"><value>missing</value></data>
+  <data name="Library_Verify_Issue_SizeMismatch" xml:space="preserve"><value>size differs</value></data>
+  <data name="Library_Verify_Issue_ContentMismatch" xml:space="preserve"><value>content differs</value></data>
+  <data name="Library_Verify_Issue_Unreadable" xml:space="preserve"><value>unreadable</value></data>
+  <data name="Library_Verify_MoreIssues" xml:space="preserve"><value>… and {0} more</value></data>
+  <data name="Library_Verify_Reason_FolderMissing" xml:space="preserve"><value>The install folder is missing.</value></data>
+  <data name="Library_Verify_Reason_NoInstalledDepots" xml:space="preserve"><value>The appmanifest file does not list installed depots.</value></data>
+  <data name="Library_Verify_Reason_NoManifestAvailable" xml:space="preserve"><value>No usable depot manifest was found in steamapps/depotcache.</value></data>
+  <data name="Library_Verify_Reason_NoFilesInManifests" xml:space="preserve"><value>The depot manifests do not list any regular files to check.</value></data>
+  <data name="Library_Verify_Problem_ManifestMissing" xml:space="preserve"><value>manifest file missing</value></data>
+  <data name="Library_Verify_Problem_ManifestUnreadable" xml:space="preserve"><value>manifest file could not be read</value></data>
+  <data name="Library_Verify_Problem_ManifestInvalid" xml:space="preserve"><value>manifest file is invalid</value></data>
+  <data name="Library_Verify_Problem_ManifestUnsupported" xml:space="preserve"><value>manifest format is not supported</value></data>
+  <data name="Library_Verify_Problem_ManifestEncrypted" xml:space="preserve"><value>file names are encrypted</value></data>
 </root>

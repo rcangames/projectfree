@@ -226,7 +226,7 @@
   <data name="About_Stage_1" xml:space="preserve"><value>Çözüm mimarisi, SQLite ayarları ve yapılandırılmış kayıt sistemi</value></data>
   <data name="About_Stage_2" xml:space="preserve"><value>Koyu/açık tema, özel vurgu rengi ve anlık dil değiştirme</value></data>
   <data name="About_Stage_3" xml:space="preserve"><value>Steam kurulumu, kütüphane klasörleri ve istemci çalışma durumu algılama; herkese açık Steam mağaza verileriyle AppID arama</value></data>
-  <data name="About_NotIncluded" xml:space="preserve"><value>Bu sürümde henüz yok: indirme yönetimi, doğrulama, yedekleme, kayıt görüntüleme ve tanılama dışa aktarma.</value></data>
+  <data name="About_NotIncluded" xml:space="preserve"><value>Bu sürümde henüz yok: indirme yönetimi, Steam'in kendi doğrulama ve onarım hizmeti, yedekleme, kayıt görüntüleme ve tanılama dışa aktarma.</value></data>
   <data name="About_Legal_Title" xml:space="preserve"><value>Yasal ve güvenlik notu</value></data>
   <data name="About_Legal_Body" xml:space="preserve"><value>Project Free, Valve Corporation ile bağlantılı değildir ve Steam'in resmî bir ürünü değildir. Steam, Valve Corporation'ın ticari markasıdır. Project Free; Steam şifrelerini istemez, saklamaz ve lisans, DRM veya içerik dağıtım kontrollerini atlatmaz. Steam üzerinden yapılan indirmelerin kötü amaçlı yazılım içermeyeceği garanti edilmez.</value></data>
   <data name="About_OpenSource_Title" xml:space="preserve"><value>Açık kaynak bileşenler</value></data>
@@ -274,8 +274,8 @@
   <data name="Library_Status_FolderOpened" xml:space="preserve"><value>Kurulum klasörü açıldı.</value></data>
   <data name="Library_Action_Failed" xml:space="preserve"><value>İşlem tamamlanamadı. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
   <data name="Library_Scan_Failed" xml:space="preserve"><value>Oyun kütüphanesi taranamadı. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
-  <data name="Library_ReadOnly_Note" xml:space="preserve"><value>Project Free yalnızca Steam dosyalarını okur. Oyun dosyalarını veya sahiplik kayıtlarını değiştirmez.</value></data>
-  <data name="About_Stage_4" xml:space="preserve"><value>Yüklü oyun kütüphanesi: arama, sıralama, oyun başlatma ve klasör açma</value></data>
+  <data name="Library_ReadOnly_Note" xml:space="preserve"><value>Project Free yalnızca Steam dosyalarını (uygulama ve depot manifest dosyaları dahil) okur. Oyun dosyalarını veya sahiplik kayıtlarını değiştirmez.</value></data>
+  <data name="About_Stage_4" xml:space="preserve"><value>Yüklü oyun kütüphanesi: arama, sıralama, oyun başlatma, klasör açma ve yerel depot manifestlerine karşı salt okunur dosya doğrulaması</value></data>
   <data name="Store_Summary_Title" xml:space="preserve"><value>AppID ile oyun arayın</value></data>
   <data name="Store_Summary_Desc" xml:space="preserve"><value>Steam mağazasından herkese açık adı, açıklamayı, platformları ve diğer bilgileri okuyun. Steam hesabı gerekmez.</value></data>
   <data name="Store_Search_Label" xml:space="preserve"><value>Steam AppID</value></data>
@@ -324,4 +324,28 @@
   <data name="Store_Error_Http" xml:space="preserve"><value>Steam mağazası isteği şu anda tamamlayamadı. Daha sonra yeniden deneyin.</value></data>
   <data name="Store_Error_InvalidResponse" xml:space="preserve"><value>Steam mağazası beklenmeyen bir yanıt döndürdü. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
   <data name="Store_Error_Unexpected" xml:space="preserve"><value>Oyun bilgisi alınamadı. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
+  <data name="Library_Action_Verify" xml:space="preserve"><value>Dosyaları doğrula</value></data>
+  <data name="Library_Action_Verifying" xml:space="preserve"><value>Doğrulanıyor…</value></data>
+  <data name="Library_Verify_Failed" xml:space="preserve"><value>Dosyalar doğrulanamadı. Ayrıntılar kayıt dosyasına yazıldı.</value></data>
+  <data name="Library_Verify_Status_Verified" xml:space="preserve"><value>Eksik veya hasarlı dosya yok</value></data>
+  <data name="Library_Verify_Status_Issues" xml:space="preserve"><value>Eksik veya hasarlı dosya bulundu</value></data>
+  <data name="Library_Verify_Status_Partial" xml:space="preserve"><value>Bazı depotlar kontrol edilemedi</value></data>
+  <data name="Library_Verify_Status_NotVerified" xml:space="preserve"><value>Dosyalar doğrulanamadı</value></data>
+  <data name="Library_Verify_Summary" xml:space="preserve"><value>Kontrol edilen: {0} · Eksik: {1} · Hasarlı: {2} · Atlanan: {3} · Kontrol edilemeyen depot: {4}</value></data>
+  <data name="Library_Verify_DepotProblem" xml:space="preserve"><value>Depot {0}: {1}</value></data>
+  <data name="Library_Verify_IssueLine" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Library_Verify_Issue_Missing" xml:space="preserve"><value>eksik</value></data>
+  <data name="Library_Verify_Issue_SizeMismatch" xml:space="preserve"><value>boyut farklı</value></data>
+  <data name="Library_Verify_Issue_ContentMismatch" xml:space="preserve"><value>içerik farklı</value></data>
+  <data name="Library_Verify_Issue_Unreadable" xml:space="preserve"><value>okunamadı</value></data>
+  <data name="Library_Verify_MoreIssues" xml:space="preserve"><value>… ve {0} tane daha</value></data>
+  <data name="Library_Verify_Reason_FolderMissing" xml:space="preserve"><value>Kurulum klasörü eksik.</value></data>
+  <data name="Library_Verify_Reason_NoInstalledDepots" xml:space="preserve"><value>Uygulama manifestinde yüklü depot bilgisi yok.</value></data>
+  <data name="Library_Verify_Reason_NoManifestAvailable" xml:space="preserve"><value>steamapps/depotcache klasöründe kullanılabilir depot manifesti bulunamadı.</value></data>
+  <data name="Library_Verify_Reason_NoFilesInManifests" xml:space="preserve"><value>Depot manifestlerinde kontrol edilecek normal dosya yok.</value></data>
+  <data name="Library_Verify_Problem_ManifestMissing" xml:space="preserve"><value>manifest dosyası eksik</value></data>
+  <data name="Library_Verify_Problem_ManifestUnreadable" xml:space="preserve"><value>manifest dosyası okunamadı</value></data>
+  <data name="Library_Verify_Problem_ManifestInvalid" xml:space="preserve"><value>manifest dosyası geçersiz</value></data>
+  <data name="Library_Verify_Problem_ManifestUnsupported" xml:space="preserve"><value>manifest biçimi desteklenmiyor</value></data>
+  <data name="Library_Verify_Problem_ManifestEncrypted" xml:space="preserve"><value>dosya adları şifreli</value></data>
 </root>

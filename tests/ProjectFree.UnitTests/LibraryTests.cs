@@ -463,6 +463,7 @@ public sealed class LibraryViewModelTests
             steam,
             libraryService,
             new FakeGameLauncher(),
+            new FakeGameFileVerifier(),
             new FakeConfirmationService(),
             localization,
             NullLogger<LibraryViewModel>.Instance);
@@ -522,6 +523,118 @@ public sealed class LibraryViewModelTests
         Assert.Equal("Güncelleme gerekli", context.ViewModel.VisibleGames[0].InstallStateText);
         Assert.Equal("Ad A–Z", context.ViewModel.SortOptions[0].Label);
         Assert.Equal("Kurulu", context.ViewModel.FilterOptions[1].Label);
+    }
+
+    [Fact]
+    public async Task VerifyCommand_ShowsVerifiedIssuesAndFailureStates()
+    {
+        var context = await CreateFoundContextAsync(CreateGame(440, "Team Fortress 2"));
+        context.LibraryService.Result = new GameLibraryScanResult(context.Games, 1, 0, 0);
+        await context.ViewModel.InitializeAsync();
+        var item = Assert.Single(context.ViewModel.VisibleGames);
+
+        context.FileVerifier.Result = new GameFileVerificationResult(
+            GameFileVerificationStatus.Verified,
+            GameFileVerificationReason.None,
+            2,
+            0,
+            0,
+            0,
+            1,
+            [],
+            [],
+            0);
+
+        await context.ViewModel.VerifyCommand.ExecuteAsync(item);
+
+        Assert.Equal([440u], context.FileVerifier.VerifiedGames.Select(game => game.AppId));
+        Assert.True(item.HasVerification);
+        Assert.True(item.VerificationIsOk);
+        Assert.False(item.VerificationHasIssues);
+        Assert.False(item.IsVerifying);
+        Assert.Equal("No missing or damaged files", item.VerificationTitleText);
+        Assert.Equal("Checked: 2 · Missing: 0 · Damaged: 0 · Skipped: 0 · Unchecked depots: 0", item.VerificationSummaryText);
+        Assert.False(item.HasVerificationDetail);
+        Assert.Equal("Verify files", item.VerifyButtonText);
+
+        context.FileVerifier.Result = new GameFileVerificationResult(
+            GameFileVerificationStatus.IssuesFound,
+            GameFileVerificationReason.None,
+            1,
+            1,
+            1,
+            0,
+            1,
+            [],
+            [
+                new GameFileIssue(100, "bin/missing.dat", GameFileIssueKind.Missing, 10, null),
+                new GameFileIssue(100, "data/changed.txt", GameFileIssueKind.ContentMismatch, 5, 5)
+            ],
+            2);
+
+        await context.ViewModel.VerifyCommand.ExecuteAsync(item);
+
+        Assert.True(item.HasVerification);
+        Assert.False(item.VerificationIsOk);
+        Assert.True(item.VerificationHasIssues);
+        Assert.Equal("Missing or damaged files found", item.VerificationTitleText);
+        Assert.Equal("Checked: 3 · Missing: 1 · Damaged: 1 · Skipped: 0 · Unchecked depots: 0", item.VerificationSummaryText);
+        Assert.True(item.HasVerificationDetail);
+        Assert.Contains("bin/missing.dat: missing", item.VerificationDetailText);
+        Assert.Contains("data/changed.txt: content differs", item.VerificationDetailText);
+
+        context.Localization.SetLanguage("tr");
+        var translated = Assert.Single(context.ViewModel.VisibleGames);
+        Assert.Equal("Eksik veya hasarlı dosya bulundu", translated.VerificationTitleText);
+        Assert.Contains("eksik", translated.VerificationDetailText);
+        Assert.Equal("Dosyaları doğrula", translated.VerifyButtonText);
+
+        context.Localization.SetLanguage("en");
+        var current = Assert.Single(context.ViewModel.VisibleGames);
+        context.FileVerifier.Exception = new IOException("disk error");
+        await context.ViewModel.VerifyCommand.ExecuteAsync(current);
+
+        Assert.True(context.ViewModel.HasStatusMessage);
+        Assert.True(context.ViewModel.IsStatusError);
+        Assert.Equal("The files could not be verified. Details were written to the log file.", context.ViewModel.StatusMessage);
+        Assert.False(current.IsVerifying);
+    }
+
+    [Fact]
+    public async Task VerifyCommand_NotVerifiable_ShowsReasonAndDepotProblems()
+    {
+        var context = await CreateFoundContextAsync(CreateGame(620, "Portal 2"));
+        context.LibraryService.Result = new GameLibraryScanResult(context.Games, 1, 0, 0);
+        await context.ViewModel.InitializeAsync();
+        var item = Assert.Single(context.ViewModel.VisibleGames);
+
+        context.FileVerifier.Result = new GameFileVerificationResult(
+            GameFileVerificationStatus.NotVerifiable,
+            GameFileVerificationReason.NoManifestAvailable,
+            0,
+            0,
+            0,
+            0,
+            0,
+            [
+                new UnverifiedDepot(100, 111, DepotVerificationProblem.ManifestMissing),
+                new UnverifiedDepot(200, 222, DepotVerificationProblem.ManifestEncrypted)
+            ],
+            [],
+            0);
+
+        await context.ViewModel.VerifyCommand.ExecuteAsync(item);
+
+        Assert.True(item.HasVerification);
+        Assert.False(item.VerificationIsOk);
+        Assert.False(item.VerificationHasIssues);
+        Assert.True(item.VerificationIsWarning);
+        Assert.Equal("Files could not be verified", item.VerificationTitleText);
+        Assert.False(item.HasVerificationSummary);
+        Assert.True(item.HasVerificationDetail);
+        Assert.Contains("No usable depot manifest was found in steamapps/depotcache.", item.VerificationDetailText);
+        Assert.Contains("Depot 100: manifest file missing", item.VerificationDetailText);
+        Assert.Contains("Depot 200: file names are encrypted", item.VerificationDetailText);
     }
 
     [Fact]
@@ -585,15 +698,17 @@ public sealed class LibraryViewModelTests
         await steam.RefreshAsync();
         var libraryService = new FakeGameLibraryService();
         var launcher = new FakeGameLauncher();
+        var fileVerifier = new FakeGameFileVerifier();
         var confirmation = new FakeConfirmationService();
         var viewModel = new LibraryViewModel(
             steam,
             libraryService,
             launcher,
+            fileVerifier,
             confirmation,
             localization,
             NullLogger<LibraryViewModel>.Instance);
-        return new LibraryContext(viewModel, detection, libraryService, launcher, confirmation, localization, games);
+        return new LibraryContext(viewModel, detection, libraryService, launcher, fileVerifier, confirmation, localization, games);
     }
 
     private sealed record LibraryContext(
@@ -601,6 +716,7 @@ public sealed class LibraryViewModelTests
         FakeSteamDetectionService Detection,
         FakeGameLibraryService LibraryService,
         FakeGameLauncher Launcher,
+        FakeGameFileVerifier FileVerifier,
         FakeConfirmationService Confirmation,
         LocalizationService Localization,
         IReadOnlyList<InstalledGame> Games);
@@ -625,6 +741,28 @@ internal sealed class FakeGameLibraryService : IGameLibraryService
         if (Exception is not null)
         {
             return Task.FromException<GameLibraryScanResult>(Exception);
+        }
+
+        return Task.FromResult(Result);
+    }
+}
+
+internal sealed class FakeGameFileVerifier : IGameFileVerifier
+{
+    public GameFileVerificationResult Result { get; set; } = GameFileVerificationResult.NotVerifiable(GameFileVerificationReason.NoInstalledDepots);
+
+    public Exception? Exception { get; set; }
+
+    public List<InstalledGame> VerifiedGames { get; } = [];
+
+    public Task<GameFileVerificationResult> VerifyAsync(
+        InstalledGame game,
+        CancellationToken cancellationToken = default)
+    {
+        VerifiedGames.Add(game);
+        if (Exception is not null)
+        {
+            return Task.FromException<GameFileVerificationResult>(Exception);
         }
 
         return Task.FromResult(Result);
